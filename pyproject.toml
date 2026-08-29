@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiespectra"
+version = "1.0.0"
+description = "What argsort(argsort(x)) does to spectral tests on tied data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+keywords = [
+    "ranking",
+    "ties",
+    "Spearman",
+    "midranks",
+    "reproducibility",
+    "SIMD",
+    "numerical software",
+    "false positive rate",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+codesearch = ["requests>=2.31"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# The suite is deliberately cheap: toy geometries, a few hundred windows, and the
+# Tracy-Widom law integrated once per session. It checks contracts and directions,
+# never levels -- levels are what the notebook measures, on a labelled platform.
+# Run it before the notebook: it is the cheapest way to find out that the package
+# is broken, and it costs seconds instead of an accelerator hour.
+testpaths = ["tests"]
+addopts = "-q --strict-markers"

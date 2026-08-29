@@ -1,0 +1,2 @@
+arch,system,cpu,avx512f,os,numpy,python,run_stamp,MODE,N_MARG,stab_w256,stab_w257,fpr_w256,fpr_w257,fpr_L2_argsort,fpr_L2_midranks,fpr_L3_argsort,fpr_L4_argsort
+arm64,Darwin,Apple M1 Pro,,macOS-26.2-arm64-arm-64bit,2.2.6,3.12.4,20260819_073604,PAPER,20000,0.015625,0.011673151750972763,0.7388,0.7391,0.64525,0.010050000000000003,0.03385000000000005,0.014800000000000035

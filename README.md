@@ -1,0 +1,463 @@
+# `argsort(argsort(x))` on tied data breaks spectral tests — differently on every machine
+
+The vectorised ranking one-liner taught by tutorials is **exactly correct on continuous data**
+and **silently destructive on tied data**: binary flags, Likert scales, rounded measurements.
+
+```python
+ranks = np.argsort(np.argsort(x))     # correct on continuous data, dangerous on ties
+ranks = scipy.stats.rankdata(x)       # midranks: the one-line fix
+```
+
+| Pure noise, nominal level **0.01** | `argsort` idiom | `pandas rank(method='first')` | midranks |
+|---|---|---|---|
+| binary (*L* = 2) | **1.000** (x86) / 0.645 (ARM) | **1.000** (both architectures) | 0.0100 |
+| 4 levels | 0.095 (x86) / 0.015 (ARM) | **0.838** (both architectures) | 0.0097 |
+| 8 levels | 0.0105 | **0.0243** (≈ +20 SE) | 0.0099 |
+| real 5-point Likert, permutation null | 0.0425 (x86) / 0.0165 (ARM) | — | 0.0105 |
+
+20 000 replicates per cell (2 000 permutations for the Likert row).
+
+<p align="center">
+  <img src="docs/img/fig1_levels.png" width="82%" alt="Realized level against the number of discrete levels, for four tie-breaking variants on two architectures">
+</p>
+
+<p align="center"><sub>
+The whole paper in one plot. Horizontal axis: how coarse the data are. Vertical: the realized
+false-alarm rate against a nominal 0.01. The two fixes (green) sit on the nominal line at every
+coarseness and give <b>identical rejection counts across architectures</b>. The idiom (red / blue) fails, and fails
+by a different amount on each machine. The <b>documented</b> variant (gold) fails
+<b>hardest and furthest</b> — and identically everywhere, which is the uncomfortable part.
+</sub></p>
+
+> **Status.** The manuscript is complete and compiles ([`manuscript/main.pdf`](manuscript/main.pdf)).
+> The current notebook has been executed end-to-end in `PAPER` mode; the executed copy and its
+> artifacts are in [`data/TIES_AVX2_i5_12600KF/`](data/TIES_AVX2_i5_12600KF/). Start with
+> `pytest` (seconds), then
+> [`docs/RUNNING_EXPERIMENTS.md`](docs/RUNNING_EXPERIMENTS.md).
+
+---
+
+## 1. The problem
+
+Ranking by sorting requires an answer to a question the mathematics never asks: **when two
+values are equal, which one comes first?**
+
+No API contract fixes the answer. It is decided by whichever sorting algorithm happens to run,
+several layers below the analyst's code, and it depends on the length of the array and on the
+CPU. On continuous data the question never arises — which is exactly why this failure stays
+invisible: every test on clean synthetic data passes.
+
+On tied data it arises constantly, and the answer is the same in every column, **because every
+column is indexed by the same axis**. That shared, data-independent pattern is a common factor
+the data do not contain. A statistic whose job is to detect common factors — the largest
+eigenvalue of the correlation matrix — then fires on pure noise.
+
+```
+   column 1 ties → broken in position order  ─┐
+   column 2 ties → broken in position order  ─┼─→ every column carries the same
+   column 3 ties → broken in position order  ─┘   index trend → a spike in the spectrum
+```
+
+**This is not a miscalibrated threshold.** On binary noise the idiom drives the mean
+λ<sub>max</sub> to **9.53** at *K* = 40 against a threshold of 2.15; midranks on the same data
+give 1.97. No threshold placed anywhere in a correct null distribution rescues a statistic whose
+null mean has quadrupled.
+
+**And order-preservation is not the mechanism, only its extreme case.** On ARM, where no SIMD
+`argsort` is dispatched at all and tie-break stability sits at chance level (≈ 3/*w*), the test
+still fails at 0.645. What the injected pattern has to be is not *order-preserving* but *the
+same in every column*.
+
+## 2. The pipeline
+
+```mermaid
+flowchart LR
+    A["Tied data<br/>w × K"] --> B{"How are<br/>ties broken?"}
+    B -->|"argsort(argsort(x))<br/>unspecified"| C["shared index trend<br/>t ≈ 1/L"]
+    B -->|"rank(method='first')<br/>specified, by position"| C2["shared index trend<br/>t = 1/L exactly"]
+    B -->|"rankdata — midranks"| D["no trend"]
+    B -->|"jitter, then rank"| D
+    C --> E["equicorrelation ρ = t²"]
+    C2 --> E
+    E --> F["spike 1 + (K−1)ρ<br/>in the spectrum"]
+    F --> G["λmax > threshold<br/>FALSE ALARM"]
+    D --> H["λmax ~ null law<br/>level 0.01 ✓"]
+
+    style G fill:#fdecea,stroke:#c62828,stroke-width:2px
+    style H fill:#e8f4ea,stroke:#2e7d32,stroke-width:2px
+```
+
+The right-hand branch is not a story told after the fact: the trend *t* ≈ 1/*L* is **measured
+directly** on random inputs, and the whole failure curve follows from it with **no fitted
+parameter** (§5).
+
+## 3. Datasets
+
+| Data | Role | Size | Where |
+|---|---|---|---|
+| **Synthetic tied windows** | primary evidence — every rejection is a false alarm by construction | 20 000 windows per cell; *L* ∈ {2,3,4,6,8,16,64}; 4×4 geometry grid | generated |
+| **Deterministic probe inputs** | the mechanism, with **no randomness at all** | all-zero array; alternating 1,0,1,0 | generated |
+| **Open Psychometrics Big Five** | external validity on real questionnaire data | ~19 000 respondents × 50 five-point items; we use *K* = 20, *w* = 200 | downloaded at run time; not redistributed |
+| **GitHub code search** | prevalence, for triage | 10 176 / 3 408 / 2 756 files (three queries, 2026-08-17) | [`data/GITHUB_RG/`](data/GITHUB_RG/) |
+| **Platform registry** | the sharpest claim — one row per run | 5 rows, 3 sort kernels, 2 architectures | [`data/platforms/`](data/platforms/) |
+
+The Big Five null is built by **permutation**: permuting each column independently destroys the
+dependence between items while preserving their real, skewed margins. The null is therefore
+exact rather than assumed, and every rejection is a false alarm by construction.
+
+## 4. The method
+
+Four ways to turn a column into ranks, differing **only** in what they do with ties:
+
+| Variant | Code | Ties are broken… |
+|---|---|---|
+| **idiom** | `np.argsort(np.argsort(x))` | …however the sort kernel happens to: unspecified, and in practice a function of array length and CPU |
+| **midranks** | `scipy.stats.rankdata(x)` | …by averaging the tied group. The classical answer (Kendall 1945) |
+| **randomized** | jitter, then the idiom | …at random, restoring the exact permutation null (Putter 1955) |
+| **ordinal** | `rankdata(x, method='ordinal')` ≡ `pandas.rank(method='first')` ≡ `argsort(kind='stable')` | …strictly by position. Fully specified, fully deterministic |
+
+Two of these are fixes; two are not. **`ordinal` makes the decision specified rather than
+absent — which turns out not to help.**
+
+Each (*L*, variant) cell draws its own stream, so the four variants see statistically identical
+data rather than identical draws. Every experiment carries the **midrank control** on the same
+design: it is platform-independent by construction and is the paper's single hard gate.
+
+<details>
+<summary><b>One methodological trap that cost us a false result</b></summary>
+
+The four variants must traverse *identical numerical paths* apart from the ranking itself. They
+did not, at first: `rankdata` returns a non-contiguous array while `argsort` returns a
+contiguous one, and `einsum(optimize=True)` contracts the two in different orders — so the
+variants disagreed in the last bit for a reason having nothing to do with ties. Forcing
+contiguity before the Gram product removes it. Afterwards `kind='stable'` and `ordinal` agree
+**exactly**, which is the identity the paper's central twist relies on.
+</details>
+
+## 5. Results
+
+### 5.1 The mechanism goes down to a hard-coded constant
+
+On x86, NumPy delegates `argsort` to Intel's vendored `x86-simd-sort`. Both versions used here
+(2.0.2 and 2.2.6) vendor the same submodule commit `9a1b616d`, whose
+`src/xss-common-argsort.h` tests `right + 1 - left <= 256` at **line 487** and sends shorter
+partitions to a bitonic network — while the comment two lines above still says *"arrays
+<= 64"*. The constant moved and the prose did not.
+
+That predicts a discontinuity between array lengths **256 and 257** — one element, not a round
+number. Confirmed on deterministic inputs with no randomness at all:
+
+| *w* | injected trend (the invariant) | realized level |
+|---|---|---|
+| 255 | +0.377 | 1.0000 |
+| **256** | **+0.369** | **1.0000** |
+| **257** | **−0.015** | **0.1354** or **0.2311**, by host |
+| 400 | −0.004 | — |
+
+The *trend* — the correlation between the idiom's ranks of an alternating `1,0,1,0…` pattern and
+the position index — is what the mechanism runs on, and it collapses at 257 on every x86 run we
+have. Tie-break *stability* on a fully tied array is a different quantity: it also collapsed on
+NumPy 2.0.2, but on 2.5.2 it stays at 1.000 while the level is unchanged at 0.2311. An all-equal
+array is a degenerate input on which a kernel may take an early exit, so we treat it as a
+diagnostic of which kernel ran, not as the invariant.
+
+<p align="center">
+  <img src="docs/img/fig2_mechanism.png" width="62%" alt="Tie-break stability against array length, with the hard-coded 256 marked">
+</p>
+
+<p align="center"><sub>
+The prediction and its confirmation on the fully tied probe: the dotted line is the literal found
+in the vendored sources, and the collapse happens across <b>one element</b>. ARM (blue) never
+preserves order at any length — and still fails, which is why order-preservation is the extreme
+case and not the mechanism. This probe is version-dependent, so the paper keeps it in an appendix
+and carries the levels either side of the boundary in the intervention figure below.
+</sub></p>
+
+<p align="center">
+  <img src="docs/img/fig3_map.png" width="94%" alt="Realized level and signal strength over a grid of window geometries, idiom against the midrank control band">
+</p>
+
+<p align="center"><sub>
+One cell is not a result. Over a 4×4 grid of geometries on binary noise the idiom saturates at
+1.000 in 9 of 16 cells, while the midrank control on the <b>same data</b> never leaves the shaded
+band, 0.0080–0.0117. <b>(b)</b> is the part a level cannot show: below the kernel threshold the
+statistic climbs from 1.1 to <b>4.4 times its own critical value</b>, growing in both <i>K</i>
+and <i>w</i>; above the threshold it collapses almost onto the control. The shaded column is
+<i>w</i> = 400, which sits in the other sort regime.
+</sub></p>
+
+### 5.2 The residual irreproducibility is attributable, not random
+
+Above the threshold length the magnitude did not reproduce between two x86 instances with
+identical OS and NumPy. After recording the CPU's SIMD flags:
+
+| Sort path | Runs | FPR at *w* = 257 |
+|---|---|---|
+| AVX-512 (`avx512f = True`) | 1 flagged + 1 earlier, unflagged | **0.13545** |
+| AVX2 (`avx512f = False`) | 3, incl. a consumer i5-12600KF on NumPy 2.5.2 | **0.23110**, to the last reported digit |
+| ARM / no SIMD argsort | 2 | **0.73910**, to the last reported digit |
+
+Two regimes about **25 standard errors apart**, on identical code, data and seeds, indexed by a
+hardware coordinate no conventional environment record captures. The ARM rows are the **negative
+control**: no discontinuity at 256/257 at all (0.7388 vs 0.7391), because no vendored SIMD
+`argsort` is dispatched there. The jump appears exactly where the kernel switches and nowhere
+else.
+
+Read honestly, this grouping is *observational*: one AVX-512 label and one AVX2 label are
+inferred from matching output rather than from a recorded flag, and no machine has both an
+AVX-512 and an AVX2 path to compare on. That is why the next result matters.
+
+<p align="center">
+  <img src="docs/img/fig5_platforms.png" width="84%" alt="The same measured quantity across six recorded runs, grouped by sort path">
+</p>
+
+<p align="center"><sub>
+The same quantity, six runs. Read it by blocks: within one sort path the number repeats to the
+last reported digit; between paths it moves by about 25 standard errors. The grey bar is the run
+that predates the platform registry and carries no CPU flags — exactly the gap the registry
+closed.
+</sub></p>
+
+*Honest caveat:* the AVX-512 evidence rests on one flagged run plus one earlier session
+classified as AVX-512 **by its numbers, not by a flag** — its probe tables are shipped as
+[`data/TIES_AVX512_PRIOR/`](data/TIES_AVX512_PRIOR/) and a test enforces the agreement. A second
+flagged AVX-512 row is the single most useful thing an outside reader can send.
+
+### 5.3 One host, one switch: the difference reproduced on demand
+
+The registry is observational. This is not. On a **single** Intel Core i5-12600KF, one NumPy
+build, one seed, we disabled the vectorised `argsort` path before NumPy was imported — and every
+quantity moved onto the value recorded on an Apple M1 Pro. A different machine, a different
+architecture, a different library version.
+
+<p align="center">
+  <img src="docs/img/fig7_intervention.png" width="94%" alt="Eleven quantities on one host: baseline, the same host with the vector sort path disabled, and the value recorded on Apple silicon">
+</p>
+
+<p align="center"><sub>
+Filled orange, the host as it comes; filled blue, the same interpreter with the vector sort path
+disabled; open ring, the value recorded on Apple silicon. <b>All eleven land on the ring under
+exact float equality.</b> The placebo arm is the control: this host has no AVX-512, so requesting
+<i>that</i> intervention moves none of the eleven. Ticks on the <i>w</i> = 257 row are the six
+registry runs, so the observational and the interventional evidence sit on one axis. Daggered
+rows are the fully tied probe, whose baseline moved with NumPy 2.5.2 — a diagnostic of the
+kernel, not an invariant of the method.
+</sub></p>
+
+So 0.7391 was never "an ARM number". It is a **scalar-sort** number, and you can produce it on an
+Intel chip by refusing to let NumPy use its vector path. What this does **not** settle is AVX-512
+against AVX2: the host has no AVX-512, so that half of the claim stays observational.
+
+### 5.4 The deterministic twin is worse — and it is the documented one
+
+NumPy's answer to ties is `kind='stable'`, which is exactly
+`scipy.stats.rankdata(method='ordinal')`, i.e. `pandas.rank(method='first')`: ties resolved
+strictly by position, no SIMD kernel involved. Its rejection counts are **identical on every
+platform and library version tested** — and it fails *harder* and *further*: 0.838 at four levels, still
+inflated at eight, returning to nominal only at sixteen.
+
+**Following the documented, reproducible path makes the statistics worse.**
+
+Its whole failure curve is reproduced **parameter-free**: ordinal ranks on *L* levels carry an
+index trend *t* ≈ 1/*L* (measured directly, not assumed); a shared trend *t* is an
+equicorrelation *t*²; the population spike is 1 + (*K*−1)*t*²; and it separates from the bulk at
+the BBP boundary, giving *L*\* = 6.3 for this geometry. The measured level returns to nominal
+between *L* = 8 and 16 — just past the boundary, as finite-window smearing predicts.
+
+| *L* | predicted 1/*L* | measured (ordinal) | measured (idiom) |
+|---|---|---|---|
+| 2 | 0.500 | 0.4924 | 0.4177 |
+| 3 | 0.333 | 0.3343 | 0.1509 |
+| 4 | 0.250 | 0.2526 | 0.1325 |
+| 8 | 0.125 | 0.1262 | 0.0466 |
+
+<p align="center">
+  <img src="docs/img/fig4_spike.png" width="94%" alt="Left: the measured index trend against the 1/L prediction. Right: the realized level with the BBP detectability boundary">
+</p>
+
+<p align="center"><sub>
+<b>Nothing here is fitted.</b> (a) The common component the tie-breaking injects, measured
+directly on random inputs, against the parameter-free prediction 1/<i>L</i> — the ordinal curve
+tracks it to within a few percent. (b) Feeding that measurement into the BBP condition puts the
+detectability boundary at <i>L</i>* = 6.3, and the measured level returns to nominal just past
+it, as finite-window smearing predicts.
+</sub></p>
+
+### 5.5 On real data, the corruption is two-sided
+
+On the Big Five corpus under a permutation null the idiom rejects **4.25 %** of the time on x86
+(nominal 1 %, midranks 1.05 %). On the **unpermuted** windows, where the dependence between
+personality items is real, the idiom **deflates** the statistic instead: mean λ<sub>max</sub>
+6.01 against 6.28 for midranks.
+
+A defect that inflates the statistic under the null and attenuates it under the alternative is
+not a level shift. It is a two-sided corruption, and **no post-hoc threshold adjustment
+addresses both directions at once.**
+
+<p align="center">
+  <img src="docs/img/fig6_likert.png" width="94%" alt="Left: permutation-null false alarms on real Likert data. Right: mean statistic on unpermuted windows">
+</p>
+
+<p align="center"><sub>
+Real 5-point questionnaire data, both directions of the corruption. <b>(a)</b> Under a
+permutation null — where every rejection is a false alarm by construction — the idiom inflates,
+and by a machine-dependent amount. <b>(b)</b> On the unpermuted windows, where the dependence
+between personality items is real, the same idiom <b>deflates</b> the statistic. No threshold
+adjustment fixes both directions at once.
+</sub></p>
+
+*On ARM the Likert inflation (1.65 %) is not resolved at 2 000 permutations — the intervals
+overlap. We report that rather than the flattering half.*
+
+## 6. Why it matters practically
+
+**Re-running is not verification.** A checker that re-executes the code on the same machine
+reproduces the bug perfectly and certifies it. Same code, same data, same seed, same library
+version, same OS — and 0.135 here, 0.231 there. Reproducibility infrastructure that treats
+re-execution as verification cannot see this class of defect at all.
+
+**The environment record is missing a column.** Package versions, container digests and seeds
+are all recorded and all insufficient. The coordinate that matters here is the CPU's SIMD
+dispatch, which nothing in a standard provenance record captures.
+
+**The prevalence is not small.** A GitHub code search on 2026-08-17 found **10 176** Python
+files containing `np.argsort(np.argsort(`, **3 408** containing `.argsort().argsort()`, and
+**2 756** containing `rank(method='first')`. Most of those uses are on continuous data and are
+perfectly correct — which is precisely why the defect survives.
+
+**The audit is one question, the fix is one line.** *What does this ranking call do on ties?* —
+then `scipy.stats.rankdata` (midranks by default), or explicit randomised tie-breaking, which
+restores the exact permutation null.
+
+**A cheap generic defence for any null-hypothesis pipeline:** run it once on degenerate inputs —
+pure noise, then pure noise coarsened to a few levels — and check that nothing fires. That
+single check costs seconds and catches this entire failure class.
+
+---
+
+## What is in here
+
+| Path | What it is |
+|---|---|
+| [`manuscript/`](manuscript/) | The paper (`main.tex`, `main.pdf`), bibliography, figures |
+| [`src/tiespectra/`](src/tiespectra/) | The package: the four variants, the sort probe, the experiments, the spiked model — numpy-style docstrings throughout |
+| [`notebooks/`](notebooks/) | Full reproduction as a regression test; also a 2-minute `PROBE` mode for adding a machine |
+| [`data/`](data/) | Six runs across three sort paths, the single-host SIMD intervention, the earlier AVX-512 probe tables, the platform registry |
+| [`figures/make_figures.py`](figures/make_figures.py) | Renders every manuscript figure from the CSVs in `data/` |
+| [`tests/`](tests/) | `pytest` suite: contracts and directions, **never magnitudes** — those are platform-dependent |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to send a platform row, which is the ask |
+
+### Documentation
+
+| Document | What it answers |
+|---|---|
+| [`docs/RUNNING_EXPERIMENTS.md`](docs/RUNNING_EXPERIMENTS.md) | **Start here to run anything.** The runs, the SIMD intervention, the traps, what to send back |
+| [`docs/REPRODUCING.md`](docs/REPRODUCING.md) | What can be reproduced independently, and at what cost |
+| [`docs/DATA.md`](docs/DATA.md) | Every artifact: which file, what its columns mean, which kernel produced it |
+| [`docs/CLAIMS.md`](docs/CLAIMS.md) | What is claimed bitwise, what only with a platform label, what is not claimed |
+| [`docs/FIGURES.md`](docs/FIGURES.md) | Which figure is built from which CSV |
+
+## Quick start
+
+```bash
+git clone <this repository>
+cd argsort-ties-spectral
+pip install -e ".[dev]"
+pytest                                # seconds — do this before anything expensive
+```
+
+Reproduce the mechanism in five lines, on any machine:
+
+```python
+from tiespectra import stability_probe
+
+for row in stability_probe([255, 256, 257]):
+    print(row['w'], row['stability'])
+```
+
+The output is version- and kernel-dependent: the recorded NumPy 2.0.2 x86 runs give
+`1.0, 1.0, 0.0`, while the AVX2 i5-12600KF run on NumPy 2.5.2 gives `1.0, 1.0, 1.0`.
+Compare with the matching row in `data/platforms/`; this probe is a diagnostic, not evidence by
+itself.
+
+Check your own pipeline for the defect:
+
+```python
+import numpy as np
+from tiespectra import lmax_idiom, lmax_midranks, neff_threshold, TracyWidom1, C_CALIBRATED
+
+tw  = TracyWidom1()
+rng = np.random.default_rng(0)
+X   = rng.integers(0, 2, size=(2000, 200, 10)).astype(float)   # pure binary noise
+thr = neff_threshold(10, 200, C_CALIBRATED, tw.ppf(0.99))      # nominal 1 % threshold
+
+print((lmax_idiom(X)    > thr).mean())   # x86 ~1.00 | ARM ~0.62 — depends on the sort kernel
+print((lmax_midranks(X) > thr).mean())   # ~0.01 on every platform — as promised
+```
+
+## Send us a platform row
+
+The claim *"the magnitude is determined by the SIMD kernel"* is only as strong as the set of
+kernels tested: six runs, three sort paths, two architectures. Adding a machine is cheap — set
+`MODE = 'PROBE'`, run all (about two minutes), and one registry row is written with
+architecture, CPU model, the SIMD dispatch flags that actually took effect, library versions and
+the key numbers. Figure 5 reads every row in `data/platforms/`, so a new row appears without
+touching any code.
+
+[`CONTRIBUTING.md`](CONTRIBUTING.md) says which kernels would help most: a second flagged
+AVX-512 host, AMD Zen, an ARM server part, or any build where the vendored sort is absent.
+
+## What is claimed, and what is not
+
+**Claimed, reproducible to the last reported digit everywhere tested:** the failure class; the
+entire bitonic regime at *w* ≤ 256; the one-element collapse of the injected trend at 257; both
+fixes; the whole deterministic `ordinal` curve, across platforms *and* library versions.
+
+**Claimed causally, from an intervention on one host:** that the sort path, not the architecture,
+sets the magnitude for the vector-to-scalar transition. Eleven quantities, exact float equality
+against a different machine, with a placebo arm that moves none of them.
+
+**Claimed only observationally, with a platform label:** the AVX-512 against AVX2 split. One
+label in each x86 group is inferred from matching output, and no available machine has both
+paths.
+
+**Version-dependent, and labelled as such:** tie-break stability on a fully tied array. It
+collapsed at *w* = 257 on NumPy 2.0.2 and does not on 2.5.2, while the realized level is
+unchanged. We treat it as a diagnostic of which kernel ran, not as the invariant.
+
+**Not claimed:** any point value of the unstable regime without stating the kernel it was
+measured on. As for generality beyond the spectral statistic — a second, non-spectral statistic
+(the mean absolute pairwise rank correlation) inherits the defect in the same direction, which
+supports the mechanism; the broader claim that *any* statistic sensitive to a common column
+component inherits it is argued, not exhaustively measured.
+
+**A note on the word *bitwise*:** what agrees bitwise across hosts are the realized **levels** —
+they are counts. The underlying λ<sub>max</sub> values agree to the last unit in the last place,
+not bit for bit, because summation order in the Gram product still depends on the BLAS. That is
+a different mechanism and it moves no reported rate.
+
+**Confounding we do not hide:** the ARM runs also change NumPy and SciPy versions, so
+architecture and library version are confounded there. For the deterministic paths that question
+is closed by bitwise invariance across the joint change; for the idiom we claim only that
+microarchitecture is *demonstrably sufficient* to produce the variation, since it was observed
+within a single library version.
+
+## Companion repository
+
+`correlation-eigenvalue-calibration` contains the calibrated threshold used here: a closed-form
+replacement for Monte-Carlo calibration of the same spectral test, and the reason the level is
+nominal in the tie-free case. The two repositories are independent — each reproduces its own
+paper from a single clone. What they share is **copied rather than imported**: the Tracy–Widom
+law, the metrics and claim-registry helpers, Johnstone's constants, and the constant 3.581
+(`C_CALIBRATED` here, `C_PAPER` there — the same number).
+
+## Citing
+
+See [`CITATION.cff`](CITATION.cff). The manuscript is under double-blind review; author
+information will be added on acceptance.
+
+## License
+
+Apache-2.0 for the code ([`LICENSE`](LICENSE)); the run artifacts under `data/` are released
+under the same terms. The Big Five corpus is not redistributed — the notebook downloads it from
+Open Psychometrics, and only derived per-window statistics are stored.

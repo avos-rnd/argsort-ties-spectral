@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, the measurements, or the platform registry, please
+  cite the accompanying manuscript. Author information is withheld while the
+  manuscript is under double-blind review and will be added on acceptance.
+title: "tiespectra: what argsort(argsort(x)) does to spectral tests on tied data"
+abstract: >-
+  Measurement, mechanism and fix for a silent failure of the vectorised ranking
+  idiom argsort(argsort(x)) on tied data, including its localisation to a
+  hard-coded constant in NumPy's vendored SIMD sort and its dependence on the
+  host CPU's SIMD kernel.
+version: "1.0.0"
+date-released: "2026-08-23"
+license: Apache-2.0
+type: software
+keywords:
+  - ranking
+  - ties
+  - Spearman correlation
+  - reproducibility
+  - SIMD
+  - numerical software
+authors:
+  - name: "Anonymous (double-blind review)"
+preferred-citation:
+  type: article
+  title: "One Line of Ranking Code Breaks a Standard Statistical Test - Differently Across SIMD Kernels"
+  year: 2026
+  notes: >-
+    Under review at a NeurIPS 2026 workshop. Anonymous during review; the venue
+    is named in docs/VENUE.md, which is not part of a public release while the
+    review is open.
+  authors:
+    - name: "Anonymous (double-blind review)"

@@ -1,0 +1,22 @@
+{
+  "what": "The four tie/sort probe tables of an EARLIER run on an AVX-512 host, extracted from the calibration run PAPER_GPU3, which predates the split into two papers.",
+  "why_here": "The claim that the AVX-512 magnitude reproduces across sessions rests on two runs. The flagged one is data/TIES_AVX512/. This is the other one. Without it that claim is not auditable from inside this repository.",
+  "source_run": "PAPER_GPU3 (calibration notebook, CUDA float64 A100 session)",
+  "source_run_stamp": "20260815_205528",
+  "seed": 20260815,
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.0.2",
+    "scipy": "1.16.3",
+    "arch": "x86_64"
+  },
+  "cpu_flags_recorded": false,
+  "caveat": "This session predates the platform registry, so avx512f was NOT recorded. It is classified as AVX-512 by its numbers, not by a flag: every shared column of all four tables is exactly equal to the flagged AVX-512 run, including the discriminating value FPR(w=257) = 0.13545, which the AVX2 kernel puts at 0.23110 -- about 25 standard errors away. That is evidence, not a label.",
+  "shared_column_agreement": {
+    "sort_probe.csv": "all 3 shared columns exactly equal",
+    "sort_probe_fpr.csv": "all 2 shared columns exactly equal",
+    "tie_levels.csv": "all 4 shared columns exactly equal; the later run adds an ordinal column",
+    "tie_map.csv": "all 6 shared columns exactly equal; the later run adds a threshold column"
+  },
+  "not_modified": "The four CSVs are byte-for-byte copies. Their Russian column names are the pre-release schema and are normalised on load by tiespectra.artifacts."
+}

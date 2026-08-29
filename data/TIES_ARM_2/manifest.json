@@ -1,0 +1,132 @@
+{
+  "stage": "REPRO",
+  "mode": "PAPER",
+  "seed": 20260815,
+  "run_stamp": "20260819_073604",
+  "is_colab": false,
+  "run_dir": "<redacted: local arm64 workstation>/results/TIES_PAPER_20260819_073604",
+  "timings": {
+    "TW1": 0.02,
+    "R11: связки": 69.24,
+    "R13: карта двоичной катастрофы": 147.49,
+    "R15: мост 256/257": 6.21,
+    "RL: перестановочный нуль BIG5": 2.44
+  },
+  "notes": [
+    "пакет TracyWidom не ставится: долг F-03 закрыт валидацией против девяти опубликованных перцентилей",
+    "долг F-03 закрыт двумя независимыми якорями: перцентили Johnstone (2001) и гамма-аппроксимация Chiani (2014), arXiv:1209.3394",
+    "run_dir redacted for release: the original absolute path contained a personal home directory. Only this string was changed; no numeric field was touched."
+  ],
+  "versions": {
+    "python": "3.12.4",
+    "numpy": "2.2.6",
+    "scipy": "1.18.0",
+    "arch": "arm64"
+  },
+  "params": {
+    "N_MARG": 20000,
+    "N_PERM": 2000,
+    "tol_scale": 1.0,
+    "c_paper": 3.581,
+    "tie_levels": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      16,
+      64
+    ],
+    "map_cells": [
+      [
+        5,
+        50
+      ],
+      [
+        5,
+        100
+      ],
+      [
+        5,
+        200
+      ],
+      [
+        5,
+        400
+      ],
+      [
+        10,
+        50
+      ],
+      [
+        10,
+        100
+      ],
+      [
+        10,
+        200
+      ],
+      [
+        10,
+        400
+      ],
+      [
+        20,
+        50
+      ],
+      [
+        20,
+        100
+      ],
+      [
+        20,
+        200
+      ],
+      [
+        20,
+        400
+      ],
+      [
+        40,
+        50
+      ],
+      [
+        40,
+        100
+      ],
+      [
+        40,
+        200
+      ],
+      [
+        40,
+        400
+      ]
+    ]
+  },
+  "tw1": {
+    "откл_Johnstone": 0.0045660594292695755,
+    "mean": -1.20653377246885,
+    "sd": 1.2679856282281539,
+    "chiani_max_dCDF": 0.001109683023140795
+  },
+  "scorecard": {
+    "ok": 1,
+    "mismatch": 0,
+    "all_ok": false
+  },
+  "artifacts": [
+    "figures",
+    "github_idiom.csv",
+    "likert_big5.csv",
+    "platform_registry.csv",
+    "raw",
+    "scorecard.csv",
+    "scorecard.json",
+    "sort_probe.csv",
+    "sort_probe_fpr.csv",
+    "tie_levels.csv",
+    "tie_map.csv"
+  ],
+  "total_seconds": 225.4
+}

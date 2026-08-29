@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Notebook and run outputs
+.ipynb_checkpoints/
+results/
+*.zip
+
+# LaTeX build products (the compiled PDF itself is tracked on purpose)
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Never commit credentials
+.env
+.pytest_cache
+
+# Internal working files, never shipped (kept on disk, out of the index)
+docs/VENUE.md
+manuscript/main-highlighted.pdf
+TODO.md

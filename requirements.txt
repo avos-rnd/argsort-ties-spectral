@@ -1,0 +1,10 @@
+# Pinned lower bounds, not exact pins. The point of this repository is that results differ
+# across platforms in a documented way; the exact environment of every shipped run is in
+# data/*/manifest.json and data/platforms/.
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.7
+
+# Optional, only for the GitHub code-search replication (RG)
+# requests>=2.31

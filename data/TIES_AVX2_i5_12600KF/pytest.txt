@@ -1,0 +1,13 @@
+.................................F.................                      [100%]
+=================================== FAILURES ===================================
+_________________ test_translation_map_has_no_identity_entries _________________
+
+    def test_translation_map_has_no_identity_entries():
+        for k, v in COLUMN_MAP.items():
+>           assert k != v, f'COLUMN_MAP maps {k!r} to itself'
+E           AssertionError: COLUMN_MAP maps 'FPR midranks' to itself
+E           assert 'FPR midranks' != 'FPR midranks'
+
+tests/test_simulate_artifacts.py:132: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_simulate_artifacts.py::test_translation_map_has_no_identity_entries

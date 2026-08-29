@@ -1,0 +1,17 @@
+id,fact,what,recorded,obtained,threshold,status,deviation
+R0.1,Chiani14,TW1 cross-check against Chiani gamma: max |dCDF|,0.001,0.0011096830231456523,,REFERENCE,0.00010968302314565224
+R11.1,F-76/F-82,minimum L at which the idiom keeps FPR <= 2a (x86),6.0,6.0,,REFERENCE,0.0
+R11.2,F-82,FPR of the idiom at L=2 (x86),1.0,1.0,,REFERENCE,0.0
+R11.3,F-82,FPR of midranks at L=2 (platform-independent),0.01005,0.010050000000000003,,REFERENCE,3.469446951953614e-18
+R11.4,F-86,FPR of ordinal (deterministic idiom) at L=2,1.0,1.0,,REFERENCE,0.0
+R13.1,F-82,map: max FPR of the idiom on binary data (x86),1.0,1.0,,REFERENCE,0.0
+R13.2,F-73,map: max |FPR-a| of midranks,0.0,0.0020499999999999876,0.004221374183841086,MATCH,0.0020499999999999876
+R15.1,F-82,minimum length with unstable tie-breaking (x86),257.0,0.0,,REFERENCE,-257.0
+R15.2,F-82/F-85,FPR jump 256/257 (magnitude is microarchitecture-dependent),0.86455,0.7689,,REFERENCE,-0.09565000000000001
+RA.1,platform,platform registry row written (1 = yes),1.0,1.0,,REFERENCE,0.0
+RG.1,GitHub,files containing argsort(argsort( (code search),0.0,,,not checked,
+RL.1,F-84,"BIG5: permutation FPR of the idiom (L=5, x86)",0.0425,0.0425,,REFERENCE,0.0
+RL.2,F-84,BIG5: permutation FPR of midranks (bitwise cross-platform),0.0105,0.0105,,REFERENCE,0.0
+R22.1,review,ranks from kind='stable' equal ordinal ranks exactly (1 = yes),1.0,1.0,,REFERENCE,0.0
+R22.2,review,spread of the realized level across dtypes at the default sort kind,0.0,0.50875,,REFERENCE,0.50875
+R23.1,review,second statistic: max ratio idiom / midranks,1.0,3.78759169588864,,REFERENCE,2.78759169588864

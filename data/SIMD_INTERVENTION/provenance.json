@@ -1,0 +1,11 @@
+{
+  "what": "SIMD dispatch intervention on a single host",
+  "host_arch": "x86_64",
+  "host_cpu_has_avx512f": false,
+  "numpy": "2.5.2",
+  "python": "3.12.3",
+  "os": "Linux-7.0.0-28-generic-x86_64-with-glibc2.39",
+  "seed": 20260815,
+  "n_replicates": 20000,
+  "note": "Each configuration ran in its own interpreter, because NumPy reads NPY_DISABLE_CPU_FEATURES at import time. The dispatch state recorded per row is read back from numpy._core._multiarray_umath.__cpu_features__ after import, not assumed from the environment variable."
+}
