@@ -47,20 +47,32 @@ def test_probe_returns_the_documented_keys():
 
 
 def test_order_is_preserved_below_the_threshold():
-    """Platform-independent half of the claim: at w <= 256 ties keep their order.
+    """Two measured regimes at w = 256, and nothing in between.
 
-    Every kernel we know of routes short partitions to a network that preserves
-    order, so this side of the discontinuity is safe to assert. The *magnitude*
-    above the threshold is host-dependent and is deliberately not asserted here
-    -- that is what the platform registry is for.
+    x86 kernels route short partitions to a bitonic network that preserves tie
+    order exactly: stability 1.0 on every x86 row of the platform registry.
+    Scalar paths (ARM/macOS) scramble it down to O(1/w): the registry records
+    4/256 on Apple M1 Pro. The previous assertion demanded 1.0 unconditionally
+    and was refuted by the paper's own Figure 2 -- ARM never preserves order.
+    A value BETWEEN the regimes would be a new kernel class: it must fail
+    loudly here, and the platform registry must be extended before this bound
+    is touched.
     """
-    assert stability_probe([256])[0]['stability'] == 1.0
+    s = stability_probe([256])[0]['stability']
+    assert s == 1.0 or s <= 16.0 / 256, s
 
 
 def test_platform_helpers_do_not_raise_anywhere():
     """These run on every contributor's machine, including ones we never saw."""
     assert isinstance(cpu_model(), str) and cpu_model()
-    assert has_avx512() in (True, False, None)
+    v = has_avx512()
+    # Contract of has_avx512(): bool on Linux; the string 'n/a (<machine>)' on
+    # non-Linux hosts (macOS/ARM included); None if the check itself failed.
+    # The previous assertion rejected the documented string and failed on
+    # every contributor's Mac.
+    assert v is None or isinstance(v, (bool, str))
+    if isinstance(v, str):
+        assert v.startswith('n/a')
 
 
 # ----------------------------------------------------------- spiked model ----
