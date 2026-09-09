@@ -394,6 +394,7 @@ trend at $L = 2$ but only $0.37$--$0.52$ at $L \ge 3$, which is where the curves
 (Table~\ref{tab:trend}).
 
 \section{On real data}
+\label{sec:real}
 
 Synthetic binary data are the extreme case; questionnaires are the common one. On the Open
 Psychometrics Big Five corpus \citep{big5} we draw windows of $w = 200$ respondents on $K = 20$
@@ -824,5 +825,126 @@ is cheap; we invite readers to send registry rows from kernels we have not cover
     \bottomrule
   \end{tabular}
 \end{table}
+
+\clearpage
+\section{Added after submission: the decomposition behind the sign reversal, measured}
+\label{app:decomp}
+
+\emph{This appendix was added after submission, in response to two reader questions posted on the
+review platform; the body and Appendices~A--H above are unchanged from the submitted version. Its
+artifacts (\code{TIES\_X86\_3}, \code{TIES\_ARM\_3}) and the module \code{tiespectra.decomp} are in the
+repository.}
+
+
+The deflation of \S\ref{sec:real} follows from the mechanism; the submitted text reported it as an
+observation. The derivation is
+three lines and is checked here on the same $2{,}000$ bootstrap windows the permutation null uses,
+drawn from the same random stream, so the midrank and idiom means reproduce
+Figure~\ref{fig:likert} to the last digit (that agreement is the block's hard gate).
+
+For any variant whose ranks are a full permutation of $1..w$ (idiom, randomised,
+\code{ordinal}) write $r_j = m_j + d_j$ with $m_j$ the midranks. Both have mean $(w+1)/2$, so $d_j$ is
+centred; within each tied group the displacements sum to zero, so $d_j \perp m_j$; and
+$\|r_j\|^2 = wV$ exactly, $V = (w^2-1)/12$, while $\|m_j\|^2 = w(V - T_j)$ with $T_j$ the tie
+correction ($T_j/V \approx \sum_l p_l^3$ over the level proportions). With $G(x,y) = x^\top y/(wV)$,
+\[
+R \;=\; G(m,m) \;+\; [G(m,d) + G(d,m)] \;+\; G(d,d) \;=:\; S + X + I ,
+\]
+exactly. $S$ is the midrank correlation matrix with row and column $j$ scaled by
+$a_j = \sqrt{1 - T_j/V}$; $X$ has zero mean when the position index is independent of the
+responses (bootstrap windows); $I$ is the Gram matrix of the displacements the sort assigns from
+the position index shared by every column. $I$ is positive semidefinite with diagonal exactly
+$T_j/V$, so $v^\top I v \ge 0$ for every $v$ and only its off-diagonal part carries a sign; for a
+common trend $t$ it equals $t^2[(\sum_j v_j)^2 - 1]$. On the leading unit eigenvector $v$ of the
+midrank matrix, $\lambda_{\max}(R) \ge v^\top S v + v^\top X v + v^\top I v$ (Rayleigh), and
+netting the diagonal of $I$ out of the attenuation,
+\[
+\lambda_{\mathrm{mid}} - \lambda_{\max}(R) \;\approx\; \tfrac{T}{V}(\lambda_{\mathrm{mid}} - 1)
+\;-\; v^\top X v \;-\; \Big[v^\top I v - \textstyle\sum_j v_j^2 T_j/V\Big] \;-\; \text{gap},
+\]
+exact except for the Rayleigh gap, which is $\ge 0$. Under the null $\lambda_{\mathrm{mid}} - 1
+\approx 0.6$ and the injected amount dominates; on the dependent windows
+$\lambda_{\mathrm{mid}} - 1 = 5.28$ and the attenuated fraction dominates.
+
+\begin{table}[H]
+  \caption{The split, measured on the $2{,}000$ unpermuted Big Five windows ($K = 20$,
+  $w = 200$), on the AVX2 x86 host (NumPy 2.1.3) and, for the idiom, also on the scalar ARM kernel
+  (Apple M1 Pro, NumPy 2.2.6); the midrank, randomised and \code{ordinal} rows agree on the two
+  architectures to $10^{-14}$. Deficit is the paired difference to midranks with its
+  standard error. The three matrix terms are quadratic forms on the leading midrank eigenvector,
+  the injection shown net of its diagonal (the v-weighted tie share, $0.053$); attenuation net of
+  that diagonal is $0.282$ against the predicted $(T/V)(\lambda_{\mathrm{mid}}-1) = 0.284$ with
+  $T/V = 0.054$ (range over windows $0.049$--$0.061$). The Rayleigh bound held on every window.
+  The last two columns are the permutation null on the same windows. Source: the RL2 tables of
+  the revision run.}
+  \label{tab:decomp}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    variant & mean $\lmax$ & deficit & $v^\top S v$ & $v^\top X v$ & $v^\top I v$ (off-d.)
+      & gap & trend & null $\FPR$ & null $\lmax$ \\
+    \midrule
+    midranks   & $6.280$ & --- & --- & --- & --- & --- & --- & $0.0105$ & $1.607$ \\
+    randomised & $6.005$ & $0.275 \pm 0.002$ & $5.945$ & $+0.002$ & $+0.000$ & $0.005$ & $0.000$ & $0.0125$ & $1.607$ \\
+    idiom (x86) & $6.015$ & $0.266 \pm 0.002$ & $5.945$ & $-0.001$ & $+0.011$ & $0.006$ & $+0.083$ & $0.0425$ & $1.642$ \\
+    idiom (ARM) & $6.035$ & $0.246 \pm 0.002$ & $5.945$ & $-0.000$ & $+0.031$ & $0.005$ & $-0.043$ & $0.0165$ & $1.615$ \\
+    \code{ordinal} & $6.054$ & $0.226 \pm 0.002$ & $5.945$ & $-0.000$ & $+0.031$ & $0.025$ & $0.219$ & $0.985$ & $2.074$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Six expectations were recorded in the notebook before the run. Five held: the windows are
+those of Figure~\ref{fig:likert} to the last digit; randomised sits below midranks; the Rayleigh
+bound holds on every window for all three variants, within $0.006$ of the statistic for the idiom;
+the tie share is $0.054 \ge 0.04$ and attenuation alone, $0.284$ predicted against $0.282$
+measured, over-explains the idiom's deficit of $0.266$; and under the null randomised is nominal
+while \code{ordinal} is inflated far beyond the idiom. The sixth was wrong, and we report it as
+such: we expected the alignment $(\sum_j v_j)^2$ to fall below $1$ because the items are used as
+recorded, without reverse-keying, and so to make the off-diagonal injection negative. Measured, the
+alignment is $1.59$ (median $1.57$; below $1$ on $7.7\%$ of windows), the injection is positive, and
+the three variants order by the size of their trend from below: randomised ($0.000$), idiom
+($0.083$ on AVX2), \code{ordinal} ($0.219$), with the trend-only formula $t^2[(\sum_j v_j)^2-1]$ giving
+$0.031$ for \code{ordinal} against the measured $0.031$ and $0.008$ for the idiom against $0.011$.
+The deflation is therefore attenuation alone, slightly \emph{offset} by the injection, not
+reinforced by it. The same split settles the ARM value. On the same windows the scalar kernel
+gives $6.035$ with an off-diagonal injection of $+0.031$, three times the AVX2 kernel's, while its
+linear trend is $-0.043$: the scalar kernel's displacement pattern is shared across columns as
+strongly as \code{ordinal}'s ($v^\top I v$ of $0.084$ against $0.085$) without being monotone in
+the index, which is why it lifts the dependent-window statistic more and, lacking one direction to
+concentrate in, lifts the null less (null mean $1.615$ against $1.642$; $\FPR$ $0.0165$ against
+$0.0425$). One implementation detail surfaced in the comparison and is recorded rather than hidden:
+in one of the $2{,}000$ windows the jitter of the randomised variant produced an exact tie (two
+draws within the float64 resolution of the level, probability about $10^{-9}$ per pair), which the
+two kernels then broke differently, moving that window's $\lmax$ by $1.3\times10^{-4}$ and the
+mean by $6\times10^{-8}$; every other randomised and \code{ordinal} quantity agrees on the two
+architectures to $10^{-14}$.
+
+
+\paragraph{Two registry rows added after submission.} The same notebook was re-run on an AMD EPYC
+7B12 (Zen~2, AVX2, NumPy 2.1.3), the first AMD host, and again on the Apple M1 Pro. The AMD row
+agrees with the Intel AVX2 rows of Table~\ref{tab:plat} on every shared column of every table
+($\FPR$ $1.0000$ at $w = 256$, $\mathbf{0.23110}$ at $w = 257$; fully tied probe $0.000$ as on
+NumPy 2.0.2), so the AVX2 group is a property of the kernel, not of the vendor, and the
+``AMD Zen untested'' limitation of \S\ref{sec:limits} is closed. The ARM row reproduces the two
+earlier ARM rows ($0.7388$ / $\mathbf{0.73910}$). The test suite (57 tests) passes on all three
+hosts. Two defects of the released notebook were found in the process and are fixed in the
+repository: it could not execute on hosted kernels (an assertion that NumPy is not yet imported
+now guards only the SIMD-intervention switch), and the test suite had never been run.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig8_decomp.pdf}
+  \caption{Figure~\ref{fig:likert} extended with the added measurements. (a) Permutation-null
+  false alarms of the four variants on real 5-point Likert data; the deterministic \code{ordinal}
+  path rejects $98.5\%$ of null windows. (b) On unpermuted windows every full-permutation variant
+  sits below midranks (points: means over the same $2{,}000$ windows; bars: paired standard errors
+  of the deficit), in the order fixed by the sign of the injection: randomised, idiom,
+  \code{ordinal}. (c) The idiom's deficit split exactly on the leading midrank eigenvector:
+  attenuation net of the injection's diagonal, then the signed injection with the cross term, then
+  the Rayleigh gap.}
+  \label{fig:decomp}
+\end{figure}
 
 \end{document}
