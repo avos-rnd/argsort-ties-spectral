@@ -43,7 +43,10 @@ moves no reported rate.
   +0.011, cross −0.001, Rayleigh gap 0.006 — the idiom's deficit of 0.266, exactly. One
   pre-registered expectation was refuted and is reported as such: the alignment (Σv)² is 1.59, not
   below 1, so the injection *offsets* rather than reinforces the deflation, and `ordinal` sits above
-  the idiom on dependent windows (6.054 > 6.015 > randomised 6.005; midranks 6.280).
+  the idiom on dependent windows (6.054 > 6.015 > randomised 6.005; midranks 6.280). On the scalar
+  (ARM) kernel the same windows give 6.035 with an off-diagonal injection of +0.031 and a linear
+  trend of −0.043: a displacement pattern shared across columns as strongly as `ordinal`'s without
+  being monotone in the index (`TIES_ARM_3`).
 * On real five-point questionnaire data under the permutation null, `ordinal` (= `pandas
   rank(method='first')`) rejects 98.5 % of windows at nominal 1 % (idiom 4.25 % on x86, randomised
   1.25 %, midranks 1.05 %).
@@ -51,6 +54,11 @@ moves no reported rate.
 ## Not claimed
 
 * Any point value of the unstable regime without naming the kernel it was measured on.
+* That the jitter implementation of randomised tie-breaking is collision-free. With a jitter of
+  scale 1e-6 on integer levels, two draws can land within the float64 resolution of the level
+  (probability about 1e-9 per pair); one such exact tie occurred in one of the 2 000 Big Five
+  windows and was broken differently by the two kernels (that window's λ_max moved by 1.3e-4, the
+  mean by 6e-8). Every other randomised quantity agrees across architectures to 1e-14.
 * That the effect is confined to spectral statistics. A second statistic — the mean absolute
   pairwise rank correlation — is measured by the current notebook (`second_statistic.csv`); the
   general claim about *any* such statistic is argued, not exhaustively measured.
@@ -61,7 +69,7 @@ moves no reported rate.
   path exists only from NumPy 2.0, so the intermediate regime is a property of 2.x.
 * That the AVX2 group is an Intel artefact: the revision run on an AMD EPYC 7B12 (Zen 2, NumPy
   2.1.3) agrees with the Intel AVX2 rows on every shared column of every table. An ARM server part
-  remains untested; the ARM row of the RL2 decomposition is still pending.
+  remains untested.
 * A calibration for tied data. Neither this paper nor the companion one offers one; the
   recommendation is to not create the artefact in the first place.
 

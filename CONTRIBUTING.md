@@ -9,7 +9,7 @@ The paper's sharpest claim is that the magnitude of the failure above array leng
 deterministic function of the host's SIMD sort kernel — bitwise reproducible within a kernel,
 about 25 standard errors apart between kernels. That claim is exactly as strong as the set of
 kernels behind it, which is currently three (AVX-512, AVX2, ARM-without-SIMD-argsort) across
-seven runs.
+eight runs.
 
 Rows we would particularly like:
 

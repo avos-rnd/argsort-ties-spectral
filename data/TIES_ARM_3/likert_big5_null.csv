@@ -1,0 +1,2 @@
+fpr_idiom,hits_idiom,mean_lmax_null_idiom,fpr_midranks,hits_midranks,mean_lmax_null_midranks,fpr_randomized,hits_randomized,mean_lmax_null_randomized,fpr_ordinal,hits_ordinal,mean_lmax_null_ordinal
+0.0165,33,1.6150710752245756,0.0105,21,1.6065544578360498,0.0125,25,1.6073562155321124,0.985,1970,2.0737828229867556

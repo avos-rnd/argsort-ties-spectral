@@ -99,7 +99,7 @@ parameter** (§5).
 | **Deterministic probe inputs** | the mechanism, with **no randomness at all** | all-zero array; alternating 1,0,1,0 | generated |
 | **Open Psychometrics Big Five** | external validity on real questionnaire data | ~19 000 respondents × 50 five-point items; we use *K* = 20, *w* = 200 | downloaded at run time; not redistributed |
 | **GitHub code search** | prevalence, for triage | 10 176 / 3 408 / 2 756 files (three queries, 2026-08-17) | [`data/GITHUB_RG/`](data/GITHUB_RG/) |
-| **Platform registry** | the sharpest claim — one row per run | 7 rows, 3 sort kernels, 2 architectures, 2 x86 vendors | [`data/platforms/`](data/platforms/) |
+| **Platform registry** | the sharpest claim — one row per run | 8 rows, 3 sort kernels, 2 architectures, 2 x86 vendors | [`data/platforms/`](data/platforms/) |
 
 The Big Five null is built by **permutation**: permuting each column independently destroys the
 dependence between items while preserving their real, skewed margins. The null is therefore
@@ -208,11 +208,11 @@ inferred from matching output rather than from a recorded flag, and no machine h
 AVX-512 and an AVX2 path to compare on. That is why the next result matters.
 
 <p align="center">
-  <img src="docs/img/fig5_platforms.png" width="84%" alt="The same measured quantity across seven recorded runs, grouped by sort path">
+  <img src="docs/img/fig5_platforms.png" width="84%" alt="The same measured quantity across eight recorded runs, grouped by sort path">
 </p>
 
 <p align="center"><sub>
-The same quantity, seven runs. Read it by blocks: within one sort path the number repeats to the
+The same quantity, eight runs. Read it by blocks: within one sort path the number repeats to the
 last reported digit; between paths it moves by about 25 standard errors. The grey bar is the run
 that predates the platform registry and carries no CPU flags — exactly the gap the registry
 closed.
@@ -238,7 +238,7 @@ architecture, a different library version.
 Filled orange, the host as it comes; filled blue, the same interpreter with the vector sort path
 disabled; open ring, the value recorded on Apple silicon. <b>All eleven land on the ring under
 exact float equality.</b> The placebo arm is the control: this host has no AVX-512, so requesting
-<i>that</i> intervention moves none of the eleven. Ticks on the <i>w</i> = 257 row are the seven
+<i>that</i> intervention moves none of the eleven. Ticks on the <i>w</i> = 257 row are the eight
 registry runs, so the observational and the interventional evidence sit on one axis. Daggered
 rows are the fully tied probe, whose baseline moved with NumPy 2.5.2 — a diagnostic of the
 kernel, not an invariant of the method.
@@ -342,7 +342,7 @@ single check costs seconds and catches this entire failure class.
 | [`manuscript/`](manuscript/) | The paper (`main.tex`, `main.pdf`), bibliography, figures |
 | [`src/tiespectra/`](src/tiespectra/) | The package: the four variants, the sort probe, the experiments, the spiked model — numpy-style docstrings throughout |
 | [`notebooks/`](notebooks/) | Full reproduction as a regression test; also a 2-minute `PROBE` mode for adding a machine |
-| [`data/`](data/) | Seven runs across three sort paths, the single-host SIMD intervention, the earlier AVX-512 probe tables, the platform registry |
+| [`data/`](data/) | Eight runs across three sort paths, the single-host SIMD intervention, the earlier AVX-512 probe tables, the platform registry |
 | [`figures/make_figures.py`](figures/make_figures.py) | Renders every manuscript figure from the CSVs in `data/` |
 | [`tests/`](tests/) | `pytest` suite: contracts and directions, **never magnitudes** — those are platform-dependent |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to send a platform row, which is the ask |
@@ -398,7 +398,7 @@ print((lmax_midranks(X) > thr).mean())   # ~0.01 on every platform — as promis
 ## Send us a platform row
 
 The claim *"the magnitude is determined by the SIMD kernel"* is only as strong as the set of
-kernels tested: seven runs, three sort paths, two architectures. Adding a machine is cheap — set
+kernels tested: eight runs, three sort paths, two architectures. Adding a machine is cheap — set
 `MODE = 'PROBE'`, run all (about two minutes), and one registry row is written with
 architecture, CPU model, the SIMD dispatch flags that actually took effect, library versions and
 the key numbers. Figure 5 reads every row in `data/platforms/`, so a new row appears without

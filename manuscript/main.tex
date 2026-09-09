@@ -159,7 +159,7 @@ the idiom inflates the statistic, on the same windows with real dependence it de
 exact identity splits the ranks into attenuated signal and injected component, predicts the
 deflation to within $0.002$, and is checked on the same windows with pre-registered expectations,
 one of which failed and is reported (\S\ref{sec:real}, Appendix~\ref{app:decomp}).}
-Everything is released: the package, the artifacts of \ed{seven} runs across three sort kernels,
+Everything is released: the package, the artifacts of \ed{eight} runs across three sort kernels,
 the platform registry, and a notebook that recomputes the reported quantities and applies the
 platform-independent midrank control as its hard acceptance gate.
 
@@ -233,7 +233,7 @@ this dated snapshot rather than a current census. The counts are approximate, an
 planned queries failed with HTTP 503 and is excluded rather than estimated. Each run also writes
 one registry row with architecture, library versions and the key measurements; the CPU model and
 the AVX-512 flag entered the schema at the third run and the full SIMD dispatch state at the
-sixth. \ed{Seven rows are shipped, over three sort
+sixth. \ed{Eight rows are shipped, over three sort
 kernels, two architectures, two x86 vendors and four NumPy versions}: the registry is the evidence that the
 failure magnitude is a function of the kernel, and an outside contributor can extend it with two
 minutes of compute.
@@ -343,10 +343,10 @@ We added a platform registry: every run writes one row with architecture, CPU mo
 and library versions (Appendix~\ref{app:plat}). Read by blocks it is sharper than
 ``irreproducible''. Within each path group the level repeats to the last reported digit:
 $0.13545$ on the flagged AVX-512 run, $0.23110$ on \ed{four AVX2 runs, the fourth an AMD Zen~2 host
-on NumPy 2.1.3 added in revision}, $0.73910$ on two ARM runs.
+on NumPy 2.1.3 added in revision}, $0.73910$ on \ed{three} ARM runs.
 The AVX-512 and AVX2 groups differ by about 25 Monte-Carlo standard errors of a rate at
 $N = 20{,}000$. The ARM runs show no detectable jump across the boundary ($0.7388$ against
-$0.73910$): the negative control the x86 claim needs. Exactly one of the \ed{seven} registry labels is
+$0.73910$): the negative control the x86 claim needs. Exactly one of the \ed{eight} registry labels is
 inferred rather than recorded: the earliest x86 run predates the CPU-flag fields, and its level
 classifies it AVX2. The AVX-512 magnitude therefore rests on that one flagged row, plus a seventh,
 partial artifact set outside the registry: four probe tables from an earlier session of a
@@ -371,7 +371,7 @@ single machine has traversed that boundary.
   was imported; open ring, the value recorded on an Apple M1 Pro: a different machine,
   architecture and library version. All eleven land on the ring under exact float equality. The
   placebo arm is the control: this host has no AVX-512, so requesting that intervention moves none
-  of the eleven. Ticks on the $w = 257$ row are the \ed{seven} registry runs. Daggered rows are the fully
+  of the eleven. Ticks on the $w = 257$ row are the \ed{eight} registry runs. Daggered rows are the fully
   tied probe, whose \emph{baseline} moved with NumPy 2.5.2; a diagnostic of the kernel, not an
   invariant of the method.}
   \label{fig:intervention}
@@ -435,7 +435,9 @@ against $0.284$ predicted, the injection contributes $+0.011$, and the rest of t
 of $0.266$ is a Rayleigh gap of $0.006$. The randomised variant, which attenuates without
 injecting, sits lowest ($6.005$), and \code{ordinal}, which injects most, highest of the three
 ($6.054$): the injection is positive here, the opposite of what we had pre-registered, because the
-leading eigenvector of these items aligns with the all-ones direction. The same null also shows
+leading eigenvector of these items aligns with the all-ones direction. On the scalar (ARM) kernel the
+same windows give $6.035$: its displacement pattern is shared across columns as strongly as
+\code{ordinal}'s while carrying almost no linear trend (Appendix~\ref{app:decomp}). The same null also shows
 what the documented path does to real questionnaire data: \code{ordinal} rejects $98.5\%$ of
 permutation-null windows, against $4.25\%$ for the idiom, $1.25\%$ randomised and $1.05\%$
 midranks. The implementation does not shift the statistic by a constant: it rescales the signal
@@ -513,7 +515,7 @@ programmers and unknown to the statistics that consume the output.
 
 \paragraph{Scope of the evidence.} The calibrated measurements all use $\lmax$ against one
 threshold family; \S\ref{sec:beyond} adds a second statistic in the same direction, which supports
-the mechanism without charting its reach. \ed{Seven} runs assigned to three recorded or inferred path
+the mechanism without charting its reach. \ed{Eight} runs assigned to three recorded or inferred path
 groups establish repeatability \emph{within} those groups and differences \emph{between} them,
 not a complete causal map of kernels: \ed{an AMD Zen~2 host (EPYC 7B12) added in revision lands in the
 AVX2 group to the last reported digit of every shared table, so the group is not an Intel artefact; an
@@ -586,6 +588,7 @@ responsibility for all content.
     \midrule
     macOS ARM & no SIMD argsort dispatch          & 2.2.6 & $0.0117$ & $0.7388$ & $\mathbf{0.73910}$ \\
     macOS ARM & as above, earlier run             & 2.2.6 & $0.0117$ & $0.7388$ & $\mathbf{0.73910}$ \\
+    \ed{macOS ARM} & \ed{as above, revision run} & \ed{2.2.6} & \ed{$0.0117$} & \ed{$0.7388$} & $\mathbf{0.73910}$ \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -809,7 +812,9 @@ $\lambda_{\mathrm{mid}} - 1 = 5.28$ and the attenuated fraction dominates.}
 
 \begin{table}[H]
   \caption{\ed{The split, measured on the $2{,}000$ unpermuted Big Five windows ($K = 20$,
-  $w = 200$), AVX2 x86 host, NumPy 2.1.3. Deficit is the paired difference to midranks with its
+  $w = 200$), on the AVX2 x86 host (NumPy 2.1.3) and, for the idiom, also on the scalar ARM kernel
+  (Apple M1 Pro, NumPy 2.2.6); the midrank, randomised and \code{ordinal} rows agree on the two
+  architectures to $10^{-14}$. Deficit is the paired difference to midranks with its
   standard error. The three matrix terms are quadratic forms on the leading midrank eigenvector,
   the injection shown net of its diagonal (the v-weighted tie share, $0.053$); attenuation net of
   that diagonal is $0.282$ against the predicted $(T/V)(\lambda_{\mathrm{mid}}-1) = 0.284$ with
@@ -819,15 +824,16 @@ $\lambda_{\mathrm{mid}} - 1 = 5.28$ and the attenuated fraction dominates.}
   \label{tab:decomp}
   \centering
   \footnotesize
-  \setlength{\tabcolsep}{3.5pt}
+  \setlength{\tabcolsep}{2.6pt}
   \begin{tabular}{lrrrrrrrrr}
     \toprule
-    variant & mean $\lmax$ & deficit & $v^\top S v$ & $v^\top X v$ & $v^\top I v$ off-diag.
+    variant & mean $\lmax$ & deficit & $v^\top S v$ & $v^\top X v$ & $v^\top I v$ (off-d.)
       & gap & trend & null $\FPR$ & null $\lmax$ \\
     \midrule
     midranks   & $6.280$ & --- & --- & --- & --- & --- & --- & $0.0105$ & $1.607$ \\
     randomised & $6.005$ & $0.275 \pm 0.002$ & $5.945$ & $+0.002$ & $+0.000$ & $0.005$ & $0.000$ & $0.0125$ & $1.607$ \\
-    idiom      & $6.015$ & $0.266 \pm 0.002$ & $5.945$ & $-0.001$ & $+0.011$ & $0.006$ & $0.083$ & $0.0425$ & $1.642$ \\
+    idiom (x86) & $6.015$ & $0.266 \pm 0.002$ & $5.945$ & $-0.001$ & $+0.011$ & $0.006$ & $+0.083$ & $0.0425$ & $1.642$ \\
+    idiom (ARM) & $6.035$ & $0.246 \pm 0.002$ & $5.945$ & $-0.000$ & $+0.031$ & $0.005$ & $-0.043$ & $0.0165$ & $1.615$ \\
     \code{ordinal} & $6.054$ & $0.226 \pm 0.002$ & $5.945$ & $-0.000$ & $+0.031$ & $0.025$ & $0.219$ & $0.985$ & $2.074$ \\
     \bottomrule
   \end{tabular}
@@ -843,14 +849,21 @@ such: we expected the alignment $(\sum_j v_j)^2$ to fall below $1$ because the i
 recorded, without reverse-keying, and so to make the off-diagonal injection negative. Measured, the
 alignment is $1.59$ (median $1.57$; below $1$ on $7.7\%$ of windows), the injection is positive, and
 the three variants order by the size of their trend from below: randomised ($0.000$), idiom
-($0.083$), \code{ordinal} ($0.219$), with the trend-only formula $t^2[(\sum_j v_j)^2-1]$ giving
+($0.083$ on AVX2), \code{ordinal} ($0.219$), with the trend-only formula $t^2[(\sum_j v_j)^2-1]$ giving
 $0.031$ for \code{ordinal} against the measured $0.031$ and $0.008$ for the idiom against $0.011$.
 The deflation is therefore attenuation alone, slightly \emph{offset} by the injection, not
-reinforced by it. One consequence is open: on the same windows the scalar (ARM) kernel gives a
-higher unpermuted mean ($6.035$) than the AVX2 kernel ($6.015$) while injecting less linear trend;
-under this decomposition that requires a larger positive $v^\top I v$ from a displacement pattern
-that is shared across columns without being monotone in the index, which the ARM run of the revised
-notebook will measure.}
+reinforced by it. The same split settles the ARM value. On the same windows the scalar kernel
+gives $6.035$ with an off-diagonal injection of $+0.031$, three times the AVX2 kernel's, while its
+linear trend is $-0.043$: the scalar kernel's displacement pattern is shared across columns as
+strongly as \code{ordinal}'s ($v^\top I v$ of $0.084$ against $0.085$) without being monotone in
+the index, which is why it lifts the dependent-window statistic more and, lacking one direction to
+concentrate in, lifts the null less (null mean $1.615$ against $1.642$; $\FPR$ $0.0165$ against
+$0.0425$). One implementation detail surfaced in the comparison and is recorded rather than hidden:
+in one of the $2{,}000$ windows the jitter of the randomised variant produced an exact tie (two
+draws within the float64 resolution of the level, probability about $10^{-9}$ per pair), which the
+two kernels then broke differently, moving that window's $\lmax$ by $1.3\times10^{-4}$ and the
+mean by $6\times10^{-8}$; every other randomised and \code{ordinal} quantity agrees on the two
+architectures to $10^{-14}$.}
 
 \section{What this is not, and the precedents layer by layer}
 \label{app:related}
@@ -907,7 +920,7 @@ different streams could never establish it.
 \section{Reproducibility statement}
 
 Every number in this paper is recomputable from saved run artifacts, and the anonymized
-repository contains all of them: the analysis package, the artifacts of \ed{seven} full-scale runs on
+repository contains all of them: the analysis package, the artifacts of \ed{eight} full-scale runs on
 three sort kernels, the platform registry, the figure scripts that render each figure from a
 specific CSV, and a reproduction notebook that recomputes the reported quantities and writes a
 scorecard. Most scorecard entries are reference-only \emph{by design}, because the quantities are

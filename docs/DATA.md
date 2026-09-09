@@ -15,7 +15,8 @@ from matters as much as the number.
 | `TIES_ARM_2/` | macOS ARM | scalar | replication; identical to `TIES_ARM` on shared columns (this run added the `ordinal` and threshold columns) |
 | `TIES_AVX512_PRIOR/` | linux x86, Colab A100 host | **AVX-512**, by its numbers only | not a run of this notebook: the four tie/sort probe tables of an earlier calibration session, before the two papers were split and before the platform registry existed. Carries `provenance.json` |
 | `TIES_X86_3/` | linux x86, Colab (**AMD EPYC 7B12**, the first AMD host) | AVX2 (`avx512f=False`, recorded) | the revision run, 2026-09-09: numpy 2.1.3 / scipy 1.16.3, executed through the Colab CLI; adds the RL2 decomposition tables (`likert_big5_decomp.csv`, `likert_big5_ingredients.csv`, `likert_big5_null.csv`, `likert_big5_windows.csv`) and the x86 `pytest.txt` |
-| `platforms/` | — | — | one registry row per run, seven in total |
+| `TIES_ARM_3/` | macOS ARM (Apple M1 Pro) | scalar | the revision run on ARM, 2026-09-09: numpy 2.2.6 / scipy 1.18.0; registry tables identical to `TIES_ARM_2` (map means to one ULP); adds the RL2 decomposition on the scalar kernel and the ARM `pytest.txt` |
+| `platforms/` | — | — | one registry row per run, eight in total |
 | `GITHUB_RG/` | — | — | the code-search counts and a sample of matches |
 
 The GPU host was used **only** for its CPU: no computation in this repository runs on a GPU.
@@ -36,7 +37,7 @@ The GPU host was used **only** for its CPU: no computation in this repository ru
 The AVX-512 claim rests on two sessions, and only one of them recorded CPU flags. The other is
 `TIES_AVX512_PRIOR/`, a partial extract of four tables from an earlier calibration session run
 from a different notebook, moved here so that the comparison can be audited from inside this
-repository instead of across two. It is not one of the seven registry runs and has no registry row.
+repository instead of across two. It is not one of the eight registry runs and has no registry row.
 
 It is classified as AVX-512 **by its numbers, not by a flag** — which is weaker evidence, and is
 labelled as such wherever it is used. What the numbers say: every column the two sessions share,
@@ -71,7 +72,7 @@ byte-for-byte. `tiespectra.artifacts` normalises them on load:
 ```python
 from tiespectra import load, load_platform_registry
 tie = load('data/TIES_X86_2', 'tie_levels')       # columns: levels, idiom, midranks, randomized, ordinal
-reg = load_platform_registry('data/platforms')    # all seven rows, sorted by run stamp
+reg = load_platform_registry('data/platforms')    # all eight rows, sorted by run stamp
 ```
 
 Numbers were never touched; only labels.
@@ -85,7 +86,7 @@ Numbers were never touched; only labels.
 | `sort_probe.csv` | R15 | `w`, `stability` (fraction of positions a fully tied array keeps), `rank_index_correlation` |
 | `sort_probe_fpr.csv` | R15 | realized level of the idiom at w = 256 and w = 257 |
 | `trend_random.csv` | R15 | measured index trend of the idiom and of ordinal ranks on random L-level inputs |
-| `platform_registry.csv` | PLAT | one row: architecture, CPU model, `avx512f`, OS, library versions, key numbers — and, from the current notebook onward, `simd_intervention`, `npy_disabled_features`, the effective dispatch flags and a `kernel_group`. Only the two latest shipped rows (the i5-12600KF run, `x86_64_20260827_184645.csv`, and the revision run `TIES_X86_3`) carry those columns; the two earliest also predate `cpu` and `avx512f`, and their kernel is inferred from the level matching an AVX2 host exactly |
+| `platform_registry.csv` | PLAT | one row: architecture, CPU model, `avx512f`, OS, library versions, key numbers — and, from the current notebook onward, `simd_intervention`, `npy_disabled_features`, the effective dispatch flags and a `kernel_group`. Only the three latest shipped rows (the i5-12600KF run, `x86_64_20260827_184645.csv`, and the revision runs `TIES_X86_3` and `TIES_ARM_3`) carry those columns; the two earliest also predate `cpu` and `avx512f`, and their kernel is inferred from the level matching an AVX2 host exactly |
 | `sort_kind_dtype.csv` | R22 | `dtype`, `kind`, `w`, `FPR`, `mean lmax` — the documented `kind='stable'` path against the default, over float64/float32/int64/int32/int16/int8 at w = 257 |
 | `second_statistic.csv` | R23 | `levels`, `mean |r| idiom`, `mean |r| midranks`, `ratio` |
 | `run_log.txt`, `raw/pip_freeze.txt` | — | console log and full environment (AVX-512 run only) |

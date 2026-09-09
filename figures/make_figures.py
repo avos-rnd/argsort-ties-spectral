@@ -23,7 +23,8 @@ Runs used
 ``TIES_ARM_2``   macOS ARM (numpy 2.2.6, scipy 1.18.0)
 ``SIMD_INTERVENTION``  one x86 host (i5-12600KF, numpy 2.5.2), three dispatch arms
 ``TIES_X86_3``   linux x86, AVX2 host (numpy 2.1.3), the revision run with the RL2 decomposition
-``platforms/``   one registry row per run, seven in total
+``TIES_ARM_3``   macOS ARM (numpy 2.2.6), the revision run on the scalar kernel
+``platforms/``   one registry row per run, eight in total
 """
 
 from __future__ import annotations
