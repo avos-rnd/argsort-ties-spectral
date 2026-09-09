@@ -94,14 +94,18 @@ x86 and confirm the predicted discontinuity at exactly one element ($w = 256 \to
 deterministic inputs. Above that length, the observed false-alarm rates separate into repeatable
 groups associated with the recorded or inferred SIMD path: one flagged AVX-512 run gives
 $0.13545$, a partial earlier session from a different notebook reproduces it on every shared
-table, and three AVX2 runs give $0.23110$; the two regimes sit about 25 standard errors apart
+table, and \ed{four AVX2 runs, one of them on an AMD host,} give $0.23110$; the two regimes sit about 25 standard errors apart
 on the same code and seeds. On
 one host we close the weaker half of this claim causally: disabling the vectorised sort path reproduces
 another architecture's eleven recorded quantities exactly. The
 deterministic variant of the
 idiom (\code{pandas rank(method='first')}) fails \emph{harder}, stays inflated up to 8 discrete
 levels, produces identical rejection counts in the recorded cross-platform level scans, and is
-explained parameter-free by a spiked-model calculation. About $10^4$ public Python files match
+explained parameter-free by a spiked-model calculation. \ed{On real five-point questionnaire
+data under a permutation null it rejects $98.5\%$ of windows; on the same windows with their real
+dependence every variant \emph{attenuates} the statistic instead, and an exact identity separates
+the two effects: the tie-breaking displacement removes a fixed fraction of the signal and adds a
+fixed amount of spurious common structure.} About $10^4$ public Python files match
 the idiom.
 We draw the meta-scientific consequence: why ``same code, same data, same seed'' does not specify
 a computational result, and what a reproducibility check must do so this class of defect cannot
@@ -150,6 +154,11 @@ parameter-free by a spiked model (\S\ref{sec:ordinal}).
 defect, as the mechanism predicts (\S\ref{sec:beyond}).
 \textbf{(vi) Meta-scientific consequences:} requirements for reproducibility checking, a
 one-question audit and a one-line fix (\S\ref{sec:meta}).
+\ed{\textbf{(vii) The sign reversal on real data, derived and measured:} under a permutation null
+the idiom inflates the statistic, on the same windows with real dependence it deflates it; an
+exact identity splits the ranks into attenuated signal and injected component, predicts the
+deflation to within $0.002$, and is checked on the same windows with pre-registered expectations,
+one of which failed and is reported (\S\ref{sec:real}, Appendix~\ref{app:decomp}).}
 Everything is released: the package, the artifacts of \ed{seven} runs across three sort kernels,
 the platform registry, and a notebook that recomputes the reported quantities and applies the
 platform-independent midrank control as its hard acceptance gate.
@@ -413,31 +422,25 @@ personality items is real, the idiom \emph{deflates} the statistic instead: mean
 $6.01$ on x86 ($6.03$ on ARM) against $6.28$ for midranks. Thus the implementation moves the statistic in opposite
 directions in these null and dependent samples.
 
-\edp{The reversal is what the mechanism predicts, and the revision measures the prediction on the
-same windows (Appendix~\ref{app:decomp}). Write the ranks of any full-permutation variant as
-midranks plus a displacement inside each tied group, $r_j = m_j + d_j$. Two facts are exact: the
-displacements sum to zero within every tied group, so $d_j \perp m_j$; and $r_j$ is a full
-permutation of $1..w$, so $\|r_j\|^2 = wV$ with $V = (w^2-1)/12$, whereas $\|m_j\|^2 = w(V - T_j)$
-with $T_j$ the classical tie correction. The variant's correlation matrix therefore splits, exactly,
-as $R = S + X + I$: the midrank correlations scaled by $a_j a_k$ with $a_j = \sqrt{1 - T_j/V} < 1$
-(attenuation), a zero-mean cross term, and the Gram matrix of the displacements, which is the
-injected component of \S\ref{sec:ordinal}. On the leading eigenvector $v$ of the midrank matrix,
-attenuation removes a fixed \emph{fraction} of the signal, $(T/V)(\lambda_{\mathrm{mid}} - 1)$ net of
-the injection's diagonal, while the injection adds a fixed \emph{amount} of order $Kt^2$ that does
-not grow with the signal. Under the null the amount wins; on the dependent windows the fraction
-wins. Measured on the $2{,}000$ unpermuted windows: tie share $T/V = 0.054$; attenuation $0.282$
-against the predicted $(T/V)(\lambda_{\mathrm{mid}}-1) = 0.284$; off-diagonal injection $+0.011$;
-cross term $-0.001$; Rayleigh gap $0.006$; together the deficit of $0.266$, exactly. The randomised
-variant, which attenuates without injecting, sits lowest ($6.005$); \code{ordinal}, which injects
-the largest trend, sits highest of the three ($6.054$): the injection is \emph{positive} here
-because the leading eigenvector of these items has alignment $(\sum_j v_j)^2 = 1.59$ with the
-all-ones direction, which is the opposite of what we had pre-registered (Appendix~\ref{app:decomp}).
-The same null also shows what the documented path does to real questionnaire data: \code{ordinal}
-rejects $98.5\%$ of permutation-null windows, against $4.25\%$ for the idiom, $1.25\%$
-randomised and $1.05\%$ midranks. The implementation does not shift the statistic by a
-constant: it rescales the signal and adds an offset, so a recalibration of the null would leave
-the attenuation in place, and what that does to power would still require a dedicated ROC
-analysis.}
+\edp{The reversal is what the mechanism predicts, and Appendix~\ref{app:decomp} measures the
+prediction on the same windows. The ranks of any full-permutation variant are midranks plus a
+displacement inside each tied group, and the displacement does two things at once: it adds
+variance that carries no information about the other columns, which shrinks every real
+correlation by a fixed factor, and, because the sort assigns it from the position index shared by
+every column, it injects a common component of fixed size. The first effect removes a
+\emph{fraction} of the signal, $(T/V)(\lambda_{\mathrm{mid}} - 1)$ with $T/V$ the tie share; the
+second adds an \emph{amount} that does not grow with the signal. Under the null the amount wins;
+on the dependent windows the fraction wins. Measured: $T/V = 0.054$ and attenuation $0.282$
+against $0.284$ predicted, the injection contributes $+0.011$, and the rest of the idiom's deficit
+of $0.266$ is a Rayleigh gap of $0.006$. The randomised variant, which attenuates without
+injecting, sits lowest ($6.005$), and \code{ordinal}, which injects most, highest of the three
+($6.054$): the injection is positive here, the opposite of what we had pre-registered, because the
+leading eigenvector of these items aligns with the all-ones direction. The same null also shows
+what the documented path does to real questionnaire data: \code{ordinal} rejects $98.5\%$ of
+permutation-null windows, against $4.25\%$ for the idiom, $1.25\%$ randomised and $1.05\%$
+midranks. The implementation does not shift the statistic by a constant: it rescales the signal
+and adds an offset, so a recalibration of the null would leave the attenuation in place, and what
+that does to power would still require a dedicated ROC analysis.}
 
 \section{Beyond the largest eigenvalue}
 \label{sec:beyond}
@@ -774,8 +777,8 @@ than the AVX-512-to-AVX2 gap of $0.096$ that \S\ref{sec:platforms} is about.
 \section{The decomposition behind the sign reversal, measured}
 \label{app:decomp}
 
-\edp{A reader of the submitted version asked whether the deflation of \S\ref{sec:real} follows from the
-mechanism or is an empirical observation. The submitted text did not derive it. The derivation is
+\edp{The deflation of \S\ref{sec:real} follows from the mechanism; the first version of this paper
+reported it as an observation. The derivation is
 three lines and is checked here on the same $2{,}000$ bootstrap windows the permutation null uses,
 drawn from the same random stream, so the midrank and idiom means reproduce
 Figure~\ref{fig:likert} to the last digit (that agreement is the block's hard gate).}
