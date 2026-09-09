@@ -294,16 +294,34 @@ A defect that inflates the statistic under the null and attenuates it under the 
 not a level shift. It is a two-sided corruption, and **no post-hoc threshold adjustment
 addresses both directions at once.**
 
+**The reversal is predicted, not just observed (revision, `tiespectra.decomp`).** The ranks of
+any full-permutation variant are midranks plus a displacement inside each tied group, and the
+correlation matrix splits *exactly* as `R = S + X + I`: the midrank correlations shrunk by
+`sqrt(1 − T_j/V)` (attenuation — the displacement is variance that carries no information about
+the other columns), a zero-mean cross term, and the Gram matrix of the displacements (the injected
+common component). Attenuation removes a fixed **fraction** of the signal, `(T/V)(λ_mid − 1)`;
+the injection adds a fixed **amount**. Under the null the amount wins; under real dependence the
+fraction wins. Measured on the same 2 000 windows: tie share `T/V = 0.054`, attenuation 0.282
+against 0.284 predicted, injection +0.011 (x86) / +0.031 (ARM, a shared pattern with almost no
+linear trend), Rayleigh gap 0.006 — the idiom's deficit of 0.266, exactly. One pre-registered
+expectation was wrong and is reported as such: the injection is *positive* here (the leading
+eigenvector aligns with the all-ones direction, `(Σv)² = 1.59`), so it slightly offsets the
+deflation, and `ordinal` sits *above* the idiom on dependent windows (6.054 > 6.015 > randomised
+6.005; midranks 6.280). On the same real null, `ordinal` (= `pandas rank(method='first')`)
+rejects **98.5 %** of windows.
+
 <p align="center">
-  <img src="docs/img/fig6_likert.png" width="94%" alt="Left: permutation-null false alarms on real Likert data. Right: mean statistic on unpermuted windows">
+  <img src="docs/img/fig6_likert.png" width="98%" alt="Left: permutation-null false alarms of the four variants on real Likert data. Middle: mean statistic of the four variants on unpermuted windows. Right: the idiom's deficit split exactly into attenuation, injection and Rayleigh gap">
 </p>
 
 <p align="center"><sub>
 Real 5-point questionnaire data, both directions of the corruption. <b>(a)</b> Under a
 permutation null — where every rejection is a false alarm by construction — the idiom inflates,
-and by a machine-dependent amount. <b>(b)</b> On the unpermuted windows, where the dependence
-between personality items is real, the same idiom <b>deflates</b> the statistic. No threshold
-adjustment fixes both directions at once.
+by a machine-dependent amount, and the deterministic <code>ordinal</code> path rejects 98.5 % of
+windows. <b>(b)</b> On the unpermuted windows, where the dependence between personality items is
+real, every full-permutation variant sits <b>below</b> midranks, in the order fixed by the sign of
+the injection. <b>(c)</b> The idiom's deficit split exactly: attenuation, then the signed injection
+with the cross term, then the Rayleigh gap. No threshold adjustment fixes both directions at once.
 </sub></p>
 
 *On ARM the Likert inflation (1.65 %) is not resolved at 2 000 permutations — the intervals
@@ -342,7 +360,7 @@ single check costs seconds and catches this entire failure class.
 | [`manuscript/`](manuscript/) | The paper (`main.tex`, `main.pdf`), bibliography, figures |
 | [`src/tiespectra/`](src/tiespectra/) | The package: the four variants, the sort probe, the experiments, the spiked model — numpy-style docstrings throughout |
 | [`notebooks/`](notebooks/) | Full reproduction as a regression test; also a 2-minute `PROBE` mode for adding a machine |
-| [`data/`](data/) | Eight runs across three sort paths, the single-host SIMD intervention, the earlier AVX-512 probe tables, the platform registry |
+| [`data/`](data/) | Eight runs across three sort paths (`TIES_X86_3` and `TIES_ARM_3` are the revision runs and carry the decomposition tables), the single-host SIMD intervention, the earlier AVX-512 probe tables, the platform registry |
 | [`figures/make_figures.py`](figures/make_figures.py) | Renders every manuscript figure from the CSVs in `data/` |
 | [`tests/`](tests/) | `pytest` suite: contracts and directions, **never magnitudes** — those are platform-dependent |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to send a platform row, which is the ask |
@@ -424,6 +442,16 @@ paths.
 **Version-dependent, and labelled as such:** tie-break stability on a fully tied array. It
 collapsed at *w* = 257 on NumPy 2.0.2 and does not on 2.5.2, while the realized level is
 unchanged. We treat it as a diagnostic of which kernel ran, not as the invariant.
+
+**Explained, not merely observed (revision):** the sign reversal on real data, by the exact split
+`R = S + X + I` above, with the deficit predicted to within 0.002 and checked on the same windows
+with pre-registered expectations (one failed and is reported).
+
+**A known limitation of the jitter implementation of randomised tie-breaking:** two jitter draws
+can land within the float64 resolution of an integer level (probability about 1e-9 per pair). In
+the 2 000 Big Five windows this happened once; the two kernels broke that exact tie differently,
+moving one window's λ<sub>max</sub> by 1.3e-4 and the mean by 6e-8. Every other randomised quantity
+agrees across architectures to 1e-14.
 
 **Not claimed:** any point value of the unstable regime without stating the kernel it was
 measured on. As for generality beyond the spectral statistic — a second, non-spectral statistic
