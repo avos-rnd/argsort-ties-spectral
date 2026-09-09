@@ -32,6 +32,10 @@ Module map
     on real data.
 :mod:`tiespectra.spike`
     Parameter-free spiked-model account of the deterministic failure curve.
+:mod:`tiespectra.decomp`
+    The exact split ``R = S + X + I`` of a full-permutation variant's correlation
+    matrix into attenuated signal, cross term and injected component: why the
+    idiom inflates under the null and deflates under real dependence.
 :mod:`tiespectra.threshold`
     The calibrated spectral threshold the damage is measured against.
 :mod:`tiespectra.tracy_widom`
@@ -63,7 +67,7 @@ different ones.
 
 from __future__ import annotations
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 from .artifacts import (load, load_manifest, load_platform_registry,
                         load_scorecard)

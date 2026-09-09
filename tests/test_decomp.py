@@ -31,7 +31,9 @@ def test_split_reconstructs_the_variant_correlation_matrix(levels):
 
 def test_tie_free_data_has_no_displacement():
     rng = np.random.default_rng(1)
-    X = rng.standard_normal((5, 50, 4))
+    # integer-spaced values: tie-free, and no jitter of scale 1e-6 can reorder them
+    X = np.stack([np.stack([rng.permutation(50) for _ in range(4)], axis=1)
+                  for _ in range(5)]).astype(np.float64)
     out = decompose_window_block(X, np.random.default_rng(2))
     for name in FULL_PERMUTATION_VARIANTS:
         assert np.allclose(out[f'lam_{name}'], out['lam_midranks'], atol=1e-9)
@@ -63,7 +65,12 @@ def test_rayleigh_bound_holds_on_every_window():
     out = decompose_window_block(X, np.random.default_rng(6))
     for name in FULL_PERMUTATION_VARIANTS:
         assert np.all(out[f'lam_{name}'] >= out[f'rayleigh_{name}'] - 1e-9)
+        # v'Iv is a Gram form: never negative; its diagonal is the v-weighted tie share
+        assert np.all(out[f'inject_{name}'] >= -1e-12)
+        assert np.allclose(out[f'inject_{name}'] - out[f'inject_offdiag_{name}'],
+                           out['tie_share_v'], atol=1e-12)
     assert np.all(out['alignment'] >= 0)
+    assert np.all(out['tie_share_v'] > 0)
 
 
 def test_same_stream_reproduces_the_permutation_null_experiment():

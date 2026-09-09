@@ -196,6 +196,7 @@ is in the companion repository's `RUNNING_EXPERIMENTS.md`; use it with
 | RA | The platform registry row for this host | `platforms/*.csv` |
 | RG | GitHub code-search replication (skipped without a token) | `github_idiom.csv` |
 | RL | Big Five Likert data under a permutation null | `likert_big5.csv` |
+| RL2 | The decomposition behind the sign reversal on the Big Five windows (same stream as RL; **contains the second hard gate**, RL2.1) | `likert_big5_decomp.csv`, `likert_big5_ingredients.csv`, `likert_big5_null.csv`, `likert_big5_windows.csv` |
 | trend | Direct measurement of the index trend, 1/L | `trend_random.csv` |
 
 `PROBE` mode runs R11 (L = 2, 3, 4), R15 and the registry row only. R13 and RL stay

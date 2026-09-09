@@ -34,11 +34,26 @@ gives the Rayleigh bound
 
 .. math:: \\lambda_{\\max}(R) \\ge v^\\top S v + v^\\top X v + v^\\top I v ,
 
-and, for equal tie corrections, :math:`v^\\top S v = (1 - T/V)\\,\\lambda_{\\text{mid}}`:
-the attenuation removes a fixed *fraction* of the midrank statistic, so it scales with
-the signal, while :math:`v^\\top I v` does not.  Under the null the injected term wins
-(inflation); under a strong real signal the attenuation wins (deflation).  Whether the
-injected term raises or lowers the statistic depends on the alignment
+and, for equal tie corrections, :math:`v^\\top S v = (1 - T/V)\\,\\lambda_{\\text{mid}}`.
+
+One bookkeeping point decides how the split reads.  :math:`I` is a Gram matrix, hence
+positive semidefinite, and its diagonal is exactly :math:`I_{jj} = T_j/V` (the diagonal
+of :math:`R` is 1 while that of :math:`S` is :math:`1 - T_j/V`).  So :math:`v^\\top I v \\ge 0`
+always, and the part of it that carries a sign is the *off-diagonal* part
+:math:`v^\\top I v - \\sum_j v_j^2 T_j/V`, which for a common trend :math:`t` is
+:math:`t^2[(\\sum_j v_j)^2 - 1]`.  Netting the diagonal out of the attenuation gives the
+first-order statement used in the paper:
+
+.. math:: \\lambda_{\\text{mid}} - \\lambda_{\\max}(R) \\approx
+          \\tfrac{T}{V}(\\lambda_{\\text{mid}} - 1) \\;-\\; v^\\top X v
+          \\;-\\; \\big[v^\\top I v - \\textstyle\\sum_j v_j^2 T_j/V\\big]
+          \\;-\\; \\text{(Rayleigh gap)} ,
+
+exact except for the last term, which is :math:`\\ge 0`.  The attenuation removes a fixed
+*fraction* of the signal, so it scales with :math:`\\lambda_{\\text{mid}} - 1`; the
+off-diagonal injection is a fixed *amount* that does not.  Under the null the amount wins
+(inflation); under a strong real signal the fraction wins (deflation).  Whether the
+off-diagonal injection raises or lowers the statistic depends on the alignment
 :math:`(\\sum_j v_j)^2` between the leading eigenvector and the all-ones direction along
 which the injection points.
 
@@ -144,6 +159,9 @@ def decompose_window_block(X, rng_jitter):
         ``signal_attenuated`` = ``v'Sv``; ``tie_share`` = mean over columns of
         ``T_j / V``; ``alignment`` = ``(sum_j v_j)^2``; and per full-permutation
         variant ``cross_<v>`` = ``v'Xv``, ``inject_<v>`` = ``v'Iv``,
+        ``inject_offdiag_<v>`` = ``v'Iv`` minus the v-weighted tie share (the signed
+        part of the injection), ``tie_share_v`` = ``sum_j v_j^2 T_j/V``,
+        ``attenuation_net`` = ``lam_midranks - v'Sv - tie_share_v``,
         ``rayleigh_<v>`` = their sum with the signal, ``trend_<v>`` = mean over
         columns of the correlation between the ranks and the position index, and
         ``trend2_<v>`` = mean of its square.
@@ -166,11 +184,15 @@ def decompose_window_block(X, rng_jitter):
         'tie_share': 1.0 - (mc ** 2).sum(axis=1).mean(axis=1) / (w * V),
         'alignment': v.sum(axis=1) ** 2,
     }
+    # v-weighted tie share sum_j v_j^2 T_j / V: the diagonal of every I_variant on v.
+    out['tie_share_v'] = ((v ** 2) * (1.0 - (mc ** 2).sum(axis=1) / (w * V))).sum(axis=1)
+    out['attenuation_net'] = out['lam_midranks'] - out['signal_attenuated'] - out['tie_share_v']
     idx = np.arange(w, dtype=np.float64) - (w - 1) / 2.0
     idx_norm = np.sqrt((idx ** 2).sum())
     for name in FULL_PERMUTATION_VARIANTS:
         out[f'cross_{name}'] = quad(dec[f'X_{name}'])
         out[f'inject_{name}'] = quad(dec[f'I_{name}'])
+        out[f'inject_offdiag_{name}'] = out[f'inject_{name}'] - out['tie_share_v']
         out[f'rayleigh_{name}'] = (out['signal_attenuated'] + out[f'cross_{name}']
                                    + out[f'inject_{name}'])
         rc = dec[f'ranks_{name}'] - dec[f'ranks_{name}'].mean(axis=1, keepdims=True)
@@ -262,6 +284,8 @@ def dependent_window_decomposition(data, K, w, n_perm, threshold, rng, rng_jitte
                 'signal attenuated (v\'Sv)': float(WIN['signal_attenuated'].mean()),
                 'cross (v\'Xv)': float(WIN[f'cross_{name}'].mean()),
                 'injected (v\'Iv)': float(WIN[f'inject_{name}'].mean()),
+                'injected off-diagonal (v\'Iv - v-weighted T/V)':
+                    float(WIN[f'inject_offdiag_{name}'].mean()),
                 'Rayleigh bound': float(WIN[f'rayleigh_{name}'].mean()),
                 'Rayleigh gap (lmax - bound)': float(gap.mean()),
                 'fraction of windows with lmax >= bound': float((gap >= -1e-9).mean()),
@@ -280,8 +304,11 @@ def dependent_window_decomposition(data, K, w, n_perm, threshold, rng, rng_jitte
         'tie share T/V (max over windows)': float(WIN['tie_share'].max()),
         'predicted attenuation T/V*(lmax_mid-1)':
             float((WIN['tie_share'] * (WIN['lam_midranks'] - 1)).mean()),
-        'measured attenuation lmax_mid - v\'Sv':
+        'measured attenuation gross (lmax_mid - v\'Sv)':
             float((WIN['lam_midranks'] - WIN['signal_attenuated']).mean()),
+        'v-weighted tie share (sum v_j^2 T_j/V)': float(WIN['tie_share_v'].mean()),
+        'measured attenuation net of diagonal (lmax_mid - v\'Sv - v-weighted T/V)':
+            float(WIN['attenuation_net'].mean()),
         'alignment (sum v)^2 (mean)': float(WIN['alignment'].mean()),
         'alignment (sum v)^2 (median)': float(WIN['alignment'].median()),
         'fraction of windows with alignment < 1': float((WIN['alignment'] < 1).mean()),

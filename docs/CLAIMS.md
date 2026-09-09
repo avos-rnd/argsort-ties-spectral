@@ -9,7 +9,7 @@ moves no reported rate.
 
 * The failure class: a deterministic, column-common tie-breaking pattern injects a spurious
   common factor, and the spectral test fires on pure noise.
-* The whole bitonic regime, w ≤ 256 on x86: realized level 1.0000 on binary data.
+* The bitonic regime, w ≤ 256 on x86: realized level 1.0000 on binary data at w = 200–256 for K ≥ 10, and 0.71–0.99 at the smallest geometries (K = 5, w ≤ 100).
 * The one-element jump in the recorded NumPy 2.0.2 x86 runs: tie-break stability 1.000 → 0.000
   between w = 256 and w = 257, measured on deterministic inputs with no randomness. This
   diagnostic is version-dependent: the AVX2 i5-12600KF run on NumPy 2.5.2 remains at 1.000,
@@ -22,7 +22,7 @@ moves no reported rate.
 ## Reproducible with a platform label
 
 * The magnitude of the residual failure above w = 256: 0.23110 on AVX2 hosts and 0.73910 on ARM,
-  each identical to the last digit across two separate sessions; 0.13545 on the one flagged
+  each identical to the last digit across three separate sessions (NumPy 2.0.2, 2.1.3 and 2.5.2 on AVX2); 0.13545 on the one flagged
   AVX-512 host shipped here, reproduced by an earlier partial session whose four probe tables are
   shipped as `data/TIES_AVX512_PRIOR/` and whose CPU flags were not recorded.
 * The 16-cell failure map at w = 400, which differs between kernels cell by cell and matches

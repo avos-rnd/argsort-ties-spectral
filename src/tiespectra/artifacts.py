@@ -13,7 +13,7 @@ Numbers are never touched, only labels.
 The platform registry
 ---------------------
 :func:`load_platform_registry` concatenates every run's one-line registry entry
-into a single table.  Two of the five shipped rows predate the introduction of
+into a single table.  Two of the seven shipped rows predate the introduction of
 the ``cpu`` and ``avx512f`` columns; they are kept, with those fields missing,
 because dropping them would hide the two runs that motivated adding the columns
 in the first place.

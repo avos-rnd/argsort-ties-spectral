@@ -137,9 +137,9 @@ the result is not explained by a small error in the chosen threshold (\S\ref{sec
 \textbf{(ii) Mechanism to the line of code:} a hard-coded \code{256} in the vendored SIMD sort
 predicts a discontinuity between lengths 256 and 257, confirmed on deterministic inputs
 (\S\ref{sec:mechanism}).
-\textbf{(iii) Irreproducibility, made attributable:} \ed{the residual magnitude is indexed by
+\textbf{(iii) Irreproducibility, made attributable:} the residual magnitude is indexed by
 the sort path: causally for the vector-to-scalar transition, which we demonstrate by
-intervention on one host, and observationally for the AVX-512-to-AVX2 split}
+intervention on one host, and observationally for the AVX-512-to-AVX2 split
 (\S\ref{sec:platforms}).
 \textbf{(iv) The deterministic twin is worse:} \code{pandas rank(method='first')} fails harder,
 up to 8 levels, with identical rejection counts in all recorded level scans, and is explained
@@ -148,7 +148,7 @@ parameter-free by a spiked model (\S\ref{sec:ordinal}).
 defect, as the mechanism predicts (\S\ref{sec:beyond}).
 \textbf{(vi) Meta-scientific consequences:} requirements for reproducibility checking, a
 one-question audit and a one-line fix (\S\ref{sec:meta}).
-Everything is released: the package, the artifacts of \ed{six} runs across three sort kernels,
+Everything is released: the package, the artifacts of six runs across three sort kernels,
 the platform registry, and a notebook that recomputes the reported quantities and applies the
 platform-independent midrank control as its hard acceptance gate.
 
@@ -189,15 +189,15 @@ null windows per cell, $\alpha = 0.01$, and CPU-only execution by design: the ti
 semantics of \code{np.argsort} are the object of study, and a GPU sort would substitute
 different ones.
 
-\ed{Here $L$ denotes the number of equally likely discrete levels in the coarsened data.} Each
+Here $L$ denotes the number of equally likely discrete levels in the coarsened data. Each
 $(L, \text{variant})$ cell draws its own random stream, so the four variants see
 statistically identical data rather than identical draws; what is shared is the design, which is
 what allows a difference to be attributed to the tie-breaking rule. Every experiment carries the
 \emph{midrank control} on that same design. The control is platform-independent by construction
 and is the paper's single hard gate: if it drifted, the effect could be blamed on the pipeline,
 the threshold or the generator rather than on the ranking. It does not drift: it stays within
-$0.00795$--$0.01170$ over every geometry measured here. \ed{One methodological trap that cost us a
-false result is recorded in Appendix~\ref{app:paths}.}
+$0.00795$--$0.01170$ over every geometry measured here. One methodological trap that cost us a
+false result is recorded in Appendix~\ref{app:paths}.
 
 \section{Data}
 \label{sec:data}
@@ -217,13 +217,13 @@ five-point items, of which we use $K = 20$ items and windows of $w = 200$ respon
 redistribute it; the notebook downloads it and stores only derived per-window statistics.
 
 \paragraph{Prevalence, and the platform registry.}
-A GitHub code search on 2026-08-17 counted public Python files matching the idiom; \ed{we report
-this dated snapshot rather than a current census}. The counts are approximate, and one of four
+A GitHub code search on 2026-08-17 counted public Python files matching the idiom; we report
+this dated snapshot rather than a current census. The counts are approximate, and one of four
 planned queries failed with HTTP 503 and is excluded rather than estimated. Each run also writes
 one registry row with architecture, library versions and the key measurements; the CPU model and
 the AVX-512 flag entered the schema at the third run and the full SIMD dispatch state at the
-sixth. \ed{Six rows are shipped, over three sort
-kernels, two architectures and three NumPy versions}: the registry is the evidence that the
+sixth. Six rows are shipped, over three sort
+kernels, two architectures and three NumPy versions: the registry is the evidence that the
 failure magnitude is a function of the kernel, and an outside contributor can extend it with two
 minutes of compute.
 
@@ -247,10 +247,10 @@ tie-breaking variants on identical designs (Figure~\ref{fig:levels}). On binary 
 $100\%$ of pure-noise windows on x86 and $64.5\%$ on ARM; at $L = 3$ it is still $0.506$ on
 x86; by $L = 8$ it has returned to nominal. Midranks and randomised breaking hold the level within
 Monte-Carlo error at every $L$, and their rejection counts agree between the recorded platforms.
-\ed{The scan in full is
-Table~\ref{tab:levels}.}
+The scan in full is
+Table~\ref{tab:levels}.
 
-One cell is not a result, so \ed{Appendix~\ref{app:map}} maps the failure over a $4\times4$ grid
+One cell is not a result, so Appendix~\ref{app:map} maps the failure over a $4\times4$ grid
 of geometries on binary data with the midrank control in every cell. The idiom reaches $1.000$ in
 9 of 16 cells; the control stays within $0.00795$--$0.01170$ everywhere, which is the paper's
 single hard gate and the reason the effect cannot be blamed on the pipeline, the threshold or the
@@ -291,7 +291,7 @@ That constant yields a falsifiable prediction: the behaviour must change between
 Figure~\ref{fig:mechanism} in Appendix~\ref{app:plat} confirms it. The probe measures two quantities on deterministic inputs, and consumes no
 randomness, so neither can be a sampling accident.
 
-\edp{We state the discontinuity on the quantity that carries the mechanism, and are precise about
+We state the discontinuity on the quantity that carries the mechanism, and are precise about
 the one that does not. The \emph{injected trend} (the correlation between the idiom's ranks of
 an alternating $1,0,1,0,\dots$ pattern and the position index) collapses from $0.369$ at
 $w = 256$ to near zero at $w = 257$ ($-0.015$ to $-0.012$ across the recorded x86 runs), on both
@@ -301,7 +301,7 @@ invariant in the recorded x86 runs.
 measured it reads $0.000$ on 2.0.2 and $1.000$ on 2.5.2, while the realized level is unchanged at
 $0.23110$ across both (Appendix~\ref{app:plat}). We did not verify which submodule commit 2.5.2
 vendors; the changed probe behaviour is consistent with a different one. An all-equal array is a degenerate input on which a kernel
-may take an early exit, so we treat it as a diagnostic and claim no evidential weight for it.}
+may take an early exit, so we treat it as a diagnostic and claim no evidential weight for it.
 
 Order-preservation below the threshold is in any case a claim about \emph{fully} tied inputs; on
 partially tied data the network is not exactly stable, visible in our own measurements (a trend of
@@ -343,25 +343,25 @@ all four tables, exactly. Agreement between two code bases supports the assignme
 recording a label, so this grouping stays observational rather than a complete causal identification
 of the kernel effect.
 
-\edp{The registry is observational; one of the two transitions is not. On a single x86 host, with
+The registry is observational; one of the two transitions is not. On a single x86 host, with
 the same code, data and seed, disabling the vectorised sort path moves \emph{all eleven} recorded
 quantities onto the values recorded on Apple silicon, each to its last stored digit
 (Figure~\ref{fig:intervention}). Nothing but the dispatch changed, so for the vector-to-scalar
 transition the sort path is identified as the cause, and the ARM figures are a property of the
 scalar kernel rather than of the architecture. The AVX-512-to-AVX2 split remains observational: no
-single machine has traversed that boundary.}
+single machine has traversed that boundary.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.86\textwidth]{fig7_intervention.pdf}
-  \caption{\ed{One host, one switch. Filled orange, an Intel Core i5-12600KF as it comes;
+  \caption{One host, one switch. Filled orange, an Intel Core i5-12600KF as it comes;
   filled blue, the same host (a fresh process) with the vectorised \code{argsort} path disabled before NumPy
   was imported; open ring, the value recorded on an Apple M1 Pro: a different machine,
   architecture and library version. All eleven land on the ring under exact float equality. The
   placebo arm is the control: this host has no AVX-512, so requesting that intervention moves none
   of the eleven. Ticks on the $w = 257$ row are the six registry runs. Daggered rows are the fully
   tied probe, whose \emph{baseline} moved with NumPy 2.5.2; a diagnostic of the kernel, not an
-  invariant of the method.}}
+  invariant of the method.}
   \label{fig:intervention}
 \end{figure}
 
@@ -439,8 +439,8 @@ is to run the pipeline once on \emph{degenerate} inputs whose answer is known: f
 null-hypothesis pipeline, pure noise, then pure noise \emph{coarsened} to a few levels.
 
 \paragraph{The environment record needs hardware coordinates.} Package versions, container digests
-and seeds do not determine the result here; \ed{the recorded SIMD-kernel groups separate the
-observed regimes}. Provenance schemas should
+and seeds do not determine the result here; the recorded SIMD-kernel groups separate the
+observed regimes. Provenance schemas should
 record the microarchitectural features that dispatch numerical kernels, as they record library
 versions. Absent that field, the honest description of our own first measurement was
 ``irreproducible'', and it was wrong.
@@ -450,7 +450,7 @@ same inputs, three code paths reproduced across every platform and library versi
 fourth did not. Claims should be scoped to the path, and a pipeline can be \emph{designed}
 reproducible by avoiding kernel-dispatched operations on tied data.
 
-\paragraph{Prevalence, the audit and the fix.} \ed{The 2026-08-17 GitHub code-search snapshot matched}
+\paragraph{Prevalence, the audit and the fix.} The 2026-08-17 GitHub code-search snapshot matched
 $10{,}176$ Python files on \code{np.argsort(np.argsort(}, $3{,}408$ on
 \code{.argsort().argsort()} and $2{,}756$ on \code{rank(method='first')}: counts of a literal
 pattern, enough to justify a linter rule and not enough to quantify harm in the wild. The audit is
@@ -484,27 +484,27 @@ threshold family; \S\ref{sec:beyond} adds a second statistic in the same directi
 the mechanism without charting its reach. Six runs assigned to three recorded or inferred path
 groups establish repeatability \emph{within} those groups and differences \emph{between} them,
 not a complete causal map of kernels: we have
-tested neither AMD Zen nor an ARM server part. \ed{The registry is observational: it establishes
+tested neither AMD Zen nor an ARM server part. The registry is observational: it establishes
 repeatability within the recorded kernel groups
 but cannot rule out every coordinate co-varying with those groups. The intervention closes the
 vector-to-scalar half of the claim on one host; the AVX-512 half stays observational because no
 available machine has both paths, and a second flagged AVX-512 host remains the single most
-useful contribution an outside reader could make.}
+useful contribution an outside reader could make.
 The prevalence count inherits GitHub's indexing and counts files rather than executions: a triage
 signal; it does not estimate the damage.
 
 \paragraph{A moving target.} Everything about the mechanism is pinned to specific vendored code
 (a submodule commit, a file, a line, a literal), which is what makes it checkable and what
 makes it perishable. The constant can move; the AVX2 path did not exist before NumPy 2.0;
-\ed{one of our own probes already answers differently on a newer NumPy (\S\ref{sec:mechanism})}.
+one of our own probes already answers differently on a newer NumPy (\S\ref{sec:mechanism}).
 What survives a version bump is the \emph{class} of failure; the number 256 need not.
 
 \section{Conclusion}
 
 A one-line idiom, exactly correct on continuous data, turns a $1\%$ test into a $100\%$ test on
 tied data. The transition is localised to one hard-coded constant in vendored SIMD code; the
-residual magnitude above it is fixed to all reported digits \ed{within the recorded kernel
-groups}; and the \emph{documented} tie-breaking
+residual magnitude above it is fixed to all reported digits within the recorded kernel
+groups; and the \emph{documented} tie-breaking
 path is the one that fails hardest. Two one-line fixes restore nominal calibration within
 Monte-Carlo error in every tested cell and platform. The
 meta-scientific reading is the one we would keep if the numbers changed: re-execution certifies
@@ -546,7 +546,7 @@ responsibility for all content.
     \midrule
     linux x86 & AVX2 (\code{avx512f=False})    & 2.0.2 & $0.000$ & $1.0000$ & $\mathbf{0.23110}$ \\
     linux x86 & AVX2 (inferred, no flag)      & 2.0.2 & $0.000$ & $1.0000$ & $\mathbf{0.23110}$ \\
-    \ed{linux x86} & \ed{AVX2 (Core i5-12600KF)}  & \ed{2.5.2} & \ed{$1.000$} & \ed{$1.0000$} & $\mathbf{0.23110}$ \\
+    linux x86 & AVX2 (Core i5-12600KF)  & 2.5.2 & $1.000$ & $1.0000$ & $\mathbf{0.23110}$ \\
     \midrule
     macOS ARM & no SIMD argsort dispatch          & 2.2.6 & $0.0117$ & $0.7388$ & $\mathbf{0.73910}$ \\
     macOS ARM & as above, earlier run             & 2.2.6 & $0.0117$ & $0.7388$ & $\mathbf{0.73910}$ \\
@@ -554,12 +554,12 @@ responsibility for all content.
   \end{tabular}
 \end{table}
 
-\edp{The fourth row is the reason \S\ref{sec:mechanism} states the boundary claim on the injected
+The fourth row is the reason \S\ref{sec:mechanism} states the boundary claim on the injected
 trend rather than on stability. It is an AVX2 host like the two above it and it returns the same
 $\FPR$ to five digits, but on NumPy 2.5.2 a fully tied array keeps all of its positions above the
 length threshold where on 2.0.2 it keeps none. The realized level, the quantity the paper is
 about, does not move across that version change; the degenerate-input diagnostic does. We
-report both rather than the flattering one.}
+report both rather than the flattering one.
 
 \begin{figure}[t]
   \centering
@@ -788,7 +788,7 @@ different streams could never establish it.
 \section{Reproducibility statement}
 
 Every number in this paper is recomputable from saved run artifacts, and the anonymized
-repository contains all of them: the analysis package, the artifacts of \ed{six} full-scale runs on
+repository contains all of them: the analysis package, the artifacts of six full-scale runs on
 three sort kernels, the platform registry, the figure scripts that render each figure from a
 specific CSV, and a reproduction notebook that recomputes the reported quantities and writes a
 scorecard. Most scorecard entries are reference-only \emph{by design}, because the quantities are

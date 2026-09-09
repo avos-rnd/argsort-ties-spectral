@@ -22,7 +22,8 @@ Runs used
 ``TIES_AVX512``  linux x86, AVX-512 host (same library versions)
 ``TIES_ARM_2``   macOS ARM (numpy 2.2.6, scipy 1.18.0)
 ``SIMD_INTERVENTION``  one x86 host (i5-12600KF, numpy 2.5.2), three dispatch arms
-``platforms/``   one registry row per run, six in total
+``TIES_X86_3``   linux x86, AVX2 host (numpy 2.1.3), the revision run with the RL2 decomposition
+``platforms/``   one registry row per run, seven in total
 """
 
 from __future__ import annotations
@@ -50,6 +51,8 @@ C = {'blue': '#0072B2', 'orange': '#E69F00', 'green': '#009E73', 'red': '#D55E00
 RUN_X86 = 'data/TIES_X86_2'
 RUN_AVX512 = 'data/TIES_AVX512'
 RUN_ARM = 'data/TIES_ARM_2'
+#: The revision run (AVX2 host, numpy 2.1.3) that carries the RL2 decomposition tables.
+RUN_X86_3 = 'data/TIES_X86_3'
 OUT_DIR = 'manuscript/figures'
 #: README illustrations. GitHub does not render PDFs inline, so the same figures
 #: are also written as PNGs, at screen resolution and on an opaque background.
@@ -315,32 +318,100 @@ def fig_platforms():
 
 
 def fig_likert():
-    """Figure 6 -- the field test on real 5-level Likert data."""
+    """Figure 6 -- the field test on real 5-level Likert data, and the decomposition.
+
+    Panel (a): permutation-null false alarms of the four variants. Panel (b): the
+    mean statistic on the unpermuted windows, where the dependence is real, with
+    paired standard errors against midranks. Panel (c): the idiom's deficit split
+    exactly into attenuation, injection (with the cross term) and the Rayleigh gap,
+    on the leading midrank eigenvector -- see ``tiespectra.decomp``.
+    """
     lx = load(RUN_X86, 'likert_big5')
     la = load(RUN_ARM, 'likert_big5')
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 2.5))
+    dsum = load(RUN_X86_3, 'likert_big5_decomp').set_index('variant')
+    ding = load(RUN_X86_3, 'likert_big5_ingredients').iloc[0]
+    fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(10.5, 2.6),
+                                     gridspec_kw={'width_ratios': [1.1, 1.1, 1.0]})
 
-    labels = ['idiom\n(x86)', 'idiom\n(ARM)', 'midranks\n(same on both)']
+    # (a) under the null
+    labels = ['idiom\n(x86)', 'idiom\n(ARM)', 'ordinal', 'random-\nised', 'mid-\nranks']
     values = [float(lx['FPR idiom'].iloc[0]), float(la['FPR idiom'].iloc[0]),
+              float(dsum.loc['ordinal', 'null FPR']), float(dsum.loc['randomized', 'null FPR']),
               float(lx['FPR midranks'].iloc[0])]
-    a1.bar(labels, values, color=[C['red'], C['cyan'], C['green']], width=0.6)
+    colors = [C['red'], C['cyan'], C['orange'], C['blue'], C['green']]
+    a1.bar(labels, values, color=colors, width=0.6)
     for i, v in enumerate(values):
-        a1.annotate(f'{v:.4f}', (i, v), ha='center', va='bottom', fontsize=8)
-    # The third bar sits almost exactly on the nominal line, so a label anchored
-    # there lands on its value; a legend in the free upper-right corner does not.
+        a1.annotate(f'{v:.4f}' if v < 0.1 else f'{v:.3f}', (i, v), ha='center',
+                    va='bottom', fontsize=7)
     a1.axhline(ALPHA, color=C['black'], ls='--', lw=1.1, label='nominal 0.01')
+    a1.set_yscale('log')
+    a1.set_ylim(3e-3, 2.0)
     a1.legend(frameon=False, fontsize=7, loc='upper right')
+    a1.tick_params(axis='x', labelsize=7)
     a1.set_ylabel('permutation-null false alarms')
-    a1.set_title('(a) under the null: the idiom inflates', fontsize=9)
+    a1.set_title('(a) under the null: injection inflates', fontsize=9)
 
+    # (b) under real dependence
+    names = ['idiom\n(x86)', 'idiom\n(ARM)', 'ordinal', 'random-\nised', 'mid-\nranks']
     means = [float(lx['mean lmax idiom (real windows)'].iloc[0]),
+             float(la['mean lmax idiom (real windows)'].iloc[0]),
+             float(dsum.loc['ordinal', 'mean lmax (dependent windows)']),
+             float(dsum.loc['randomized', 'mean lmax (dependent windows)']),
              float(lx['mean lmax midranks (real windows)'].iloc[0])]
-    a2.bar(['idiom', 'midranks'], means, color=[C['red'], C['green']], width=0.5)
+    errs = [float(dsum.loc['idiom', 'SE deficit (paired)']), np.nan,
+            float(dsum.loc['ordinal', 'SE deficit (paired)']),
+            float(dsum.loc['randomized', 'SE deficit (paired)']), 0.0]
+    x = np.arange(len(names))
+    a2.axhline(means[-1], color=C['green'], lw=1.0, ls=':')
+    a2.errorbar(x, means, yerr=[e if np.isfinite(e) else 0 for e in errs], fmt='none',
+                ecolor=C['grey'], elinewidth=1, capsize=2)
+    a2.scatter(x, means, c=colors, s=36, zorder=3)
     for i, v in enumerate(means):
-        a2.annotate(f'{v:.2f}', (i, v), ha='center', va='bottom', fontsize=8)
-    a2.set_ylim(0, max(means) * 1.25)
+        a2.annotate(f'{v:.3f}', (i, v), xytext=(0, 7), textcoords='offset points',
+                    ha='center', fontsize=7)
+    a2.set_xticks(x)
+    a2.set_xticklabels(names, fontsize=7)
+    lo, hi = min(means), max(means)
+    a2.set_ylim(lo - 0.25 * (hi - lo) - 0.05, hi + 0.35 * (hi - lo) + 0.05)
     a2.set_ylabel(r'mean $\lambda_{\max}$, unpermuted windows')
-    a2.set_title('(b) under real dependence: the idiom deflates', fontsize=9)
+    a2.set_title('(b) under real dependence: attenuation wins', fontsize=9)
+
+    # (c) waterfall of the idiom's deficit on the leading midrank eigenvector: exact split,
+    # attenuation net of the injection's diagonal, then the signed (off-diagonal) injection
+    # with the cross term, then the Rayleigh gap
+    lam_mid = float(ding['mean lmax midranks'])
+    att_net = float(ding["measured attenuation net of diagonal (lmax_mid - v'Sv - v-weighted T/V)"])
+    inj = (float(dsum.loc['idiom', "injected off-diagonal (v'Iv - v-weighted T/V)"])
+           + float(dsum.loc['idiom', "cross (v'Xv)"]))
+    bound = float(dsum.loc['idiom', 'Rayleigh bound'])
+    lam_idiom = float(dsum.loc['idiom', 'mean lmax (dependent windows)'])
+    after_att = lam_mid - att_net
+    assert abs(after_att + inj - bound) < 1e-9, 'the waterfall must close exactly'
+    steps = [('midranks', lam_mid, None, C['green']),
+             ('attenuation\n' + r'$\approx -\,T/V\,(\lambda_{\mathrm{mid}}-1)$', after_att, lam_mid,
+              C['red']),
+             ('off-diagonal\ninjection + cross', bound, after_att, C['orange']),
+             ('Rayleigh\ngap', lam_idiom, bound, C['grey'])]
+    for i, (lab, val, base, col) in enumerate(steps):
+        if base is None:
+            a3.bar(i, val, color=col, width=0.6)
+        else:
+            a3.bar(i, val - base, bottom=base, color=col, width=0.6)
+            a3.annotate(f'{val - base:+.3f}', (i, max(val, base)), xytext=(0, 3),
+                        textcoords='offset points', ha='center', fontsize=7)
+        if i > 0:
+            a3.plot([i - 1.3, i + 0.3], [base if base is not None else val] * 2,
+                    color=C['black'], lw=0.6, ls=':')
+    a3.annotate(f'{lam_mid:.3f}', (0, lam_mid), xytext=(0, 3), textcoords='offset points',
+                ha='center', fontsize=7)
+    a3.annotate(f'{lam_idiom:.3f}', (3, lam_idiom), xytext=(0, -10),
+                textcoords='offset points', ha='center', fontsize=7)
+    a3.set_xticks(range(4))
+    a3.set_xticklabels([s[0] for s in steps], fontsize=7)
+    a3.set_ylim(lam_mid - 2.2 * (lam_mid - lam_idiom), lam_mid + 0.6 * (lam_mid - lam_idiom))
+    a3.set_ylabel(r'$\lambda_{\max}$, idiom (x86)')
+    a3.set_title('(c) the deficit, split exactly', fontsize=9)
+    plt.tight_layout()
     save(fig, 'fig6_likert')
 
 

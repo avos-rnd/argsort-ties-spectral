@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tiespectra"
-version = "1.0.0"
+version = "1.1.0"
 description = "What argsort(argsort(x)) does to spectral tests on tied data"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -7,8 +7,9 @@
    One difference in *use*, not in code: most claims of this paper are
    reference-only on purpose, because the quantities they record are
    platform-dependent and a verdict would only be meaningful together with a
-   platform label.  The single hard gate is the midranks control, which is
-   platform-independent by construction.
+   platform label.  The hard gates are the midranks control of the failure map
+   and, since the revision, the midrank mean on the Big Five windows (RL2.1);
+   both are platform-independent by construction.
 
 Every number that goes into the paper is registered here together with the
 value recorded when it was first established and a tolerance.  A run recomputes

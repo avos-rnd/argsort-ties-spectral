@@ -3,7 +3,7 @@
 
 Why this exists
 ---------------
-The platform registry compares machines: five runs, three sort kernels, two
+The platform registry compares machines: seven runs, three sort kernels, two
 architectures.  That establishes a *correlation* between the host's SIMD kernel
 and the magnitude of the failure, and it leaves two things open.  First, the ARM
 rows change architecture and library version together, so the two are
