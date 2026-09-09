@@ -68,6 +68,8 @@ __version__ = "1.0.0"
 from .artifacts import (load, load_manifest, load_platform_registry,
                         load_scorecard)
 from .claims import ClaimRegistry
+from .decomp import (FULL_PERMUTATION_VARIANTS, decompose_window_block,
+                     dependent_window_decomposition, rank_gram_decomposition)
 from .metrics import fpr, log_error, wilson
 from .ranking import (VARIANTS, eig_idiom, index_trend, jitter_break_ties,
                       lmax_idiom, lmax_idiom_kind, lmax_midranks, lmax_ordinal,
@@ -85,6 +87,8 @@ from .tracy_widom import (TracyWidom1, tw1_moments, validate_against_chiani,
 
 __all__ = [
     "__version__",
+    "FULL_PERMUTATION_VARIANTS", "decompose_window_block",
+    "dependent_window_decomposition", "rank_gram_decomposition",
     # ranking variants
     "lmax_idiom", "lmax_midranks", "lmax_ordinal", "eig_idiom",
     "lmax_idiom_kind", "mean_abs_correlation",
