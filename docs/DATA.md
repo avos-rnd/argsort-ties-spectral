@@ -14,7 +14,7 @@ from matters as much as the number.
 | `TIES_ARM/` | macOS ARM (Apple M1 Pro) | scalar (no SIMD dispatch) | numpy 2.2.6 / scipy 1.18.0 |
 | `TIES_ARM_2/` | macOS ARM | scalar | replication; identical to `TIES_ARM` on shared columns (this run added the `ordinal` and threshold columns) |
 | `TIES_AVX512_PRIOR/` | linux x86, Colab A100 host | **AVX-512**, by its numbers only | not a run of this notebook: the four tie/sort probe tables of an earlier calibration session, before the two papers were split and before the platform registry existed. Carries `provenance.json` |
-| `TIES_X86_3/` | linux x86, Colab | AVX2 (`avx512f=False`, recorded) | the revision run, 2026-09-09: numpy 2.1.3 / scipy 1.16.3, executed through the Colab CLI; adds the RL2 decomposition tables (`likert_big5_decomp.csv`, `likert_big5_ingredients.csv`, `likert_big5_null.csv`, `likert_big5_windows.csv`) and the x86 `pytest.txt` |
+| `TIES_X86_3/` | linux x86, Colab (**AMD EPYC 7B12**, the first AMD host) | AVX2 (`avx512f=False`, recorded) | the revision run, 2026-09-09: numpy 2.1.3 / scipy 1.16.3, executed through the Colab CLI; adds the RL2 decomposition tables (`likert_big5_decomp.csv`, `likert_big5_ingredients.csv`, `likert_big5_null.csv`, `likert_big5_windows.csv`) and the x86 `pytest.txt` |
 | `platforms/` | — | — | one registry row per run, seven in total |
 | `GITHUB_RG/` | — | — | the code-search counts and a sample of matches |
 

@@ -99,7 +99,7 @@ parameter** (§5).
 | **Deterministic probe inputs** | the mechanism, with **no randomness at all** | all-zero array; alternating 1,0,1,0 | generated |
 | **Open Psychometrics Big Five** | external validity on real questionnaire data | ~19 000 respondents × 50 five-point items; we use *K* = 20, *w* = 200 | downloaded at run time; not redistributed |
 | **GitHub code search** | prevalence, for triage | 10 176 / 3 408 / 2 756 files (three queries, 2026-08-17) | [`data/GITHUB_RG/`](data/GITHUB_RG/) |
-| **Platform registry** | the sharpest claim — one row per run | 7 rows, 3 sort kernels, 2 architectures | [`data/platforms/`](data/platforms/) |
+| **Platform registry** | the sharpest claim — one row per run | 7 rows, 3 sort kernels, 2 architectures, 2 x86 vendors | [`data/platforms/`](data/platforms/) |
 
 The Big Five null is built by **permutation**: permuting each column independently destroys the
 dependence between items while preserving their real, skewed margins. The null is therefore

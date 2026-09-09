@@ -38,7 +38,7 @@ interpretable. Every figure that shows a magnitude names its platform in the cap
 | `fig4_spike` | `fig_spike` | `TIES_X86_2/tie_levels.csv` | the measured ordinal failure curve |
 | | | `TIES_AVX512/trend_random.csv` | the directly measured index trend, against the 1/L prediction |
 | `fig5_platforms` | `fig_platforms` | `data/platforms/*.csv` via `load_platform_registry` | every registry row, grouped by sort kernel |
-| `fig6_likert` | `fig_likert` | `TIES_X86_2/likert_big5.csv`, `TIES_ARM_2/likert_big5.csv` | the Big Five field test under a permutation null |
+| `fig6_likert` | `fig_likert` | `TIES_X86_2/likert_big5.csv`, `TIES_ARM_2/likert_big5.csv`, `TIES_X86_3/likert_big5_decomp.csv`, `TIES_X86_3/likert_big5_ingredients.csv` | the Big Five field test under a permutation null, the four variants on the unpermuted windows, and the exact split of the idiom's deficit (revision) |
 
 ## Adding your run to figure 5
 

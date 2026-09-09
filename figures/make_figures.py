@@ -388,9 +388,8 @@ def fig_likert():
     after_att = lam_mid - att_net
     assert abs(after_att + inj - bound) < 1e-9, 'the waterfall must close exactly'
     steps = [('midranks', lam_mid, None, C['green']),
-             ('attenuation\n' + r'$\approx -\,T/V\,(\lambda_{\mathrm{mid}}-1)$', after_att, lam_mid,
-              C['red']),
-             ('off-diagonal\ninjection + cross', bound, after_att, C['orange']),
+             ('attenuation', after_att, lam_mid, C['red']),
+             ('injection\n+ cross', bound, after_att, C['orange']),
              ('Rayleigh\ngap', lam_idiom, bound, C['grey'])]
     for i, (lab, val, base, col) in enumerate(steps):
         if base is None:
@@ -410,7 +409,8 @@ def fig_likert():
     a3.set_xticklabels([s[0] for s in steps], fontsize=7)
     a3.set_ylim(lam_mid - 2.2 * (lam_mid - lam_idiom), lam_mid + 0.6 * (lam_mid - lam_idiom))
     a3.set_ylabel(r'$\lambda_{\max}$, idiom (x86)')
-    a3.set_title('(c) the deficit, split exactly', fontsize=9)
+    a3.set_title(r'(c) the deficit, split exactly; attenuation $\approx -\,T/V\,(\lambda_{\mathrm{mid}}-1)$',
+                 fontsize=8.5)
     plt.tight_layout()
     save(fig, 'fig6_likert')
 

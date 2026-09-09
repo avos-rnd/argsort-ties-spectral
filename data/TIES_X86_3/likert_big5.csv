@@ -1,0 +1,2 @@
+K,w,permutations,levels,FPR idiom,CI95 idiom,FPR midranks,CI95 midranks,mean lmax idiom (real windows),mean lmax midranks (real windows)
+20,200,2000,5,0.0425,"[0.0345, 0.0523]",0.0105,"[0.0069, 0.0160]",6.014531415152854,6.280171531587681

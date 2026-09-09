@@ -1,0 +1,241 @@
+{
+  "mode": "PAPER",
+  "arch": "x86_64",
+  "ok": 2,
+  "mismatch": 0,
+  "reference": 18,
+  "unchecked": 1,
+  "all_ok": false,
+  "claims": {
+    "R0.1": {
+      "fact": "Chiani14",
+      "what": "TW1 cross-check against Chiani gamma: max |dCDF|",
+      "recorded": 0.001,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0011096830231456523,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R11.1": {
+      "fact": "F-76/F-82",
+      "what": "minimum L at which the idiom keeps FPR <= 2a (x86)",
+      "recorded": 6.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 6.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R11.2": {
+      "fact": "F-82",
+      "what": "FPR of the idiom at L=2 (x86)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R11.3": {
+      "fact": "F-82",
+      "what": "FPR of midranks at L=2 (platform-independent)",
+      "recorded": 0.01005,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.010050000000000003,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R11.4": {
+      "fact": "F-86",
+      "what": "FPR of ordinal (deterministic idiom) at L=2",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R13.1": {
+      "fact": "F-82",
+      "what": "map: max FPR of the idiom on binary data (x86)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R13.2": {
+      "fact": "F-73",
+      "what": "map: max |FPR-a| of midranks",
+      "recorded": 0.0,
+      "tolerance": 0.004221374183841086,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0020499999999999876,
+      "status": "MATCH",
+      "threshold": 0.004221374183841086
+    },
+    "R15.1": {
+      "fact": "F-82",
+      "what": "minimum length with unstable tie-breaking (x86)",
+      "recorded": 257.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 257.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R15.2": {
+      "fact": "F-82/F-85",
+      "what": "FPR jump 256/257 (magnitude is microarchitecture-dependent)",
+      "recorded": 0.86455,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.7689,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "RA.1": {
+      "fact": "platform",
+      "what": "platform registry row written (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "RG.1": {
+      "fact": "GitHub",
+      "what": "files containing argsort(argsort( (code search)",
+      "recorded": 0.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": null,
+      "status": "not checked"
+    },
+    "RL.1": {
+      "fact": "F-84",
+      "what": "BIG5: permutation FPR of the idiom (L=5, x86)",
+      "recorded": 0.0425,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0425,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "RL.2": {
+      "fact": "F-84",
+      "what": "BIG5: permutation FPR of midranks (bitwise cross-platform)",
+      "recorded": 0.0105,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0105,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "RL2.1": {
+      "fact": "F-84",
+      "what": "BIG5: mean lmax of midranks on dependent windows (same windows as RL)",
+      "recorded": 6.280171531587681,
+      "tolerance": 1e-06,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 6.280171531587681,
+      "status": "MATCH",
+      "threshold": 1e-06
+    },
+    "RL2.2": {
+      "fact": "F-84",
+      "what": "BIG5: mean lmax of the idiom on dependent windows (x86)",
+      "recorded": 6.014531415152854,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 6.014531415152854,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "RL2.3": {
+      "fact": "decomp",
+      "what": "BIG5: randomised <= midranks on dependent windows (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "RL2.4": {
+      "fact": "decomp",
+      "what": "BIG5: lmax >= Rayleigh bound on every window, all variants (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "RL2.5": {
+      "fact": "decomp",
+      "what": "BIG5: share of the idiom deficit explained by attenuation alone",
+      "recorded": 0.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0683841549789919,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R22.1": {
+      "fact": "review",
+      "what": "ranks from kind='stable' equal ordinal ranks exactly (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R22.2": {
+      "fact": "review",
+      "what": "spread of the realized level across dtypes at the default sort kind",
+      "recorded": 0.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.50875,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "R23.1": {
+      "fact": "review",
+      "what": "second statistic: max ratio idiom / midranks",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 3.78759169588864,
+      "status": "REFERENCE",
+      "threshold": NaN
+    }
+  }
+}

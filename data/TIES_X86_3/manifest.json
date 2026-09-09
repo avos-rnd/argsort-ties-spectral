@@ -1,0 +1,141 @@
+{
+  "stage": "TIES",
+  "mode": "PAPER",
+  "seed": 20260815,
+  "run_stamp": "20260909_175118",
+  "is_colab": true,
+  "run_dir": "/content/rccads_results/TIES_PAPER_20260909_175118",
+  "timings": {
+    "TW1": 0.04,
+    "R11: ties": 97.45,
+    "R13: binary failure map": 251.54,
+    "R15: the 256/257 bridge": 7.96,
+    "RL: permutation null on BIG5": 3.34,
+    "RL2: decomposition on BIG5": 10.47,
+    "R22: sort kind and dtype": 44.93,
+    "R23: second statistic": 4.42
+  },
+  "notes": [],
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "tiespectra": "1.1.0",
+    "arch": "x86_64"
+  },
+  "params": {
+    "N_MARG": 20000,
+    "N_PERM": 2000,
+    "tol_scale": 1.0,
+    "c_paper": 3.581,
+    "tie_levels": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      16,
+      64
+    ],
+    "map_cells": [
+      [
+        5,
+        50
+      ],
+      [
+        5,
+        100
+      ],
+      [
+        5,
+        200
+      ],
+      [
+        5,
+        400
+      ],
+      [
+        10,
+        50
+      ],
+      [
+        10,
+        100
+      ],
+      [
+        10,
+        200
+      ],
+      [
+        10,
+        400
+      ],
+      [
+        20,
+        50
+      ],
+      [
+        20,
+        100
+      ],
+      [
+        20,
+        200
+      ],
+      [
+        20,
+        400
+      ],
+      [
+        40,
+        50
+      ],
+      [
+        40,
+        100
+      ],
+      [
+        40,
+        200
+      ],
+      [
+        40,
+        400
+      ]
+    ]
+  },
+  "tw1": {
+    "johnstone_deviation": 0.004566059429547575,
+    "mean": -1.2065337724688239,
+    "sd": 1.267985628228112,
+    "chiani_max_dCDF": 0.0011096830231456523
+  },
+  "scorecard": {
+    "ok": 2,
+    "mismatch": 0,
+    "all_ok": false
+  },
+  "artifacts": [
+    "figures",
+    "github_idiom.csv",
+    "likert_big5.csv",
+    "likert_big5_decomp.csv",
+    "likert_big5_ingredients.csv",
+    "likert_big5_null.csv",
+    "likert_big5_windows.csv",
+    "platform_registry.csv",
+    "raw",
+    "run_log.txt",
+    "scorecard.csv",
+    "scorecard.json",
+    "second_statistic.csv",
+    "sort_kind_dtype.csv",
+    "sort_probe.csv",
+    "sort_probe_fpr.csv",
+    "tie_levels.csv",
+    "tie_map.csv",
+    "trend_random.csv"
+  ],
+  "total_seconds": 420.1
+}

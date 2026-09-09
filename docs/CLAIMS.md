@@ -35,6 +35,18 @@ moves no reported rate.
   geometry used. Nothing is fitted.
 * The difference between the two variants: the bitonic kernel dampens the injected trend to 0.85
   of the ideal at L = 2 but to only 0.37–0.52 at L ≥ 3, which is where the curves separate.
+* The sign reversal on real data (inflation under the permutation null, deflation on the
+  unpermuted windows) follows from an exact identity, `R = S + X + I` (`tiespectra.decomp`):
+  attenuation removes a fixed fraction of the signal, `(T/V)(λ_mid − 1)`, the injection adds a
+  fixed amount that does not grow with it. Measured on the same 2 000 Big Five windows (AVX2 x86,
+  NumPy 2.1.3): T/V = 0.054, attenuation 0.282 against the predicted 0.284, off-diagonal injection
+  +0.011, cross −0.001, Rayleigh gap 0.006 — the idiom's deficit of 0.266, exactly. One
+  pre-registered expectation was refuted and is reported as such: the alignment (Σv)² is 1.59, not
+  below 1, so the injection *offsets* rather than reinforces the deflation, and `ordinal` sits above
+  the idiom on dependent windows (6.054 > 6.015 > randomised 6.005; midranks 6.280).
+* On real five-point questionnaire data under the permutation null, `ordinal` (= `pandas
+  rank(method='first')`) rejects 98.5 % of windows at nominal 1 % (idiom 4.25 % on x86, randomised
+  1.25 %, midranks 1.05 %).
 
 ## Not claimed
 
@@ -47,6 +59,9 @@ moves no reported rate.
   joint change, and for the idiom we claim only that microarchitecture is demonstrably
   *sufficient*, having been observed within one library version. Note also that the AVX2 argsort
   path exists only from NumPy 2.0, so the intermediate regime is a property of 2.x.
+* That the AVX2 group is an Intel artefact: the revision run on an AMD EPYC 7B12 (Zen 2, NumPy
+  2.1.3) agrees with the Intel AVX2 rows on every shared column of every table. An ARM server part
+  remains untested; the ARM row of the RL2 decomposition is still pending.
 * A calibration for tied data. Neither this paper nor the companion one offers one; the
   recommendation is to not create the artefact in the first place.
 

@@ -57,8 +57,10 @@
 \ifdefined\highlightedits\showeditstrue\else\showeditsfalse\fi
 \definecolor{editink}{rgb}{0.60,0.36,0.0}
 \ifshowedits
-  \newcommand{\ed}[1]{{\color{editink}#1}}
-  \newcommand{\edp}[1]{{\color{editink}#1}\par}
+  % \leavevmode first: a colour whatsit between a heading and its paragraph would otherwise
+  % create a legal page break there and move the heading relative to the clean build.
+  \newcommand{\ed}[1]{{\leavevmode\color{editink}#1}}
+  \newcommand{\edp}[1]{{\leavevmode\color{editink}#1}\par}
 \else
   \newcommand{\ed}[1]{#1}
   \newcommand{\edp}[1]{#1\par}
@@ -148,7 +150,7 @@ parameter-free by a spiked model (\S\ref{sec:ordinal}).
 defect, as the mechanism predicts (\S\ref{sec:beyond}).
 \textbf{(vi) Meta-scientific consequences:} requirements for reproducibility checking, a
 one-question audit and a one-line fix (\S\ref{sec:meta}).
-Everything is released: the package, the artifacts of six runs across three sort kernels,
+Everything is released: the package, the artifacts of \ed{seven} runs across three sort kernels,
 the platform registry, and a notebook that recomputes the reported quantities and applies the
 platform-independent midrank control as its hard acceptance gate.
 
@@ -222,8 +224,8 @@ this dated snapshot rather than a current census. The counts are approximate, an
 planned queries failed with HTTP 503 and is excluded rather than estimated. Each run also writes
 one registry row with architecture, library versions and the key measurements; the CPU model and
 the AVX-512 flag entered the schema at the third run and the full SIMD dispatch state at the
-sixth. Six rows are shipped, over three sort
-kernels, two architectures and three NumPy versions: the registry is the evidence that the
+sixth. \ed{Seven rows are shipped, over three sort
+kernels, two architectures, two x86 vendors and four NumPy versions}: the registry is the evidence that the
 failure magnitude is a function of the kernel, and an outside contributor can extend it with two
 minutes of compute.
 
@@ -331,10 +333,11 @@ the pipeline was recording.
 We added a platform registry: every run writes one row with architecture, CPU model, AVX-512 flag
 and library versions (Appendix~\ref{app:plat}). Read by blocks it is sharper than
 ``irreproducible''. Within each path group the level repeats to the last reported digit:
-$0.13545$ on the flagged AVX-512 run, $0.23110$ on three AVX2 runs, $0.73910$ on two ARM runs.
+$0.13545$ on the flagged AVX-512 run, $0.23110$ on \ed{four AVX2 runs, the fourth an AMD Zen~2 host
+on NumPy 2.1.3 added in revision}, $0.73910$ on two ARM runs.
 The AVX-512 and AVX2 groups differ by about 25 Monte-Carlo standard errors of a rate at
 $N = 20{,}000$. The ARM runs show no detectable jump across the boundary ($0.7388$ against
-$0.73910$): the negative control the x86 claim needs. Exactly one of the six registry labels is
+$0.73910$): the negative control the x86 claim needs. Exactly one of the \ed{seven} registry labels is
 inferred rather than recorded: the earliest x86 run predates the CPU-flag fields, and its level
 classifies it AVX2. The AVX-512 magnitude therefore rests on that one flagged row, plus a seventh,
 partial artifact set outside the registry: four probe tables from an earlier session of a
@@ -359,7 +362,7 @@ single machine has traversed that boundary.
   was imported; open ring, the value recorded on an Apple M1 Pro: a different machine,
   architecture and library version. All eleven land on the ring under exact float equality. The
   placebo arm is the control: this host has no AVX-512, so requesting that intervention moves none
-  of the eleven. Ticks on the $w = 257$ row are the six registry runs. Daggered rows are the fully
+  of the eleven. Ticks on the $w = 257$ row are the \ed{seven} registry runs. Daggered rows are the fully
   tied probe, whose \emph{baseline} moved with NumPy 2.5.2; a diagnostic of the kernel, not an
   invariant of the method.}
   \label{fig:intervention}
@@ -394,6 +397,7 @@ trend at $L = 2$ but only $0.37$--$0.52$ at $L \ge 3$, which is where the curves
 (Table~\ref{tab:trend}).
 
 \section{On real data}
+\label{sec:real}
 
 Synthetic binary data are the extreme case; questionnaires are the common one. On the Open
 Psychometrics Big Five corpus \citep{big5} we draw windows of $w = 200$ respondents on $K = 20$
@@ -407,9 +411,33 @@ architecture and unresolved on the other, which is itself the point, since the t
 identical code on identical data. On the \emph{unpermuted} windows, where the dependence between
 personality items is real, the idiom \emph{deflates} the statistic instead: mean $\lmax$ of
 $6.01$ on x86 ($6.03$ on ARM) against $6.28$ for midranks. Thus the implementation moves the statistic in opposite
-directions in these null and dependent samples. This rules out describing the observed effect as
-a single additive level shift; establishing the effect of recalibration on power would require a
-dedicated power or ROC analysis.
+directions in these null and dependent samples.
+
+\edp{The reversal is what the mechanism predicts, and the revision measures the prediction on the
+same windows (Appendix~\ref{app:decomp}). Write the ranks of any full-permutation variant as
+midranks plus a displacement inside each tied group, $r_j = m_j + d_j$. Two facts are exact: the
+displacements sum to zero within every tied group, so $d_j \perp m_j$; and $r_j$ is a full
+permutation of $1..w$, so $\|r_j\|^2 = wV$ with $V = (w^2-1)/12$, whereas $\|m_j\|^2 = w(V - T_j)$
+with $T_j$ the classical tie correction. The variant's correlation matrix therefore splits, exactly,
+as $R = S + X + I$: the midrank correlations scaled by $a_j a_k$ with $a_j = \sqrt{1 - T_j/V} < 1$
+(attenuation), a zero-mean cross term, and the Gram matrix of the displacements, which is the
+injected component of \S\ref{sec:ordinal}. On the leading eigenvector $v$ of the midrank matrix,
+attenuation removes a fixed \emph{fraction} of the signal, $(T/V)(\lambda_{\mathrm{mid}} - 1)$ net of
+the injection's diagonal, while the injection adds a fixed \emph{amount} of order $Kt^2$ that does
+not grow with the signal. Under the null the amount wins; on the dependent windows the fraction
+wins. Measured on the $2{,}000$ unpermuted windows: tie share $T/V = 0.054$; attenuation $0.282$
+against the predicted $(T/V)(\lambda_{\mathrm{mid}}-1) = 0.284$; off-diagonal injection $+0.011$;
+cross term $-0.001$; Rayleigh gap $0.006$; together the deficit of $0.266$, exactly. The randomised
+variant, which attenuates without injecting, sits lowest ($6.005$); \code{ordinal}, which injects
+the largest trend, sits highest of the three ($6.054$): the injection is \emph{positive} here
+because the leading eigenvector of these items has alignment $(\sum_j v_j)^2 = 1.59$ with the
+all-ones direction, which is the opposite of what we had pre-registered (Appendix~\ref{app:decomp}).
+The same null also shows what the documented path does to real questionnaire data: \code{ordinal}
+rejects $98.5\%$ of permutation-null windows, against $4.25\%$ for the idiom, $1.25\%$
+randomised and $1.05\%$ midranks. The implementation does not shift the statistic by a
+constant: it rescales the signal and adds an offset, so a recalibration of the null would leave
+the attenuation in place, and what that does to power would still require a dedicated ROC
+analysis.}
 
 \section{Beyond the largest eigenvalue}
 \label{sec:beyond}
@@ -457,7 +485,8 @@ pattern, enough to justify a linter rule and not enough to quantify harm in the 
 one question per ranking call --- \emph{what does this do on ties?} --- and the fix is one line:
 \code{scipy.stats.rankdata} \citep{virtanen2020}, midranks by default, or explicit randomised
 breaking \citep{putter1955}. The variant to avoid is \code{pandas.rank(method='first')}
-\citep{mckinney2010}.
+\citep{mckinney2010}\ed{, which rejects $98.5\%$ of permutation-null windows of real five-point
+questionnaire data (\S\ref{sec:real})}.
 
 \section{Related work}
 \label{sec:related}
@@ -481,10 +510,11 @@ programmers and unknown to the statistics that consume the output.
 
 \paragraph{Scope of the evidence.} The calibrated measurements all use $\lmax$ against one
 threshold family; \S\ref{sec:beyond} adds a second statistic in the same direction, which supports
-the mechanism without charting its reach. Six runs assigned to three recorded or inferred path
+the mechanism without charting its reach. \ed{Seven} runs assigned to three recorded or inferred path
 groups establish repeatability \emph{within} those groups and differences \emph{between} them,
-not a complete causal map of kernels: we have
-tested neither AMD Zen nor an ARM server part. The registry is observational: it establishes
+not a complete causal map of kernels: \ed{an AMD Zen~2 host (EPYC 7B12) added in revision lands in the
+AVX2 group to the last reported digit of every shared table, so the group is not an Intel artefact; an
+ARM server part remains untested.} The registry is observational: it establishes
 repeatability within the recorded kernel groups
 but cannot rule out every coordinate co-varying with those groups. The intervention closes the
 vector-to-scalar half of the claim on one host; the AVX-512 half stays observational because no
@@ -533,7 +563,9 @@ responsibility for all content.
   but on ARM no SIMD \code{argsort} is dispatched at all, so its label needs no inference. The
   seventh artifact set of \S\ref{sec:platforms}, which corroborates the AVX-512 row, is a partial
   earlier session and is not a registry row. Both Xeon hosts report the same CPU model string, so
-  it is the AVX-512 flag, not the model, that separates the regimes. Source: the platform
+  it is the AVX-512 flag, not the model, that separates the regimes. \ed{The fifth row, added in
+  revision, is the first AMD host and the first NumPy 2.1 build: it agrees with the Intel AVX2 rows
+  on every shared column of every table, and its fully tied probe reads $0.000$ as on 2.0.2.} Source: the platform
   registry, one row per run, released with the code.}
   \label{tab:plat}
   \centering
@@ -547,6 +579,7 @@ responsibility for all content.
     linux x86 & AVX2 (\code{avx512f=False})    & 2.0.2 & $0.000$ & $1.0000$ & $\mathbf{0.23110}$ \\
     linux x86 & AVX2 (inferred, no flag)      & 2.0.2 & $0.000$ & $1.0000$ & $\mathbf{0.23110}$ \\
     linux x86 & AVX2 (Core i5-12600KF)  & 2.5.2 & $1.000$ & $1.0000$ & $\mathbf{0.23110}$ \\
+    \ed{linux x86} & \ed{AVX2 (AMD EPYC 7B12)} & \ed{2.1.3} & \ed{$0.000$} & \ed{$1.0000$} & $\mathbf{0.23110}$ \\
     \midrule
     macOS ARM & no SIMD argsort dispatch          & 2.2.6 & $0.0117$ & $0.7388$ & $\mathbf{0.73910}$ \\
     macOS ARM & as above, earlier run             & 2.2.6 & $0.0117$ & $0.7388$ & $\mathbf{0.73910}$ \\
@@ -693,8 +726,13 @@ than the AVX-512-to-AVX2 gap of $0.096$ that \S\ref{sec:platforms} is about.
   \includegraphics[width=0.98\textwidth]{fig6_likert.pdf}
   \caption{Real 5-point Likert data. (a) Under a permutation null every rejection is a false
   alarm; the idiom's rate depends on the machine, while the midrank rejection counts agree across
-  the recorded runs.
-  (b) On unpermuted windows, where the dependence is real, the idiom deflates the statistic.}
+  the recorded runs\ed{; the deterministic \code{ordinal} path rejects $98.5\%$ of null windows}.
+  (b) On unpermuted windows, where the dependence is real, \ed{every full-permutation variant sits
+  below midranks (points: means over the same $2{,}000$ windows; bars: paired standard errors of
+  the deficit), in the order fixed by the sign of the injection: randomised, idiom, \code{ordinal}.
+  (c) The idiom's deficit split exactly on the leading midrank eigenvector: attenuation net of the
+  injection's diagonal, then the signed injection with the cross term, then the Rayleigh gap
+  (Appendix~\ref{app:decomp}).}}
   \label{fig:likert}
 \end{figure}
 
@@ -732,6 +770,84 @@ than the AVX-512-to-AVX2 gap of $0.096$ that \S\ref{sec:platforms} is about.
     \bottomrule
   \end{tabular}
 \end{table}
+
+\section{The decomposition behind the sign reversal, measured}
+\label{app:decomp}
+
+\edp{A reader of the submitted version asked whether the deflation of \S\ref{sec:real} follows from the
+mechanism or is an empirical observation. The submitted text did not derive it. The derivation is
+three lines and is checked here on the same $2{,}000$ bootstrap windows the permutation null uses,
+drawn from the same random stream, so the midrank and idiom means reproduce
+Figure~\ref{fig:likert} to the last digit (that agreement is the block's hard gate).}
+
+\ed{For any variant whose ranks are a full permutation of $1..w$ (idiom, randomised,
+\code{ordinal}) write $r_j = m_j + d_j$ with $m_j$ the midranks. Both have mean $(w+1)/2$, so $d_j$ is
+centred; within each tied group the displacements sum to zero, so $d_j \perp m_j$; and
+$\|r_j\|^2 = wV$ exactly, $V = (w^2-1)/12$, while $\|m_j\|^2 = w(V - T_j)$ with $T_j$ the tie
+correction ($T_j/V \approx \sum_l p_l^3$ over the level proportions). With $G(x,y) = x^\top y/(wV)$,}
+\[
+R \;=\; G(m,m) \;+\; [G(m,d) + G(d,m)] \;+\; G(d,d) \;=:\; S + X + I ,
+\]
+\ed{exactly. $S$ is the midrank correlation matrix with row and column $j$ scaled by
+$a_j = \sqrt{1 - T_j/V}$; $X$ has zero mean when the position index is independent of the
+responses (bootstrap windows); $I$ is the Gram matrix of the displacements the sort assigns from
+the position index shared by every column. $I$ is positive semidefinite with diagonal exactly
+$T_j/V$, so $v^\top I v \ge 0$ for every $v$ and only its off-diagonal part carries a sign; for a
+common trend $t$ it equals $t^2[(\sum_j v_j)^2 - 1]$. On the leading unit eigenvector $v$ of the
+midrank matrix, $\lambda_{\max}(R) \ge v^\top S v + v^\top X v + v^\top I v$ (Rayleigh), and
+netting the diagonal of $I$ out of the attenuation,}
+\[
+\lambda_{\mathrm{mid}} - \lambda_{\max}(R) \;\approx\; \tfrac{T}{V}(\lambda_{\mathrm{mid}} - 1)
+\;-\; v^\top X v \;-\; \Big[v^\top I v - \textstyle\sum_j v_j^2 T_j/V\Big] \;-\; \text{gap},
+\]
+\ed{exact except for the Rayleigh gap, which is $\ge 0$. Under the null $\lambda_{\mathrm{mid}} - 1
+\approx 0.6$ and the injected amount dominates; on the dependent windows
+$\lambda_{\mathrm{mid}} - 1 = 5.28$ and the attenuated fraction dominates.}
+
+\begin{table}[H]
+  \caption{\ed{The split, measured on the $2{,}000$ unpermuted Big Five windows ($K = 20$,
+  $w = 200$), AVX2 x86 host, NumPy 2.1.3. Deficit is the paired difference to midranks with its
+  standard error. The three matrix terms are quadratic forms on the leading midrank eigenvector,
+  the injection shown net of its diagonal (the v-weighted tie share, $0.053$); attenuation net of
+  that diagonal is $0.282$ against the predicted $(T/V)(\lambda_{\mathrm{mid}}-1) = 0.284$ with
+  $T/V = 0.054$ (range over windows $0.049$--$0.061$). The Rayleigh bound held on every window.
+  The last two columns are the permutation null on the same windows. Source: the RL2 tables of
+  the revision run.}}
+  \label{tab:decomp}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    variant & mean $\lmax$ & deficit & $v^\top S v$ & $v^\top X v$ & $v^\top I v$ off-diag.
+      & gap & trend & null $\FPR$ & null $\lmax$ \\
+    \midrule
+    midranks   & $6.280$ & --- & --- & --- & --- & --- & --- & $0.0105$ & $1.607$ \\
+    randomised & $6.005$ & $0.275 \pm 0.002$ & $5.945$ & $+0.002$ & $+0.000$ & $0.005$ & $0.000$ & $0.0125$ & $1.607$ \\
+    idiom      & $6.015$ & $0.266 \pm 0.002$ & $5.945$ & $-0.001$ & $+0.011$ & $0.006$ & $0.083$ & $0.0425$ & $1.642$ \\
+    \code{ordinal} & $6.054$ & $0.226 \pm 0.002$ & $5.945$ & $-0.000$ & $+0.031$ & $0.025$ & $0.219$ & $0.985$ & $2.074$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\edp{Six expectations were recorded in the notebook before the run. Five held: the windows are
+those of Figure~\ref{fig:likert} to the last digit; randomised sits below midranks; the Rayleigh
+bound holds on every window for all three variants, within $0.006$ of the statistic for the idiom;
+the tie share is $0.054 \ge 0.04$ and attenuation alone, $0.284$ predicted against $0.282$
+measured, over-explains the idiom's deficit of $0.266$; and under the null randomised is nominal
+while \code{ordinal} is inflated far beyond the idiom. The sixth was wrong, and we report it as
+such: we expected the alignment $(\sum_j v_j)^2$ to fall below $1$ because the items are used as
+recorded, without reverse-keying, and so to make the off-diagonal injection negative. Measured, the
+alignment is $1.59$ (median $1.57$; below $1$ on $7.7\%$ of windows), the injection is positive, and
+the three variants order by the size of their trend from below: randomised ($0.000$), idiom
+($0.083$), \code{ordinal} ($0.219$), with the trend-only formula $t^2[(\sum_j v_j)^2-1]$ giving
+$0.031$ for \code{ordinal} against the measured $0.031$ and $0.008$ for the idiom against $0.011$.
+The deflation is therefore attenuation alone, slightly \emph{offset} by the injection, not
+reinforced by it. One consequence is open: on the same windows the scalar (ARM) kernel gives a
+higher unpermuted mean ($6.035$) than the AVX2 kernel ($6.015$) while injecting less linear trend;
+under this decomposition that requires a larger positive $v^\top I v$ from a displacement pattern
+that is shared across columns without being monotone in the index, which the ARM run of the revised
+notebook will measure.}
 
 \section{What this is not, and the precedents layer by layer}
 \label{app:related}
@@ -788,12 +904,13 @@ different streams could never establish it.
 \section{Reproducibility statement}
 
 Every number in this paper is recomputable from saved run artifacts, and the anonymized
-repository contains all of them: the analysis package, the artifacts of six full-scale runs on
+repository contains all of them: the analysis package, the artifacts of \ed{seven} full-scale runs on
 three sort kernels, the platform registry, the figure scripts that render each figure from a
 specific CSV, and a reproduction notebook that recomputes the reported quantities and writes a
 scorecard. Most scorecard entries are reference-only \emph{by design}, because the quantities are
 platform-dependent and a verdict on them is meaningful only together with a platform label; they
-are not regression-test assertions. The single hard gate is the midrank control, which is
+are not regression-test assertions. \ed{The hard gates are the midrank control of the failure map and,
+since the revision, the midrank mean on the Big Five windows (Appendix~\ref{app:decomp}); both are}
 platform-independent by construction. The Tracy--Widom
 implementation used for the threshold is validated against two independent published anchors
 before use \citep{johnstone2001,chiani2014}. The notebook also offers a two-minute probe mode
