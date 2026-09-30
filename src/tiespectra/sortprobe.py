@@ -8,8 +8,10 @@ NumPy (>= 1.25, x86) delegates ``argsort`` to Intel's vendored
 regimes:
 
 * arrays of length **<= 256** are sorted by bitonic networks -- fixed
-  comparison grids which, in practice, leave equal keys in their original
-  order;
+  comparison grids which leave a *fully* tied array in its original order but
+  are not exactly stable on partially tied data (at L = 2 the injected
+  rank-index trend is about 0.85 of the order-preserving value, and the idiom's
+  lambda_max differs from ordinal ranking in every window; R37);
 * longer arrays go through a two-sided AVX partition built on
   ``mask_compressstoreu``, where equal elements are demonstrably reordered.
 
