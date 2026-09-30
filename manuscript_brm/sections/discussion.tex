@@ -49,18 +49,22 @@ comparing the numbers of retained components.
     \midrule
     \multicolumn{3}{@{}l}{\textit{Checks that need no access to the code}} \\
     \multicolumn{3}{@{}p{15.0cm}@{}}{1. Permute each item independently and rerun. The items keep
-      their distributions and lose their dependence, so a test must reject at its nominal rate, and
-      parallel analysis must retain no component in about 95\% of permuted data sets.} \\
+      their distributions and lose their dependence, so a test should reject at about its nominal
+      rate, and parallel analysis with the 95th-percentile criterion should retain no component in
+      about 95\% of permuted data sets.} \\
     \multicolumn{3}{@{}p{15.0cm}@{}}{2. Reverse the reverse-keyed items and rerun. A deterministic
-      correct rank analysis gives identical eigenvalues; any change indicates a problem.} \\
+      correct rank analysis gives identical eigenvalues (up to rounding); any larger change indicates
+      a problem.} \\
     \multicolumn{3}{@{}p{15.0cm}@{}}{3. Reorder the respondents and rerun. A deterministic correct
       rank analysis does not depend on the order of the rows; a rule that breaks ties by position
       does.} \\
     \bottomrule
   \end{tabular}
   \figurenote{\code{x} is one item and \code{X} or \code{df} a respondents-by-items array or data
-  frame. \code{pandas} and R apply \code{rank} column by column when given a data frame. The
-  function \code{rankdata(x, method=\sq{}ordinal\sq{})} is SciPy's.}
+  frame. \code{pandas} ranks a data frame column by column. R's \code{rank} ranks a single vector;
+  rank the items one at a time, for example with \code{apply(X, 2, rank)}, which is what
+  \code{cor(X, method = "spearman")} does internally. The function
+  \code{rankdata(x, method=\sq{}ordinal\sq{})} is SciPy's.}
 \end{table}
 
 Average ranks remove the error introduced by the ranking code, not the known problems of
@@ -124,10 +128,12 @@ version, did.
 The recalibration and parallel-analysis simulations used $K = 10$ or $12$ items, equally likely
 categories, one or two orthogonal factors with loadings of equal magnitude, and sample sizes of 200
 and 400; the map of Study~1 covered $K$ from 5 to 40 and $w$ from 50 to 400. Other designs will
-change the numbers. In particular, the samples and subsamples had 200 or 400 respondents; analyses of
+change the numbers. In particular, the recalibration, parallel-analysis, and questionnaire analyses
+used samples of 200 or 400 respondents; analyses of
 full samples of several thousand respondents were not run. For ordinal ranks the damage grows with
-the sample size, as the detectability condition predicts: at five categories their
-spurious-retention rate under PA-A was 60.5\% with 200 respondents and 96.3\% with 400 (Study~4). We
+the sample size: at five categories their spurious-retention rate under PA-A was 60.5\% with 200
+respondents and 96.3\% with 400 (Study~4), consistent with the detectability condition, whose
+boundary $L^*$ rises with $w$ (6.7 and 8.0 for $K = 12$). We
 did not study data whose rows are ordered by a variable related to the responses, where the cross
 term $X$ need not vanish. The machines covered two x86 instruction-set families from two vendors and
 one ARM processor with NumPy 2.0 to 2.5; ARM server processors and other libraries were not tested,

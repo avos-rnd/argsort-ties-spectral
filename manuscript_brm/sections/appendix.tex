@@ -56,8 +56,8 @@ contents depend on the pivots above them. This is why the regime above 256 is a 
 second clean mode, and why its size depends on the code path rather than on the length alone.
 
 The selection of the code path is also per data type: the vectorized \code{argsort} covers 32- and
-64-bit keys only, so ranking the same binary data stored as 8- or 16-bit integers selects the scalar
-sort on any processor. On both the AVX2 and the AVX-512 machine, the Type I error rate at $w = 257$
+64-bit keys only, so ranking the same binary data stored as 8- or 16-bit integers selected the
+scalar sort on both x86 machines we tested. On both the AVX2 and the AVX-512 machine, the Type I error rate at $w = 257$
 was then $0.736$ to $0.737$, the scalar value, whereas 32- and 64-bit keys gave $0.228$ to $0.234$ on
 AVX2 and $0.131$ to $0.136$ on AVX-512 (Table~\ref{tab:dtype}). The scan on the AVX-512 machine was
 run together with the preregistered intervention but was not part of its design. A stable sort
@@ -246,8 +246,9 @@ run together with the preregistered intervention but was not part of its design.
   $10^{-14}$ and the randomized row to $10^{-7}$ (in one subsample the jitter produced an exact tie
   that the two sorting routines broke differently). The deficit is the paired difference to midranks.
   The three matrix terms are quadratic forms on the leading midrank eigenvector $v$; $v^\top P v$ is
-  shown net of its diagonal, which contributes $0.054$ to every row. The gap is $\lmax$ minus
-  $v^\top R v$, the sum of the quadratic forms with that diagonal included, and is nonnegative by the
+  shown net of its diagonal, the $v$-weighted tie share $\sum_j v_j^2 T_j/V = 0.053$, which is the
+  same in every row. The gap is $\lmax$ minus $v^\top R v$, the sum of the quadratic forms with that
+  diagonal included, and is nonnegative by the
   Rayleigh principle. The last two columns are for the permuted subsamples. Sources:
   \code{data/TIES\_X86\_3/} and \code{data/TIES\_ARM\_3/}, \code{likert\_big5\_*.csv}.}
 \end{table}
@@ -291,7 +292,7 @@ run together with the preregistered intervention but was not part of its design.
     \toprule
     ID & Hypothesis & Outcome \\
     \midrule
-    R36.1 & Disabling AVX-512 on an AVX-512 machine moves all 11 quantities to the AVX2 values & held \\
+    R36.1 & Disabling AVX-512 on an AVX-512 machine gives the AVX2 values on all 11 quantities (three of which differ from the AVX-512 values) & held \\
     R36.2 & The unmodified machine reproduces the earlier AVX-512 values on all 11 & held \\
     R36.3 & Disabling AVX2 as well gives the scalar values on all 11 & held \\
     R36.4 & The registry row of this machine equals the earlier AVX-512 row & held \\

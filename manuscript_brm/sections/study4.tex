@@ -5,8 +5,8 @@
 
 \subsection{Method}
 
-Study~4 (preregistered with Study~5 as R39) simulated $K = 12$ items with $m \in \{0, 1, 2\}$
-orthogonal factors (six items per factor when $m = 2$), loadings of magnitude $0.40$ or $0.60$ with
+Study~4 (preregistered with Study~5 as R39) simulated $K = 12$ items with $q \in \{0, 1, 2\}$
+orthogonal factors (six items per factor when $q = 2$), loadings of magnitude $0.40$ or $0.60$ with
 one sign or with alternating signs within each factor, binary or five-category items, and
 $w \in \{200, 400\}$ respondents: 36 conditions with 400 samples each. Each sample was ranked with
 midranks, the idiom, and ordinal ranks, and the number of components was counted with PA-A, PA-B,
@@ -23,7 +23,7 @@ PA-C, and EKC (see the General Method section). The runs used AVX2 machines.
   share of samples in which at least one component is retained against the normal reference (PA-A,
   solid) and against a permutation reference ranked with the same code (PA-B, hatched); the shaded
   band is the nominal rate of PA-B, between $5/101$ and $6/101$. (b) With loadings of alternating
-  sign, the share of samples in which PA-B retains the true number of factors $m$, for one or two
+  sign, the share of samples in which PA-B retains the true number of factors $q$, for one or two
   factors and loadings of $0.40$ or $0.60$.}
 \end{figure}
 
@@ -72,7 +72,7 @@ as a property of the pipeline.
 \subsection{Discussion}
 
 Against the normal reference that most software uses, the idiom added a spurious component to every
-binary sample of 200 respondents. Recalibrating the reference with the same code removed the
+null binary sample of 200 respondents. Recalibrating the reference with the same code removed the
 spurious component and, with reverse-keyed items, hid the real ones. The five-category results show
 that the size of the problem depends on how strongly the sort preserves positional order, which is a
 property of the implementation rather than of the data, and that the fully specified ordinal ranks

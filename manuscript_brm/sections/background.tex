@@ -50,7 +50,8 @@ position.
   \figurenote{``Correct'' means that the Spearman correlation computed from the ranks is a valid
   statistic for tied data. Randomized ranks are valid but attenuate the correlations
   (see the Mechanism section). The idiom's order of tied values depends on the machine and the
-  sample size; the other three variants give the same result on every machine.}
+  sample size. Midranks and ordinal ranks give the same result on every machine; randomized ranks do
+  so for a given random stream, up to rare exact ties produced by the jitter.}
 \end{table}
 
 \subsection{What a Sort Does With Equal Values}
@@ -63,7 +64,8 @@ vectorized sorting library, \code{x86-simd-sort} \citep{x86simdsort}, which has 
 for processors with the AVX-512 and the AVX2 instruction sets. That library finishes stretches of up
 to 256 elements with fixed sorting networks, which keep much of the original order of equal values,
 and splits longer stretches with a vectorized partition, which scrambles it. On the ARM machine we
-tested, and for 8- and 16-bit numbers on any machine, a conventional (scalar) sort runs instead.
+tested, and for 8- and 16-bit numbers on the x86 machines we tested, a conventional (scalar) sort
+runs instead.
 Appendix~\ref{app:kernel} gives the source file, the constant, and the library versions.
 
 The order of tied values, and with it the idiom's ranks, therefore depends on the processor, the

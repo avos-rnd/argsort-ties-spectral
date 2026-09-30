@@ -71,6 +71,8 @@ RELABEL = {
         ('(b) signal strength', '(b) mean largest eigenvalue'),
         ('w <= 256:\nvectorised sort', 'w <= 256:\nsorting networks'),
         ('w > 256:\nother regime', 'w > 256:\npartition'),
+        ('midranks, all 16 cells', 'midranks, all 16 designs'),
+        ('critical value', 'threshold'),
     ],
     'fig4_spike': [
         ('(a) the injected common component', '(a) positional trend'),
@@ -97,7 +99,7 @@ RELABEL = {
         ('vector sort path off (NPY_DISABLE_CPU_FEATURES)', 'AVX2 disabled (NPY_DISABLE_CPU_FEATURES)'),
         ('land on the ARM value exactly.', 'equal the ARM value.'),
         ('The placebo arm -- disable AVX-512 on a host\nthat has none -- moves 0 of the 11.',
-         'Disabling AVX-512, which this host lacks,\nchanges 0 of the 11.'),
+         'Disabling AVX-512, which this machine lacks,\nchanges 0 of the 11.'),
         ('\u2020 the fully-tied probe is a diagnostic of which kernel ran, not an invariant of\n'
          'the method: its baseline moved with NumPy 2.5.2 (0.0 -> 1.0 at w = 257,\n'
          'against the numpy 2.0.2 x86 runs). The intervention still lands on ARM.',
@@ -223,14 +225,14 @@ def fig_pa():
                     & (a['w'] == w) & (a['method'] == 'B')].iloc[0][f'acc_{v}'] for k, lam in cells]
             axb.plot(range(4), ys, color=VSTYLE[v]['color'], marker=VSTYLE[v]['marker'], ls='none', ms=4.5)
         axb.set_xticks(range(4))
-        axb.set_xticklabels([f'm = {k}\n{lam:.2f}' for k, lam in cells], fontsize=6.5)
+        axb.set_xticklabels([f'q = {k}\n{lam:.2f}' for k, lam in cells], fontsize=6.5)
         axb.set_ylim(-0.04, 1.04)
         axb.set_title(f'{"binary" if L == 2 else "5 cat."}, $w = {w}$', fontsize=7.5)
         if ci == 0:
             axb.set_ylabel('share correct (PA-B)', fontsize=8)
         else:
             axb.set_yticklabels([])
-    fig.text(0.01, 0.46, '(b) alternating signs: number of factors $m$ and loading magnitude', fontsize=8.5)
+    fig.text(0.01, 0.46, '(b) alternating signs: number of factors $q$ and loading magnitude', fontsize=8.5)
     mf.save(fig, 'fig9_pa')
 
 

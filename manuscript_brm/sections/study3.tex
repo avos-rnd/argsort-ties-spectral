@@ -1,5 +1,7 @@
 % Provenance: R37 (F-139) -- data/R37_RECAL/ (r37_summary_alpha001.csv, r37B_points.csv, hypotheses.csv);
 % R38 (F-140) -- data/R38_ALIGN/ (r38_summary_alpha001.csv, hypotheses.csv); designs R37_DESIGN.md, R38_DESIGN.md.
+% Response ratio 0.96-1.02: recomputed 30.09 from r37A_points.csv (alpha 0.01, L = 2, w = 200, rho 0.02-0.15;
+% mean_idiom(rho) - mean_idiom(0) over 0.75 * 9 * (2/pi) arcsin rho); R37_DESIGN/F-139 state 0.95-1.04 (see F-142).
 \section{Study 3: After Recalibration, Power Depends on the Signs of the Loadings}
 \label{sec:study3}
 
@@ -46,10 +48,12 @@ With five categories and $w = 200$, the idiom was more powerful throughout the r
 every $\rho$ on binary items (46\% against 88\% at $\rho = 0.07$). Ordinal ranks showed the binary
 pattern at both sample sizes.
 
-Two findings explain the pattern. For $\rho$ between $0.02$ and $0.15$, the mean of the idiom's
-$\lmax$ grew by $0.96$ to $1.04$ times $(1 - T/V)(K-1)\varphi$, the first-order response of
-Equation~\eqref{eq:alignment} for loadings of one sign, whereas the midrank $\lmax$ responded only
-once the factor cleared the noise. Above the crossing, the idiom did not lose power because its
+Two findings explain the pattern on binary items with $w = 200$. First, for $\rho$ between $0.02$
+and $0.15$ the mean of the idiom's $\lmax$ grew by $0.96$ to $1.02$ times $(1 - T/V)(K-1)\varphi$, the
+first-order response of Equation~\eqref{eq:alignment} for loadings of one sign (here $T/V = 0.25$,
+and $\varphi = (2/\pi)\arcsin\rho$ is the phi coefficient of two items), whereas the midrank $\lmax$
+responded only once the factor cleared the noise. Second, above the crossing the idiom did not lose
+power because its
 statistic moved less; it moved more ($0.43$ against $0.29$ at $\rho = 0.10$). It lost because its
 null distribution was more than three times wider (standard deviation $0.187$ against $0.059$): the
 positional component fluctuates from sample to sample. Randomized ranks, which attenuate the
@@ -72,8 +76,8 @@ for all three), consistent with the scrambled, unaligned positional component th
 partition leaves.
 
 \paragraph{Preregistered hypotheses.} Five of the eight hypotheses held and three failed formally:
-the idiom's loss on binary items, at one point only (the crossing, $z = 2.6$ against a criterion
-of 3; $z = 19$ to $45$ elsewhere), the
+the idiom's loss on binary items, at one point only ($\rho = 0.05$, the grid point just above the
+crossing, $z = 2.6$ against a criterion of 3; $z = 19$ to $45$ elsewhere), the
 idiom staying within 5 points of midranks with five categories (it gained up to 18 points), and a
 strict ordering of the loss by alignment (the balanced and the seven-and-three patterns tied at the
 floor on binary items); Table~\ref{tab:prereg} lists all eight.

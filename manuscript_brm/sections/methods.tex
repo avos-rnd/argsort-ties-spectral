@@ -4,9 +4,10 @@
 \section{General Method}
 \label{sec:methods}
 
-We describe the simulation studies following the structure of \citet{morris2019}: aims,
-data-generating mechanisms, estimands, methods, and performance measures. Table~\ref{tab:studies}
-summarizes the five studies; this section describes what they share.
+We report the simulation studies following \citet{morris2019}. Table~\ref{tab:studies} summarizes
+the aims, data, performance measures, and replicates of the five studies; the methods compared are
+the four ranking variants and, in Studies~4 and~5, four versions of parallel analysis. This section
+describes what the studies share.
 
 \begin{table}[tbp]
   \caption{Overview of the Five Studies}
@@ -20,17 +21,18 @@ summarizes the five studies; this section describes what they share.
     1 & Type I error rate of the eigenvalue test with each ranking &
       Independent items, $L = 2$ to $64$ equally likely categories, $K = 10$, $w = 200$; binary
       items over $K = 5$ to $40$ and $w = 50$ to $400$ &
-      Type I error rate; mean $\lmax$ & 20,000 samples per condition \\
+      Type I error rate; mean $\lmax$ & 20,000 samples per condition; 5,000 for a second statistic \\
     2 & Dependence of the error on the machine &
-      Independent binary items, $K = 10$, $w = 256$ and $257$; deterministic probe inputs &
+      Independent binary items, $K = 10$, $w = 256$, $257$, and $400$, and $L = 2$ to $4$ at
+      $w = 200$; deterministic probe inputs &
       Type I error rate; positional trend &
       9 registry runs; 2 machines $\times$ 3 configurations \\
     3 & Power after recalibration &
       One factor, latent correlation $\rho = 0$ to $0.15$, $K = 10$, $L \in \{2, 5\}$,
       $w \in \{200, 400\}$, three sign patterns &
-      Type I error rate; power & 20,000 null samples; 5,000 per $\rho > 0$ \\
+      Type I error rate; power & 20,000 null samples; 5,000 per $\rho > 0$; 1,000 for the permutation test \\
     4 & Parallel analysis &
-      $m = 0$, $1$, or $2$ factors, $K = 12$, loadings $0.40$ or $0.60$ of one or alternating
+      $q = 0$, $1$, or $2$ factors, $K = 12$, loadings $0.40$ or $0.60$ of one or alternating
       sign, $L \in \{2, 5\}$, $w \in \{200, 400\}$ &
       Spurious-retention rate; accuracy of the number of components & 400 samples per condition \\
     5 & Real questionnaires &
@@ -42,7 +44,7 @@ summarizes the five studies; this section describes what they share.
   \end{tabular}
   \figurenote{$K$ = number of items; $w$ = number of respondents per sample; $L$ = number of
   categories. Studies~1, 3, 4, and~5 compare midranks with the idiom and ordinal ranks, and
-  Studies~1 and~3 and the Big Five analyses of Study~5 also include randomized ranks; Study~2
+  Studies~1 and~3 and the Big Five eigenvalue analyses of Study~5 also include randomized ranks; Study~2
   concerns the idiom.}
 \end{table}
 
@@ -90,7 +92,7 @@ component, $(1 + \#\{\lambda_1^{\text{perm}} \ge \lambda_1\})/101$.
 categories, $L \in \{2, 3, 4, 6, 8, 16, 64\}$, so every rejection is a Type I error.
 
 \paragraph{Factor models.} Studies~3 and~4 draw latent responses
-$Z_{ij} = \sum_{g=1}^{m} \ell_{jg} F_{ig} + \bigl(1 - \sum_g \ell_{jg}^2\bigr)^{1/2} e_{ij}$ for
+$Z_{ij} = \sum_{g=1}^{q} \ell_{jg} F_{ig} + \bigl(1 - \sum_g \ell_{jg}^2\bigr)^{1/2} e_{ij}$ for
 respondent $i$ and item $j$, with independent standard normal factors $F_{ig}$ and errors $e_{ij}$,
 and cut each latent response at the quantiles $\Phi^{-1}(c/L)$, $c = 1, \dots, L-1$, which gives $L$
 equally likely categories. Each item loads on at most one factor. Loadings $\ell_{jg}$ have the same
@@ -113,8 +115,8 @@ $N = 20{,}000$ samples, so the Monte Carlo standard error of a rate near $0.01$ 
 Study~3 is estimated from 5,000 samples per point (standard error at most $0.007$). For parallel
 analysis we report the \emph{spurious-retention rate}, the fraction of samples without dependence in
 which at least one component is retained, and the \emph{accuracy}, the fraction of samples in which
-the number of retained components equals the number of simulated factors; each is estimated from
-400 samples per condition (standard error at most $0.025$). All rankings are applied to the same
+the number of retained components equals the number of simulated factors; in Study~4 each is
+estimated from 400 samples per condition (standard error at most $0.025$). All rankings are applied to the same
 samples, so differences between rankings are paired; we test them with the McNemar statistic.
 Intervals are 95\% Wilson intervals.
 
@@ -129,7 +131,8 @@ were 2.0.2, 2.1.3, 2.2.6, and 2.5.2. Every run of the reproduction notebook writ
 with the processor, its instruction-set flags, the library versions, and, from the sixth run on, the
 processor features NumPy reports using (Appendix~\ref{app:plat}). Random numbers come from NumPy's
 \code{default\_rng} with a separate seed sequence for every condition, so adding or removing a
-condition does not change the others.
+condition does not change the others. The four variants follow identical numerical paths apart from
+the ranking itself (Appendix~\ref{app:paths}).
 
 \subsection{Preregistration, Validation, and Audit}
 
