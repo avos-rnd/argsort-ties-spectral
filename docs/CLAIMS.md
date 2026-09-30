@@ -22,11 +22,60 @@ moves no reported rate.
 ## Reproducible with a platform label
 
 * The magnitude of the residual failure above w = 256: 0.23110 on AVX2 hosts and 0.73910 on ARM,
-  each identical to the last digit across three separate sessions (NumPy 2.0.2, 2.1.3 and 2.5.2 on AVX2); 0.13545 on the one flagged
-  AVX-512 host shipped here, reproduced by an earlier partial session whose four probe tables are
-  shipped as `data/TIES_AVX512_PRIOR/` and whose CPU flags were not recorded.
+  each identical to the last digit across three separate sessions (NumPy 2.0.2, 2.1.3 and 2.5.2 on AVX2); 0.13545 on
+  two flagged AVX-512 hosts with different processors and NumPy versions (Xeon at 2.20 GHz with
+  NumPy 2.0.2; Xeon at 2.00 GHz with NumPy 2.1.3, `data/TIES_AVX512_2/`), and in an earlier partial
+  session whose four probe tables are shipped as `data/TIES_AVX512_PRIOR/` and whose CPU flags
+  were not recorded.
 * The 16-cell failure map at w = 400, which differs between kernels cell by cell and matches
   bitwise within a kernel.
+
+## Causal on a single machine (journal version, R36)
+
+* Switching NumPy's processor dispatch with `NPY_DISABLE_CPU_FEATURES` in a fresh process moves one
+  machine between the three groups while processor, OS, library versions, data and seeds stay
+  fixed. AVX2 desktop (i5-12600KF, NumPy 2.5.2): disabling AVX2 moves all 11 recorded quantities to
+  the ARM values, each to its last stored digit; disabling AVX-512, which it lacks, moves none.
+  AVX-512 server (Xeon at 2.00 GHz, NumPy 2.1.3; preregistered as R36, `data/SIMD_INTERVENTION_AVX512/`):
+  disabling AVX-512 moves exactly the three quantities that separate the AVX-512 and AVX2 paths to
+  the AVX2 values (2,709 → 4,622 rejections of 20,000 at w = 257) and leaves the other eight;
+  disabling AVX2 as well moves all 11 to the scalar values (14,782).
+* Scope: the switch acts on NumPy's processor dispatch as a whole. The attribution to the sort
+  within it rests on the deterministic probe (the injected trend is an exact function of the
+  permutation `argsort` returns) and on the data-type scan (8- and 16-bit keys, which never reach
+  the vectorized sort, give the scalar rate on both x86 machines).
+
+## Recalibration restores the Type I error rate, not the test (journal version, R37, R38)
+
+* Thresholds recalibrated with the same ranking code hold the nominal rate for all four variants in
+  all 32 checks (largest |z| = 1.63); a per-sample permutation test rejects 13 (idiom) and 11
+  (midranks) of 1,000 null samples at 1 % (`data/R37_RECAL/`).
+* Power of the recalibrated idiom depends on how the loadings align with the all-ones direction.
+  One sign, binary, w = 200: more power for weak factors (5.8 % against 3.5 % at ρ = 0.03), much
+  less for stronger ones (48 % against 85 % at ρ = 0.10), because the null distribution is more
+  than three times wider (SD 0.187 against 0.059). Balanced signs, binary, w = 200: 0.4–0.8 % at
+  every ρ from 0.02 to 0.15 while midranks rise to 99.7 %; seven-and-three signs: 1.1–3.3 %
+  (`data/R38_ALIGN/`).
+* The first-order response Δλ ≈ (1 − T/V)(A − 1)φ was formulated after R37; its sign predictions
+  were preregistered and tested in R38, and the closed form was written during the R38 audit
+  (agreement about 15 %).
+
+## Parallel analysis and real questionnaires (journal version, R39)
+
+* Normal reference (PA-A), no factor, binary, w = 200: the idiom retains a spurious component in
+  all 400 samples, midranks in 5.0 %. The same-code permutation reference (PA-B) restores the
+  spurious-retention rate for every variant (4.5–6.8 %), but with alternating signs on binary
+  items at w = 200 the idiom recovers the true number of factors in 0–1.3 % of samples against
+  78.5–100 % for midranks: the injected spike is the first eigenvalue of both the observed and the
+  permuted matrices, and the sequential rule stops there (`data/R39_PA/`).
+* Wisconsin Schizotypy Scales (60 true/false items, CC0): under the permutation null the idiom and
+  ordinal ranks reject in 100 % of samples; with 200 respondents PA-A retains 5.98 components with
+  midranks and 1.75 (keyed) or 1.99 (raw coding) with the idiom, whose count changes with the
+  recoding of 18 reverse-keyed items in 32 % of samples (34 % in the independent sample). The
+  idiom's leading eigenvalue (36.7 of 60, keyed) follows from the endorsement rates alone
+  (predicted 36.5; `data/R39_PA/wss_item_stats.csv`).
+* Big Five (50 items), PA-A at w = 200: the idiom retains more components than midranks in 273 of
+  500 samples and fewer in 6.
 
 ## Explained, not merely observed
 
@@ -65,13 +114,25 @@ moves no reported rate.
 * That library version is irrelevant for the idiom. Architecture and version are confounded in
   the ARM rows; for the *deterministic* paths the question is closed by invariance across the
   joint change, and for the idiom we claim only that microarchitecture is demonstrably
-  *sufficient*, having been observed within one library version. Note also that the AVX2 argsort
+  *sufficient*, having been observed within one library version (and, in the journal version,
+  switched on a single machine by the dispatch interventions of R36). Note also that the AVX2 argsort
   path exists only from NumPy 2.0, so the intermediate regime is a property of 2.x.
 * That the AVX2 group is an Intel artefact: the revision run on an AMD EPYC 7B12 (Zen 2, NumPy
   2.1.3) agrees with the Intel AVX2 rows on every shared column of every table. An ARM server part
   remains untested.
-* A calibration for tied data. Neither this paper nor the companion one offers one; the
-  recommendation is to not create the artefact in the first place.
+* A calibration for tied data. Neither this paper nor the companion one offers one. The journal
+  version measures what recalibration with the same ranking code does (it restores the Type I
+  error rate and makes power depend on the signs of the loadings); the recommendation remains to
+  not create the artefact in the first place.
+* That the sixth Big Five component at w = 200 is spurious: midranks themselves are split between
+  five and six components there; the claim is only that the ranking code decides it.
+* That counting parallel analysis from the second eigenvalue is a remedy. It is a post hoc
+  diagnostic showing that the factors are present in the spectrum.
+* That the correspondence of the 18 reverse-keyed WSS items to the columns of the published file
+  is stated in the sources; it was inferred from item labels.
+* Preregistration by an external registry. The designs R36–R39 were committed to version control
+  before each run (timestamps from the authors' machine), and the pre-run reviews and post-run
+  audits were done by separate instances of the same language model.
 
 ## A retired formulation
 
