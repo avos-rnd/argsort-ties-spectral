@@ -33,7 +33,8 @@ Each run of the reproduction notebook added a row to a registry of machines
 to the last reported digit within each group: $0.13545$ on two AVX-512 hosts with different
 processors and NumPy versions, $0.23110$ in four AVX2 runs covering three NumPy versions and an
 AMD processor (one of these runs predates the recording of processor flags, and its label is
-inferred from its output), and $0.73910$ in three ARM runs.
+inferred from its output), and $0.73910$ in three runs on one ARM machine, which check determinism
+rather than replicate across machines.
 The AVX-512 and AVX2 values differ by about 25 Monte Carlo standard errors. The registry thus
 turns an apparent irreproducibility into a reproducible dependence on the sort path. It is still
 an observation across machines, which cannot exclude every other difference between them.
@@ -66,7 +67,7 @@ windows to 4,622, and then to 14,782.
   before NumPy was imported; open rings: the values recorded on the ARM machine, a different
   processor, architecture and NumPy version. All eleven quantities land on the rings to the last
   stored digit. Requesting the AVX-512 switch, which this processor lacks, moves none of them. Ticks
-  on the $w = 257$ row mark the registry runs. Daggered rows are the fully tied probe, whose value
+  on the $w = 257$ row mark the nine registry runs. Daggered rows are the fully tied probe, whose value
   on this machine differs because of its newer NumPy.}
   \label{fig:intervention}
 \end{figure}
@@ -97,8 +98,9 @@ on the probe: the injected trend is an exact function of the permutation that \c
 returns for a fixed tied input, and it moves together with the level. A second route to the same
 conclusion needs no environment variable. NumPy dispatches only 32- and 64-bit keys to the
 vectorized sort, so ranking the same binary data stored as 8- or 16-bit integers selects the scalar
-kernel: on both the AVX2 and the AVX-512 machine the level at $w = 257$ was then $0.736$ to $0.737$,
-the scalar value, while 32- and 64-bit keys gave $0.228$ to $0.234$ on AVX2 and $0.130$ to $0.136$ on
+kernel (the scan on the AVX-512 machine was run with the intervention but was not part of its
+preregistered design): on both the AVX2 and the AVX-512 machine the level at $w = 257$ was then $0.736$ to $0.737$,
+the scalar value, while 32- and 64-bit keys gave $0.228$ to $0.234$ on AVX2 and $0.131$ to $0.136$ on
 AVX-512 (Table~\ref{tab:dtype}).
 
 \subsection{Discussion}
@@ -109,6 +111,8 @@ data type. Within each kernel the result is reproducible to the last digit, whic
 an analysis on the same machine cannot reveal the problem. The dependence on the machine is,
 however, a secondary symptom: every configuration we measured, including the fully specified ordinal
 ranks, rejects far above the nominal level on binary data, and the midrank control rejects at the
-nominal level on every machine. The mechanism pins these numbers to specific vendored code: the
-AVX2 path of \code{argsort} exists only from NumPy 2.0, and the constant can change in any
-release. The class of failure does not depend on it.
+nominal level on every machine. The mechanism links these numbers to specific vendored code in NumPy
+2.0 to 2.5; the constant can change in any release, and NumPy warns that the results of its unstable
+sorts may change between versions \citep{numpy2notes}. The class of failure does not depend on it,
+and neither does the recommendation: ordinal ranks, which are what \code{rank(method='first')}
+computes, failed identically on every machine and NumPy version we tested.

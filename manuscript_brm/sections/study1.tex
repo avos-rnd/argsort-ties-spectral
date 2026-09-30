@@ -18,8 +18,8 @@ on the x86 machine. Every cell carried the midrank control.
   \includegraphics[width=0.78\textwidth]{fig1_levels.pdf}
   \caption{Realized level of the eigenvalue test against the number of equally likely categories,
   $K = 10$, $w = 200$, nominal level $0.01$, $N = 20{,}000$ windows per point. The idiom fails
-  differently on the x86 (AVX2) and ARM machines; ordinal ranks, the same on both, fail at coarser
-  data than the idiom; midranks stay at the nominal level. Exact values are in
+  differently on the x86 (AVX2) and ARM machines; ordinal ranks, the same on both, fail up to more
+  categories than the idiom; midranks stay at the nominal level. Exact values are in
   Table~\ref{tab:levels}.}
   \label{fig:levels}
 \end{figure}
@@ -29,7 +29,7 @@ On binary data the idiom rejected independence in 100\% of windows on the x86 ma
 categories it still rejected 50.6\% on x86; by eight categories it had returned to the nominal
 level. Midranks and randomized ranks held the level at every $L$, and their rejection counts were
 identical on the two machines. Ordinal ranks, which break ties by position on every machine, failed
-at coarser data than the idiom: 83.8\% at $L = 4$, 9.9\% at $L = 6$ and 2.4\% at $L = 8$, where the
+up to more categories than the idiom: 83.8\% at $L = 4$, 9.9\% at $L = 6$ and 2.4\% at $L = 8$, where the
 idiom was at 1.05\%, and they returned to the nominal level only at $L = 16$. Their rejection counts
 were identical on the two machines, as expected of a fully specified rule; being reproducible did
 not make them correct.
@@ -52,8 +52,8 @@ idiom's positional trend is a damped version of the ordinal one, $0.85$ of it on
 $0.37$ to $0.52$ of it with three to eight categories, which is why the idiom's failure is confined
 to coarser data.
 
-The defect does not require an eigenvalue. On the same tied windows the mean absolute pairwise rank
-correlation, a statistic with no spectral theory behind it, was 3.8 times larger under the idiom
-than under midranks on binary data (5,000 windows, AVX2 machine). The mechanism implies that any
+The defect does not require an eigenvalue. On tied windows of the same design the mean absolute
+pairwise rank correlation, a statistic with no spectral theory behind it, was 3.8 times larger under
+the idiom than under midranks on binary data (5,000 windows, AVX2 machine). The mechanism suggests that any
 statistic sensitive to a component shared by all items is exposed; we have measured two such
 statistics here and parallel analysis in Studies~4 and~5.

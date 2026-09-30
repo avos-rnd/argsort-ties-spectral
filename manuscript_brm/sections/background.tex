@@ -39,9 +39,10 @@ vendored by NumPy 2.0.2 and 2.2.6 (submodule commit \code{9a1b616d}), the file
 up to 256 elements are finished by bitonic sorting networks, longer ones are split by a two-sided
 vectorized partition. The networks preserve much of the original order of tied values (on binary
 data the positional trend they leave is 0.85 of the fully order-preserving value, and 0.37--0.52 of
-it with three to eight categories); the partition scrambles it (Table~\ref{tab:trend}). On ARM processors, and for 8- and 16-bit data on any processor, no
-vectorized \code{argsort} is dispatched and a scalar introsort runs instead
-(Appendix~\ref{app:kernel}).
+it with three to eight categories); the partition scrambles it (Table~\ref{tab:trend}). On the ARM
+machine we tested, and for 8- and 16-bit data on the x86 machines, no vectorized \code{argsort} is
+dispatched and a scalar introsort runs instead (Appendix~\ref{app:kernel}). The order of tied values
+therefore depends on the processor, the data type and the NumPy version.
 
 None of this is visible in analysis code, and none of it matters on continuous data, where no two
 values are equal. On tied data it decides the ranks. The next section shows why the particular

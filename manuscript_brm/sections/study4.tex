@@ -20,7 +20,7 @@ PA-C and EKC (Section~\ref{sec:pa-methods}). The runs used AVX2 machines.
   \caption{Parallel analysis of simulated items, $K = 12$, 400 samples per condition, AVX2
   machines. (a) With no factor, the share of samples in which at least one component is retained,
   against the normal reference (PA-A) and against a permutation reference ranked with the same
-  code (PA-B); the dashed line is the nominal rate of PA-B, between $5/101$ and $6/101$. (b) With
+  code (PA-B); the shaded band is the nominal rate of PA-B, between $5/101$ and $6/101$. (b) With
   loadings of alternating sign, the share of samples in which PA-B retains the true number of
   factors, for one or two factors and loadings of $0.40$ or $0.60$.}
   \label{fig:pa}
@@ -30,7 +30,7 @@ PA-C and EKC (Section~\ref{sec:pa-methods}). The runs used AVX2 machines.
 component in all 400 samples of binary items at $w = 200$; midranks did so in 5.0\%
 (Figure~\ref{fig:pa}a). Ordinal ranks behaved like the idiom on binary items and, unlike the idiom,
 also with five categories, where they retained a spurious component in 60.5\% of samples at
-$w = 200$ and in 96.2\% at $w = 400$. At $w = 400$ on binary items the idiom's partition regime did
+$w = 200$ and in 96.3\% at $w = 400$. At $w = 400$ on binary items the idiom's partition regime did
 not produce a single spurious component but raised several eigenvalues a little, and PA-A retained
 one to six components in 52.8\% of samples. Recalibration removed all of this: against the
 permutation reference (PA-B) every variant retained a component in 4.5\% to 6.8\% of samples, and
@@ -47,7 +47,9 @@ matrices. The first observed eigenvalue (about $3.3$) therefore fails its refere
 (about $3.7$) in 96\% to 100\% of samples, and the sequential rule stops before it reaches the
 factors, which exceed their own reference values: counting from the second eigenvalue instead
 would have recovered the true number in 99\% to 100\% of samples with one factor and in 64\% to 99\%
-with two. The factors are present in the spectrum; the retention rule does not reach them.
+with two. The factors are present in the spectrum; the retention rule does not reach them. This
+analysis of the stored spectra was done after the run, and counting from the second eigenvalue is a
+diagnostic, not a remedy.
 
 \paragraph{Five categories.} With five categories and $K = 12$ the idiom stayed within $0.04$ of
 midranks in every condition under PA-B, in line with the weaker positional trend the vectorized
@@ -55,9 +57,10 @@ sort leaves at five categories (Section~\ref{sec:sorts}). Ordinal ranks did not:
 at $w = 400$ PA-B recovered the true number in 2\% to 95\% of samples, mostly by retaining one
 component too many.
 
-\paragraph{Other criteria.} PA-C and EKC agreed with PA-A on binary items for the idiom: a spurious
-component in every null sample, and accuracy of $0$ to $0.37$ with mixed signs against $0.66$ to
-$0.99$ for midranks. With loadings of one sign and binary items the idiom was
+\paragraph{Other criteria.} PA-C and EKC agreed with PA-A on binary items from 200 respondents for
+the idiom: a spurious component in every null sample, and accuracy of $0$ to $0.37$ with mixed signs
+against $0.66$ to $0.99$ for midranks. With 400 respondents they retained a spurious component in
+61\% (PA-C) and 47\% (EKC) of null samples. With loadings of one sign and binary items the idiom was
 mostly correct for one factor, because the factor and the injected component share a direction,
 and it lost the second factor at the weaker loading (PA-B accuracy $0.32$ against $0.80$ for
 midranks).

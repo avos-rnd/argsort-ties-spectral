@@ -13,13 +13,14 @@ applies the same analyses to five-point personality items and to true/false schi
 \paragraph{Big Five.} From the 50 IPIP items we used the first 20 in file order (the extraversion
 and neuroticism scales) for the eigenvalue test, with windows of 200 respondents, and all 50 items
 for parallel analysis. Items were used as recorded, without reversing reverse-keyed ones. For the
-eigenvalue test the windows were drawn with replacement, and for the false-alarm rate we permuted
+eigenvalue test the respondents in each window were drawn with replacement, and for the false-alarm rate we permuted
 each item independently within each of 2,000 windows, which destroys
 the dependence between items and keeps their real distributions, so every rejection is a false
 alarm. On the unpermuted windows, where the dependence is real, we compared the mean $\lmax$ of the
 variants and measured the terms of Equation~\eqref{eq:decomp}; the expected outcomes of this
 analysis were recorded in the notebook before it ran. Parallel analysis used 500 windows of 200
-and of 400 respondents (preregistered with Study~4).
+and of 400 respondents; it was part of the preregistered design of Study~4 as a descriptive analysis
+without a hypothesis.
 
 \paragraph{Wisconsin Schizotypy Scales.} The 60 items are coded in the published file so that
 higher scores indicate more schizotypy: the authors' manuscript in the project repository states
@@ -33,7 +34,9 @@ permutations for both. A correct rank analysis must give the same eigenvalues in
 because reversing a binary item reverses its ranks and changes only the signs of its correlations.
 We estimated the false-alarm rate of the eigenvalue test with 2,000 permuted windows per window
 size and coding, and ran parallel analysis on 500 windows of 200 and 400 respondents from the main
-sample and 300 windows from the independent sample. Endorsement rates ranged from 3.6\% to 33.5\%.
+sample and 300 windows from the independent sample; PA-B used 50 permutations per window here,
+which puts its nominal first-component rate between $3/51$ and $4/51$. Endorsement rates ranged
+from 3.6\% to 33.5\%.
 All analyses of Study~5 ran on AVX2 machines except the ARM comparison for the Big Five.
 
 \subsection{Results}
@@ -55,15 +58,18 @@ All analyses of Study~5 ran on AVX2 machines except the ARM comparison for the B
 idiom rejected in 4.25\% of windows on the x86 machine and in 1.65\% on the ARM machine, against
 1.05\% for midranks and 1.25\% for randomized ranks; ordinal ranks, the behaviour of
 \code{pandas.rank(method='first')}, rejected in 98.5\% (Figure~\ref{fig:likert}a). The x86 inflation
-lies outside the Wilson interval of the control; the ARM value does not, at 2,000 windows. On the
+lies well outside the Wilson interval of the control, $[0.0069, 0.0160]$. The ARM value lies just
+above it, but the intervals of the two rates overlap, so an inflation on ARM is not established at
+2,000 windows. On the
 unpermuted windows every variant that breaks ties gave a \emph{smaller} mean $\lmax$ than midranks
 (6.015 for the idiom on x86, 6.035 on ARM, 6.005 randomized, 6.054 ordinal, against 6.280;
 Figure~\ref{fig:likert}b). The decomposition accounts for this exactly (Table~\ref{tab:decomp}). The
 tie share was $T/V = 0.054$, and the attenuation of the midrank signal, $0.282$, matched the
 predicted $(T/V)(\lambda_{\text{mid}} - 1) = 0.284$; the injected component added $0.011$ and a
-Rayleigh gap of $0.006$ closed the balance. One of the recorded expectations failed: we had expected
+Rayleigh gap of $0.006$ closed the balance. Two of the recorded expectations failed. We had expected
 the injection to be negative, because these items are used without reverse-keying, but the
-alignment of the leading eigenvector was $1.59$, above 1, and the injection was positive. The
+alignment of the leading eigenvector was $1.59$, above 1, and the injection was positive; and, as a
+consequence, ordinal ranks, which inject most, sat above the idiom rather than below it. The
 deflation is therefore attenuation, slightly offset by the injection.
 
 \paragraph{Big Five: parallel analysis.} With 200 respondents, PA-A with midranks retained five
@@ -89,19 +95,25 @@ respondents, and 0.65 and 1.49 with 400 respondents, where 60\% of keyed windows
 The largest eigenvalue of the idiom's matrix was 36.7 of a possible 60 in the keyed coding and 35.2
 in the raw coding (paired $z = 39$), against 7.6 for midranks.
 
-The size of that eigenvalue follows from the endorsement rates alone. When ties are broken almost in
+The size of that eigenvalue follows from the endorsement rates alone (an analysis made after the
+run). When ties are broken almost in
 row order, the loading of an item with endorsement rate $p$ on the positional component is about
 $p^2 + (1-p)^2$, and the sum of the squared loadings over the 60 items is $36.5$ in the main sample,
 close to the measured value. The same skew makes the tie share large (median $T/V = 0.71$ across
-items), so the true correlations are attenuated by a factor of about $0.29$ in the median pair. With
+items), so the true correlations are attenuated by a factor of about $0.31$ in the median pair
+(item statistics in \code{data/R39\_PA/wss\_item\_stats.csv}). With
 200 respondents, recoding leaves the positional component unchanged (the alignment of the idiom's
 leading eigenvector was $58.6$ and $58.4$ of a possible $60$) and changes the sign of the real
 structure relative to it, as Equation~\eqref{eq:alignment} describes. With 400 respondents the AVX2
 partition scrambles the positional order, the injected component itself depends on the coding
-(alignment $28$ against $2.7$), and the numbers are specific to that kernel.
+(alignment $28$ against $2.7$), and the numbers are specific to that kernel and not explained by
+Equation~\eqref{eq:alignment}.
 
 PA-C and EKC retained 9 to 15 components even with midranks on these items, which likely reflects
-the skewed binary items rather than the ranking; we do not interpret them for this data set.
+the skewed binary items rather than the ranking. We decided after the run not to interpret their
+counts for this data set, but we report them for completeness: with the idiom, EKC retained 5.7
+components (midranks 9.0) and its count differed between the codings in 50\% of windows; the
+recalibrated PA-B count of the idiom differed between the codings in 65\% of windows.
 
 \paragraph{Preregistered hypotheses.} All four held: the idiom rejected in at least 2\% of null
 windows with 200 respondents in both codings while midranks stayed between 0.5\% and 2\%; its PA-A

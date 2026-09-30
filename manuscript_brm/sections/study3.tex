@@ -18,11 +18,12 @@ $\rho \in \{0, 0.01, 0.02, 0.03, 0.05, 0.07, 0.10, 0.15\}$, with $K = 10$ and
 $w \in \{200, 400\}$. The four ranking variants were applied to the same windows. For each variant
 we recalibrated the threshold as the empirical 99th percentile of $\lmax$ in 20,000 independent
 windows ranked with that variant on the same machine, and applied it to 20,000 fresh null windows
-and to 5,000 windows at each $\rho > 0$. A per-window permutation test with 199 permutations was run
-at $w = 200$ on binary data. Study~3b (preregistered as R38) repeated the power measurements with
+and to 5,000 windows at each $\rho > 0$. A per-window permutation test with 199 permutations \citep{hope1968,jockel1986} was run
+at $w = 200$ on binary data. A threshold recalibrated by simulation is specific to the sort kernel of
+the machine and to the distribution of the items; only the permutation null carries over. Study~3b (preregistered as R38) repeated the power measurements with
 the same recalibrated thresholds and two new loading patterns: five positive and five negative
 loadings (\emph{balanced}, alignment $A = 0$), and seven positive and three negative
-(\emph{questionnaire}, $A = 1.6$, the alignment measured on the Big Five items in Study~5). The
+($A = 1.6$, the alignment measured on the Big Five items as recorded, Study~5). The
 hypotheses of Study~3b were formulated from the results of Study~3a and registered before it ran.
 All runs used an AVX2 machine.
 
@@ -42,9 +43,9 @@ With five categories and $w = 200$ the idiom was more powerful throughout the ra
 every $\rho$ on binary data (46\% against 88\% at $\rho = 0.07$). Ordinal ranks showed the binary
 pattern at both lengths.
 
-Two findings explain the pattern. Below the crossing, the mean of the idiom's $\lmax$ grew by
-$0.95$ to $1.04$ times $(1 - T/V)(K-1)\varphi$, the first-order response along the all-ones
-direction, while the midrank $\lmax$ responded only once the factor cleared the noise. Above the
+Two findings explain the pattern. For $\rho$ between $0.02$ and $0.15$ the mean of the idiom's
+$\lmax$ grew by $0.96$ to $1.04$ times $(1 - T/V)(K-1)\varphi$, the first-order response along the
+all-ones direction, while the midrank $\lmax$ responded only once the factor cleared the noise. Above the
 crossing, the idiom did not lose because its statistic moved less; it moved more (by $0.43$ against
 $0.29$ at $\rho = 0.10$). It lost because its null distribution was more than three times wider
 (standard deviation $0.187$ against $0.059$): the injected component fluctuates from window to
@@ -56,8 +57,8 @@ most $0.044$ with five categories.
 alignment mechanism predicts (Figure~\ref{fig:power}, middle and right columns). On binary data
 with $w = 200$ the recalibrated idiom was effectively blind: with balanced signs it rejected in
 0.4\% to 0.8\% of windows at every $\rho$ from $0.02$ to $0.15$ (172 of 30,000 pooled, below the
-nominal level), while midranks rose from 1.7\% to 99.7\%. With the questionnaire pattern it rejected
-in 1.1\% to 3.3\%. The leading eigenvector of the idiom's matrix stayed on the injected direction
+nominal level), while midranks rose from 1.7\% to 99.7\%. With seven positive and three negative
+loadings it rejected in 1.1\% to 3.3\%. The leading eigenvector of the idiom's matrix stayed on the injected direction
 (median alignment $(\sum_j v_j)^2 \approx 9.8$ of a possible 10), whereas that of the midrank matrix
 turned towards the factor. With balanced signs the factor lowered the idiom's statistic, by
 $0.010$ to $0.063$ over the range of $\rho$, against the $0.010$ to $0.072$ of
@@ -74,7 +75,7 @@ gained up to 18 points; randomized ranks stayed within 5 points of midranks with
 and the permutation test matched the power of a Monte Carlo test with the same number of
 permutations to within $0.013$. In Study~3b both hypotheses about losses with balanced
 signs held with large margins ($z \ge 13$); the hypothesis that the loss is ordered strictly by
-alignment failed formally, because the balanced and questionnaire patterns tied at the floor on
+alignment failed formally, because the balanced and the seven-and-three patterns tied at the floor on
 binary data ($z = -0.6$), while the ordering held where power was not at the floor.
 
 \begin{figure}[t]
@@ -82,8 +83,8 @@ binary data ($z = -0.6$), while the ordering held where power was not at the flo
   \includegraphics[width=\textwidth]{fig8_power.pdf}
   \caption{Power at nominal level $0.01$ after recalibrating the threshold with the same ranking
   code, $K = 10$, against the latent correlation $\rho$ of a one-factor model; 5,000 windows per
-  point, AVX2 machine. Columns: loadings of one sign ($A = 10$, Study~3a), questionnaire signs
-  (seven positive, three negative, $A = 1.6$) and balanced signs ($A = 0$, Study~3b). Rows: binary
+  point (20,000 at $\rho = 0$), AVX2 machine. Columns: loadings of one sign ($A = 10$, Study~3a), seven
+  positive and three negative ($A = 1.6$) and balanced signs ($A = 0$, Study~3b). Rows: binary
   and five-category items at $w = 200$ and binary items at $w = 400$. Midrank power does not depend
   on the signs; the idiom's does.}
   \label{fig:power}
@@ -95,6 +96,8 @@ Recalibration answers the false-alarm problem and creates a different one. The r
 idiom is a valid test of independence, but it is not the rank test the analyst intended: its power
 depends on how the true loadings align with a direction chosen by the sorting code. With items
 keyed in one direction it can detect weak common factors earlier than the correct statistic, which
-could be mistaken for an advantage; with reverse-keyed binary items it detects nothing. In our
-grid it never outperformed midranks when the loadings had mixed signs. The alignment of real
-questionnaires is closer to the mixed case (Study~5).
+could be mistaken for an advantage; with reverse-keyed binary items in samples of 200 it detected
+almost nothing. In our grid it never significantly outperformed midranks when the loadings had mixed
+signs. Whether a real instrument is closer to the aligned or to the mixed case depends on its
+coding: the Big Five items as recorded ($A = 1.6$) are close to the mixed case, whereas items recoded
+to load in one direction, as in the published schizotypy file, are aligned (Study~5).
