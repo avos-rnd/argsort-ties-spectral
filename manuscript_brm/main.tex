@@ -16,12 +16,20 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{array}
 \usepackage{xurl}
 \graphicspath{{figures/}}
 
 \newcommand{\lmax}{\lambda_{\max}}
-\newcommand{\FPR}{\ensuremath{\mathrm{FPR}}}
+% Code in running text; a straight single quote is written \sq inside \code.
 \newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\sq}{\textquotesingle}
+% Notes under tables and figures: justified with a ragged last line, even inside \centering floats.
+\makeatletter
+\let\apa@figurenote\figurenote
+\renewcommand{\figurenote}[1]{\par\leftskip=\z@\rightskip=\z@\parfillskip=\z@ plus 1fil\apa@figurenote{#1}}
+\makeatother
 
 \title{Ranking Code That Breaks Ties by Position Manufactures a Common Factor:\\
 Consequences for Eigenvalue Tests and Parallel Analysis of Binary and Likert Items}

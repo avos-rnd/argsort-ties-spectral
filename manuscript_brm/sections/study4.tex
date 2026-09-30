@@ -1,84 +1,81 @@
 % Provenance: R39 part A (F-141) -- data/R39_PA/ (r39A_points.csv, r39A_summary.csv, hypotheses.csv);
 % audit recomputations from the raw spectra (exact permutation p, counting from the second eigenvalue).
-\section{Study 4: Parallel Analysis of Simulated Items}
+\section{Study 4: In Parallel Analysis, the Idiom Adds a Component or Misses Mixed-Sign Factors}
 \label{sec:study4}
 
 \subsection{Method}
 
-Study~4 (preregistered with Study~5 as R39) simulated $K = 12$ items with $k \in \{0, 1, 2\}$
-orthogonal factors (six items per factor when $k = 2$), loadings of magnitude $0.40$ or $0.60$ with
+Study~4 (preregistered with Study~5 as R39) simulated $K = 12$ items with $m \in \{0, 1, 2\}$
+orthogonal factors (six items per factor when $m = 2$), loadings of magnitude $0.40$ or $0.60$ with
 one sign or with alternating signs within each factor, binary or five-category items, and
 $w \in \{200, 400\}$ respondents: 36 conditions with 400 samples each. Each sample was ranked with
-midranks, the idiom and ordinal ranks, and the number of components was counted with PA-A, PA-B,
-PA-C and EKC (Section~\ref{sec:pa-methods}). The runs used AVX2 machines.
+midranks, the idiom, and ordinal ranks, and the number of components was counted with PA-A, PA-B,
+PA-C, and EKC (see the General Method section). The runs used AVX2 machines.
 
 \subsection{Results}
 
-\begin{figure}[t]
+\begin{figure}[tbp]
+  \caption{Parallel Analysis of Simulated Items}
+  \label{fig:pa}
   \centering
   \includegraphics[width=\textwidth]{fig9_pa.pdf}
-  \caption{Parallel analysis of simulated items, $K = 12$, 400 samples per condition, AVX2
-  machines. (a) With no factor, the share of samples in which at least one component is retained,
-  against the normal reference (PA-A) and against a permutation reference ranked with the same
-  code (PA-B); the shaded band is the nominal rate of PA-B, between $5/101$ and $6/101$. (b) With
-  loadings of alternating sign, the share of samples in which PA-B retains the true number of
-  factors, for one or two factors and loadings of $0.40$ or $0.60$.}
-  \label{fig:pa}
+  \figurenote{$K = 12$ items, 400 samples per condition, AVX2 machines. (a) With no factor, the
+  share of samples in which at least one component is retained against the normal reference (PA-A,
+  solid) and against a permutation reference ranked with the same code (PA-B, hatched); the shaded
+  band is the nominal rate of PA-B, between $5/101$ and $6/101$. (b) With loadings of alternating
+  sign, the share of samples in which PA-B retains the true number of factors $m$, for one or two
+  factors and loadings of $0.40$ or $0.60$.}
 \end{figure}
 
-\paragraph{No factor.} Against the normal reference (PA-A), the idiom retained at least one
-component in all 400 samples of binary items at $w = 200$; midranks did so in 5.0\%
-(Figure~\ref{fig:pa}a). Ordinal ranks behaved like the idiom on binary items and, unlike the idiom,
-also with five categories, where they retained a spurious component in 60.5\% of samples at
-$w = 200$ and in 96.3\% at $w = 400$. At $w = 400$ on binary items the idiom's partition regime did
-not produce a single spurious component but raised several eigenvalues a little, and PA-A retained
-one to six components in 52.8\% of samples. Recalibration removed all of this: against the
-permutation reference (PA-B) every variant retained a component in 4.5\% to 6.8\% of samples, and
-the exact permutation $p$-value of the first component was at most $0.05$ in 240 of 4,800 null
-samples, the nominal $5/101$ (Figure~\ref{fig:pa}a).
+\paragraph{No factor.} Against the normal reference (PA-A), the idiom retained at least one component
+in all 400 samples of binary items at $w = 200$; midranks did so in 5.0\% (Figure~\ref{fig:pa}a).
+Ordinal ranks behaved like the idiom on binary items and, unlike the idiom, also with five
+categories, where they retained a spurious component in 60.5\% of samples at $w = 200$ and in 96.3\%
+at $w = 400$. At $w = 400$ on binary items, where the idiom's sort uses the partition, the positional
+component did not form a single spurious component but raised several eigenvalues a little, and PA-A
+retained one to six components in 52.8\% of samples. Against the permutation reference (PA-B), every
+variant retained a component in 4.5\% to 6.8\% of samples, and the exact permutation $p$-value of the
+first component was at most $0.05$ in 240 of 4,800 null samples, the nominal $5/101$
+(Figure~\ref{fig:pa}a).
 
-\paragraph{Factors with mixed signs.} With alternating signs and binary items at $w = 200$, PA-B
-with the idiom recovered the true number of factors in 0\% to 1.3\% of samples, against 78.5\% to
-100\% for midranks (Figure~\ref{fig:pa}b); ordinal ranks gave 0\% to 0.8\%. Against the normal
-reference the idiom erred the other way, reporting one factor too many in 97.5\% to 100\% of samples
-with one factor. The loss after recalibration has a simple cause visible in the stored spectra. The
-injected component is the largest eigenvalue of both the observed matrix and the permuted reference
-matrices. The first observed eigenvalue (about $3.3$) therefore fails its reference percentile
-(about $3.7$) in 96\% to 100\% of samples, and the sequential rule stops before it reaches the
-factors, which exceed their own reference values: counting from the second eigenvalue instead
-would have recovered the true number in 99\% to 100\% of samples with one factor and in 64\% to 99\%
-with two. The factors are present in the spectrum; the retention rule does not reach them. This
-analysis of the stored spectra was done after the run, and counting from the second eigenvalue is a
-diagnostic, not a remedy.
+\paragraph{Factors with mixed signs.} With alternating signs and binary items at $w = 200$, PA-B with
+the idiom recovered the true number of factors in 0\% to 1.3\% of samples, against 78.5\% to 100\% for
+midranks (Figure~\ref{fig:pa}b); ordinal ranks gave 0\% to 0.8\%. Against the normal reference the
+idiom erred the other way, reporting one factor too many in 97.5\% to 100\% of samples with one
+factor. The stored spectra show why recalibration fails here. The positional component is the
+largest eigenvalue of both the observed matrix and the permuted reference matrices. The first
+observed eigenvalue (about $3.3$) therefore falls short of its reference percentile (about $3.7$) in
+96\% to 100\% of samples, and the sequential rule stops before it reaches the factors, which exceed
+their own reference values: counting from the second eigenvalue instead would have recovered the
+true number in 99\% to 100\% of samples with one factor and in 64\% to 99\% with two. This analysis of
+the stored spectra was done after the run, and counting from the second eigenvalue is a diagnostic,
+not a remedy.
 
-\paragraph{Five categories.} With five categories and $K = 12$ the idiom stayed within $0.04$ of
-midranks in every condition under PA-B, in line with the weaker positional trend the vectorized
-sort leaves at five categories (Section~\ref{sec:sorts}). Ordinal ranks did not: with mixed signs
-at $w = 400$ PA-B recovered the true number in 2\% to 95\% of samples, mostly by retaining one
-component too many.
+\paragraph{Five categories.} With five categories and $K = 12$, the idiom stayed within $0.04$ of
+midranks in every condition under PA-B, in line with the weaker positional trend that the vectorized
+sort leaves at five categories (see the Decomposition section). Ordinal ranks did not: with mixed signs at
+$w = 400$, PA-B recovered the true number in 2\% to 95\% of samples, mostly by retaining one component
+too many.
 
-\paragraph{Other criteria.} PA-C and EKC agreed with PA-A on binary items from 200 respondents for
-the idiom: a spurious component in every null sample, and accuracy of $0$ to $0.37$ with mixed signs
+\paragraph{Other criteria.} For the idiom on binary items from 200 respondents, PA-C and EKC agreed
+with PA-A: a spurious component in every null sample, and accuracy of $0$ to $0.37$ with mixed signs
 against $0.66$ to $0.99$ for midranks. With 400 respondents they retained a spurious component in
-61\% (PA-C) and 47\% (EKC) of null samples. With loadings of one sign and binary items the idiom was
-mostly correct for one factor, because the factor and the injected component share a direction,
+61\% (PA-C) and 47\% (EKC) of null samples. With loadings of one sign and binary items, the idiom was
+mostly correct for one factor, because the factor and the positional component share a direction,
 and it lost the second factor at the weaker loading (PA-B accuracy $0.32$ against $0.80$ for
 midranks).
 
-\paragraph{Preregistered hypotheses.} All three held: the idiom retained a spurious component in at
-least 90\% of null binary samples against the normal reference while midranks did so in at most
-10\% (observed: 100\% and 5.0\%); with mixed signs and binary items its PA-B accuracy fell at least
-$0.20$ below that of midranks in all four conditions ($z = 17$ to $20$); and with five categories it
-stayed within $0.10$ of midranks (largest difference $0.037$). The PA-B false-retention rate at
-$k = 0$, which holds by construction for every ranking, was checked as a property of the pipeline.
+\paragraph{Preregistered hypotheses.} All three hypotheses held (Table~\ref{tab:prereg}); the PA-B
+spurious-retention rate with no factor, which holds by construction for every ranking, was checked
+as a property of the pipeline.
 
 \subsection{Discussion}
 
-Against the normal reference that most software uses, the idiom manufactures a factor in binary
-data. Recalibrating the reference with the same code removes the spurious factor and, with
-reverse-keyed items, hides the real ones. The five-category results show that the size of the
-problem depends on how strongly the sort preserves positional order, which is a property of the
-implementation rather than of the data, and that the fully specified ordinal ranks are the more
-dangerous choice at five categories. These results are for $K = 12$ and equally likely categories;
-Study~5 shows that on real items with 50 and 60 items and skewed categories the idiom's effect is
-larger.
+Against the normal reference that most software uses, the idiom added a spurious component to every
+binary sample of 200 respondents. Recalibrating the reference with the same code removed the
+spurious component and, with reverse-keyed items, hid the real ones. The five-category results show
+that the size of the problem depends on how strongly the sort preserves positional order, which is a
+property of the implementation rather than of the data, and that the fully specified ordinal ranks
+are the more harmful choice at five categories. These results are for $K = 12$ and equally likely
+categories; Study~5 shows that on real questionnaires with 50 and 60 items and skewed categories the
+idiom's effect is larger.

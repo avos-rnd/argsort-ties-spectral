@@ -1,103 +1,103 @@
 % Provenance: R37 (F-139) -- data/R37_RECAL/ (r37_summary_alpha001.csv, r37B_points.csv, hypotheses.csv);
 % R38 (F-140) -- data/R38_ALIGN/ (r38_summary_alpha001.csv, hypotheses.csv); designs R37_DESIGN.md, R38_DESIGN.md.
-\section{Study 3: Recalibration Restores the Level, Not the Test}
+\section{Study 3: After Recalibration, Power Depends on the Signs of the Loadings}
 \label{sec:study3}
 
 A threshold computed with the same ranking code on the same machine removes the machine dependence
-of Study~2 and absorbs any shift of the null distribution. A permutation test does so exactly:
-under independence, permuting each column does not change the distribution of the data, and the
-statistic is a fixed function of the data, whatever the ranking code does. The decomposition
-predicts that such a recalibration repairs the level but not the statistic, because the attenuation
-and the injected component remain (Section~\ref{sec:predictions}). Study~3 measures what that costs.
+of Study~2 and absorbs any shift of the null distribution. A permutation test does so exactly: under
+independence, permuting each item does not change the distribution of the data, and the statistic is
+a fixed function of the data, whatever the ranking code does. The decomposition predicts that such a
+recalibration corrects the Type I error rate but leaves the statistic as it is, because the
+attenuation and the positional component remain (see the Predictions section). Study~3 measures
+what that costs in power.
 
 \subsection{Method}
 
-Study~3a (preregistered as R37) generated binary and five-category data from one latent factor
-with equal positive loadings, the latent correlation between items being
-$\rho \in \{0, 0.01, 0.02, 0.03, 0.05, 0.07, 0.10, 0.15\}$, with $K = 10$ and
-$w \in \{200, 400\}$. The four ranking variants were applied to the same windows. For each variant
-we recalibrated the threshold as the empirical 99th percentile of $\lmax$ in 20,000 independent
-windows ranked with that variant on the same machine, and applied it to 20,000 fresh null windows
-and to 5,000 windows at each $\rho > 0$. A per-window permutation test with 199 permutations \citep{hope1968,jockel1986} was run
-at $w = 200$ on binary data. A threshold recalibrated by simulation is specific to the sort kernel of
-the machine and to the distribution of the items; only the permutation null carries over. Study~3b (preregistered as R38) repeated the power measurements with
-the same recalibrated thresholds and two new loading patterns: five positive and five negative
-loadings (\emph{balanced}, alignment $A = 0$), and seven positive and three negative
-($A = 1.6$, the alignment measured on the Big Five items as recorded, Study~5). The
-hypotheses of Study~3b were formulated from the results of Study~3a and registered before it ran.
-All runs used an AVX2 machine.
+Study~3a (preregistered as R37) generated binary and five-category items from one latent factor with
+equal positive loadings, the latent correlation between items being
+$\rho \in \{0, 0.01, 0.02, 0.03, 0.05, 0.07, 0.10, 0.15\}$, with $K = 10$ and $w \in \{200, 400\}$.
+The four ranking variants were applied to the same samples. For each variant we recalibrated the
+threshold as the empirical 99th percentile of $\lmax$ in 20,000 independent samples ranked with that
+variant on the same machine, and applied it to 20,000 new null samples and to 5,000 samples at each
+$\rho > 0$. A permutation test with 199 permutations per sample \citep{hope1968,jockel1986} was run
+at $w = 200$ on binary items. A threshold recalibrated by simulation is specific to the sorting
+routine of the machine and to the distribution of the items; only the permutation test carries over
+to other machines and data.
+
+Study~3b (preregistered as R38) repeated the power measurements with the same recalibrated thresholds
+and two new loading patterns: five positive and five negative loadings (\emph{balanced}, alignment
+$A = 0$), and seven positive and three negative loadings ($A = 1.6$, the alignment measured on the
+Big Five items as recorded; Study~5). Its hypotheses were formulated from the results of Study~3a
+and registered before it ran. All runs used an AVX2 machine.
 
 \subsection{Results}
 
-\paragraph{Level.} The recalibrated thresholds held the nominal level for all four variants in all
-32 checks (largest $|z| = 1.63$), and the permutation test rejected 13 (idiom) and 11 (midranks) of
-1,000 null windows at the 1\% level. Recalibration does restore the level.
+\paragraph{Type I error rate.} The recalibrated thresholds held the nominal rate for all four
+variants in all 32 checks (largest $|z| = 1.63$), and the permutation test rejected in 13 (idiom)
+and 11 (midranks) of 1,000 null samples at $\alpha = 0.01$.
 
-\paragraph{Power with equal loadings.} With all loadings positive, the recalibrated idiom departed
-from midranks in both directions (Figure~\ref{fig:power}, left column). On binary data with
+\paragraph{Power with loadings of one sign.} With all loadings positive, the recalibrated idiom
+departed from midranks in both directions (Figure~\ref{fig:power}, left column). On binary items with
 $w = 200$ it rejected more often for weak factors (5.8\% against 3.5\% at $\rho = 0.03$) and much
 less often for stronger ones (48\% against 85\% at $\rho = 0.10$). The two curves crossed near
 $\rho = 0.04$, where the leading eigenvalue of the midrank matrix begins to separate from noise.
-With five categories and $w = 200$ the idiom was more powerful throughout the range (60\% against
-42\% at $\rho = 0.05$). At $w = 400$, above the length threshold of Study~2, it was less powerful at
-every $\rho$ on binary data (46\% against 88\% at $\rho = 0.07$). Ordinal ranks showed the binary
-pattern at both lengths.
+With five categories and $w = 200$, the idiom was more powerful throughout the range (60\% against
+42\% at $\rho = 0.05$). At $w = 400$, above the length constant of Study~2, it was less powerful at
+every $\rho$ on binary items (46\% against 88\% at $\rho = 0.07$). Ordinal ranks showed the binary
+pattern at both sample sizes.
 
-Two findings explain the pattern. For $\rho$ between $0.02$ and $0.15$ the mean of the idiom's
-$\lmax$ grew by $0.96$ to $1.04$ times $(1 - T/V)(K-1)\varphi$, the first-order response along the
-all-ones direction, while the midrank $\lmax$ responded only once the factor cleared the noise. Above the
-crossing, the idiom did not lose because its statistic moved less; it moved more (by $0.43$ against
-$0.29$ at $\rho = 0.10$). It lost because its null distribution was more than three times wider
-(standard deviation $0.187$ against $0.059$): the injected component fluctuates from window to
-window. Randomized ranks, which attenuate without injecting, behaved like midranks with a weaker
-signal, losing power on binary data (50\% against 85\% at $\rho = 0.10$) and trailing midranks by at
-most $0.044$ with five categories.
+Two findings explain the pattern. For $\rho$ between $0.02$ and $0.15$, the mean of the idiom's
+$\lmax$ grew by $0.96$ to $1.04$ times $(1 - T/V)(K-1)\varphi$, the first-order response of
+Equation~\eqref{eq:alignment} for loadings of one sign, whereas the midrank $\lmax$ responded only
+once the factor cleared the noise. Above the crossing, the idiom did not lose power because its
+statistic moved less; it moved more ($0.43$ against $0.29$ at $\rho = 0.10$). It lost because its
+null distribution was more than three times wider (standard deviation $0.187$ against $0.059$): the
+positional component fluctuates from sample to sample. Randomized ranks, which attenuate the
+correlations without adding a positional component, behaved like midranks with a weaker signal:
+they lost power on binary items (50\% against 85\% at $\rho = 0.10$) and trailed midranks by at most
+$0.044$ with five categories.
 
-\paragraph{Power with mixed signs.} With loadings of both signs the gain disappeared, as the
-alignment mechanism predicts (Figure~\ref{fig:power}, middle and right columns). On binary data
-with $w = 200$ the recalibrated idiom was effectively blind: with balanced signs it rejected in
-0.4\% to 0.8\% of windows at every $\rho$ from $0.02$ to $0.15$ (172 of 30,000 pooled, below the
-nominal level), while midranks rose from 1.7\% to 99.7\%. With seven positive and three negative
-loadings it rejected in 1.1\% to 3.3\%. The leading eigenvector of the idiom's matrix stayed on the injected direction
-(median alignment $(\sum_j v_j)^2 \approx 9.8$ of a possible 10), whereas that of the midrank matrix
-turned towards the factor. With balanced signs the factor lowered the idiom's statistic, by
-$0.010$ to $0.063$ over the range of $\rho$, against the $0.010$ to $0.072$ of
-Equation~\eqref{eq:alignment}. With five categories the losses were moderate, 4 to 10 percentage
-points in the informative range. At $w = 400$ the idiom's loss did not depend on the loading
-pattern (about 41 points at $\rho = 0.07$ for all three), consistent with the scrambled, unaligned
-injection of the AVX2 partition.
+\paragraph{Power with loadings of mixed signs.} With loadings of both signs the gain disappeared, as
+the alignment mechanism predicts (Figure~\ref{fig:power}, middle and right columns). On binary items
+with $w = 200$, the recalibrated idiom with balanced signs rejected in 0.4\% to 0.8\% of samples at
+every $\rho$ from $0.02$ to $0.15$ (172 of 30,000 pooled, below the nominal rate), while midranks
+rose from 1.7\% to 99.7\%. With seven positive and three negative loadings, it rejected in 1.1\% to
+3.3\%. The leading eigenvector of the idiom's matrix stayed on the positional direction (median
+alignment $(\sum_j v_j)^2 \approx 9.8$ of a possible 10), whereas that of the midrank matrix turned
+toward the factor. With balanced signs the factor lowered the idiom's statistic, by $0.010$ to
+$0.063$ over the range of $\rho$, against $0.010$ to $0.072$ from Equation~\eqref{eq:alignment}. With
+five categories the losses were moderate, 4 to 10 percentage points in the informative range. At
+$w = 400$ the idiom's loss did not depend on the loading pattern (about 41 points at $\rho = 0.07$
+for all three), consistent with the scrambled, unaligned positional component that the AVX2
+partition leaves.
 
-\paragraph{Preregistered hypotheses.} In Study~3a the hypothesis that the recalibrated idiom loses
-power on binary data failed formally at one point, the crossing ($z = 2.6$ against the criterion of
-3), and held at all others ($z = 19$ to $45$); the same hypothesis for ordinal ranks held; the
-hypothesis that the idiom stays within 5 points of midranks with five categories failed, because it
-gained up to 18 points; randomized ranks stayed within 5 points of midranks with five categories;
-and the permutation test matched the power of a Monte Carlo test with the same number of
-permutations to within $0.013$. In Study~3b both hypotheses about losses with balanced
-signs held with large margins ($z \ge 13$); the hypothesis that the loss is ordered strictly by
-alignment failed formally, because the balanced and the seven-and-three patterns tied at the floor on
-binary data ($z = -0.6$), while the ordering held where power was not at the floor.
+\paragraph{Preregistered hypotheses.} Five of the eight hypotheses held and three failed formally:
+the idiom's loss on binary items, at one point only (the crossing, $z = 2.6$ against a criterion
+of 3; $z = 19$ to $45$ elsewhere), the
+idiom staying within 5 points of midranks with five categories (it gained up to 18 points), and a
+strict ordering of the loss by alignment (the balanced and the seven-and-three patterns tied at the
+floor on binary items); Table~\ref{tab:prereg} lists all eight.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
+  \caption{Power After Recalibrating the Threshold With the Same Ranking Code}
+  \label{fig:power}
   \centering
   \includegraphics[width=\textwidth]{fig8_power.pdf}
-  \caption{Power at nominal level $0.01$ after recalibrating the threshold with the same ranking
-  code, $K = 10$, against the latent correlation $\rho$ of a one-factor model; 5,000 windows per
-  point (20,000 at $\rho = 0$), AVX2 machine. Columns: loadings of one sign ($A = 10$, Study~3a), seven
-  positive and three negative ($A = 1.6$) and balanced signs ($A = 0$, Study~3b). Rows: binary
-  and five-category items at $w = 200$ and binary items at $w = 400$. Midrank power does not depend
-  on the signs; the idiom's does.}
-  \label{fig:power}
+  \figurenote{Nominal rate $0.01$, $K = 10$, one-factor model with latent correlation $\rho$; 5,000
+  samples per point (20,000 at $\rho = 0$), AVX2 machine. Columns: loadings of one sign ($A = 10$,
+  Study~3a), seven positive and three negative ($A = 1.6$), and balanced signs ($A = 0$, Study~3b).
+  Rows: binary and five-category items at $w = 200$ and binary items at $w = 400$. The dotted line
+  is the nominal rate.}
 \end{figure}
 
 \subsection{Discussion}
 
-Recalibration answers the false-alarm problem and creates a different one. The recalibrated
-idiom is a valid test of independence, but it is not the rank test the analyst intended: its power
-depends on how the true loadings align with a direction chosen by the sorting code. With items
-keyed in one direction it can detect weak common factors earlier than the correct statistic, which
-could be mistaken for an advantage; with reverse-keyed binary items in samples of 200 it detected
-almost nothing. In our grid it never significantly outperformed midranks when the loadings had mixed
-signs. Whether a real instrument is closer to the aligned or to the mixed case depends on its
-coding: the Big Five items as recorded ($A = 1.6$) are close to the mixed case, whereas items recoded
-to load in one direction, as in the published schizotypy file, are aligned (Study~5).
+Recalibration corrected the Type I error rate, but the recalibrated idiom is not the rank test the
+analyst intended: its power depends on how the true loadings align with a direction set by the
+sorting code. With items keyed in one direction it can detect weak common factors earlier than the
+midrank statistic, which could be mistaken for an advantage; with reverse-keyed binary items in
+samples of 200 it rejected in at most 3.3\% of samples. In our conditions it never significantly
+outperformed midranks when the loadings had mixed signs. Whether a real instrument is closer to the
+aligned or to the mixed case depends on its coding: the Big Five items as recorded ($A = 1.6$) are
+close to the mixed case, whereas items recoded to load in one direction, as in the published
+schizotypy file, are aligned (Study~5).

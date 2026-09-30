@@ -1,71 +1,107 @@
+% Provenance: package behavior -- source code and documentation of scipy, pandas, R stats, psych,
+% EFA.dimensions, EFAtools, paran, horns (literature check 30.09.2026); randomized attenuation -- Study 3.
 \section{General Discussion}
 \label{sec:discussion}
 
 A ranking rule that breaks ties by row position gives every item the same positional pattern, and
 that pattern acts as a common factor. On independent tied items it made an eigenvalue test of
-independence reject up to 100\% of samples and made parallel analysis retain a component in every
+independence reject in up to 100\% of samples and made parallel analysis retain a component in every
 binary null sample of 200 respondents. On dependent items it attenuated the true correlations and,
-depending on the signs of the loadings, raised or lowered the statistic, so that a test recalibrated
-with the same code held its level but detected weak aligned factors early and, in samples of 200,
-hardly detected reverse-keyed binary factors at all. On two public questionnaires it changed the number of components that parallel analysis
-retained. Its magnitude depended on the processor, through a constant in a vectorized sort, and was
-reproducible to the last digit on each processor. The decomposition of Section~\ref{sec:mechanism}
-accounts for the direction of each effect; their size depends on the sort kernel, and the alignment
-response and the failure of the stopping rule were identified after the experiments that revealed
-them. None of these effects occurs with average ranks.
+depending on the signs of the loadings, raised or lowered the statistic. A test recalibrated with
+the same code therefore held its Type I error rate but detected weak aligned factors early and, in
+samples of 200, rarely detected reverse-keyed binary factors. On two public questionnaires it
+changed the number of components that parallel analysis retained. Its size depended on the
+processor, through a constant in a vectorized sort, and was reproducible to the last digit on each
+processor. The exact decomposition accounts for the direction of each
+effect; their size depends on the sorting routine, and the alignment response and the failure of the
+stopping rule were identified after the experiments that revealed them. None of these effects occurs
+with average ranks.
 
 \subsection{Recommendations}
 
-\paragraph{For analysts.} Rank tied data with average ranks: \code{scipy.stats.rankdata} with its
-default method, \code{pandas} \code{rank()} with its default \code{method='average'}, or
-\code{rank()} in R. Do not use \code{argsort(argsort(x))}, \code{argsort(x, kind='stable')} applied
-twice or \code{rank(method='first')} on data that can contain ties. Breaking ties at random is valid
-but attenuates the correlations; on balanced binary items the off-diagonal correlations shrink to
-three quarters, and Study~3 measured the loss of power that follows. Three checks catch the problem without reading the code. The first permutes each item of the real
-data independently, which keeps the items' distributions and removes their dependence; a test must
-then reject at its nominal rate, and parallel analysis must retain no component in about 95\% of
-samples. The second reverses the reverse-keyed items and reruns the analysis: with a deterministic
-correct ranking the eigenvalues do not change at all, so any change indicates a problem; comparing
-eigenvalues is more sensitive than comparing counts of components. The third reorders the
-respondents: a correct rank analysis is invariant to the order of the rows, whereas any rule that
-breaks ties by position is not.
+\paragraph{For analysts.} Rank tied data with average ranks (Table~\ref{tab:code}): SciPy's
+\code{rankdata} with its default method, \code{pandas} \code{rank()} with its default
+\code{method=\sq{}average\sq{}}, or \code{rank()} in R. Do not use \code{argsort(argsort(x))}, a stable
+\code{argsort} applied twice, \code{rank(method=\sq{}first\sq{})}, or R's \code{order(order(x))} on data that
+can contain ties. Breaking ties at random is valid but attenuates the correlations; on balanced
+binary items the off-diagonal correlations shrink to three quarters, and Study~3 measured the loss of
+power that follows. Three checks, listed in Table~\ref{tab:code}, reveal the problem without reading
+the code. In the second check, comparing the eigenvalues of the two runs is more sensitive than
+comparing the numbers of retained components.
 
-Average ranks remove the artefact of the ranking code, not the known problems of Pearson-type
-correlations of skewed binary items; for binary and ordinal items polychoric or tetrachoric
-correlations remain the input to parallel analysis that the methodological literature recommends
-\citep{timmerman2011,garrido2013,lubbe2019}, and they are computed from contingency tables, not
-from ranks.
+\begin{table}[tbp]
+  \caption{Ranking Tied Data in Python and R, and Three Checks}
+  \label{tab:code}
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright}p{1.9cm}>{\raggedright}p{6.2cm}p{6.2cm}@{}}
+    \toprule
+    \multicolumn{3}{@{}l}{\textit{Ranking code}} \\
+    & Breaks ties by position: avoid on tied data & Average ranks: use \\
+    \midrule
+    NumPy, SciPy & \code{np.argsort(np.argsort(x))} \newline \code{x.argsort().argsort()} \newline
+      \code{rankdata(x, method=\sq{}ordinal\sq{})} &
+      \code{scipy.stats.rankdata(X, axis=0)} \newline \code{scipy.stats.spearmanr(X)} \\
+    pandas & \code{df.rank(method=\sq{}first\sq{})} & \code{df.rank()} \newline
+      \code{df.corr(method=\sq{}spearman\sq{})} \\
+    R & \code{order(order(x))} \newline \code{rank(x, ties.method = "first")} &
+      \code{rank(x)} \newline \code{cor(X, method = "spearman")} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Checks that need no access to the code}} \\
+    \multicolumn{3}{@{}p{15.0cm}@{}}{1. Permute each item independently and rerun. The items keep
+      their distributions and lose their dependence, so a test must reject at its nominal rate, and
+      parallel analysis must retain no component in about 95\% of permuted data sets.} \\
+    \multicolumn{3}{@{}p{15.0cm}@{}}{2. Reverse the reverse-keyed items and rerun. A deterministic
+      correct rank analysis gives identical eigenvalues; any change indicates a problem.} \\
+    \multicolumn{3}{@{}p{15.0cm}@{}}{3. Reorder the respondents and rerun. A deterministic correct
+      rank analysis does not depend on the order of the rows; a rule that breaks ties by position
+      does.} \\
+    \bottomrule
+  \end{tabular}
+  \figurenote{\code{x} is one item and \code{X} or \code{df} a respondents-by-items array or data
+  frame. \code{pandas} and R apply \code{rank} column by column when given a data frame. The
+  function \code{rankdata(x, method=\sq{}ordinal\sq{})} is SciPy's.}
+\end{table}
 
-\paragraph{For reviewers and editors.} Ask how ranks were computed when rank correlations of
-discrete items are analysed in custom code, and ask for the two checks above. A result that
-reproduces exactly when the authors' code is rerun on the authors' data can still be one of these
-errors: on the same machine it reproduces to the last digit.
+Average ranks remove the error introduced by the ranking code, not the known problems of
+Pearson-type correlations of skewed binary items. For binary and ordinal items, polychoric or
+tetrachoric correlations remain the input to parallel analysis that the methodological literature
+recommends \citep{timmerman2011,garrido2013,lubbe2019}; they are computed from contingency tables,
+not from ranks.
+
+\paragraph{For reviewers and editors.} When rank correlations of discrete items are analyzed with
+custom code, ask how the ranks were computed, and ask for the first two checks of
+Table~\ref{tab:code}. A result that reproduces exactly when the authors' code is rerun on the
+authors' data can still contain this error, because on the same machine the error itself reproduces
+to the last digit.
 
 \paragraph{For software.} The ranking functions of the major libraries already default to average
 ranks, and the packages for parallel analysis whose documentation and source we examined
-(\code{psych}, \code{EFA.dimensions}, \code{EFAtools} and \code{paran} in R, \code{horns} in Python)
+(\code{psych}, \code{EFA.dimensions}, \code{EFAtools}, and \code{paran} in R; \code{horns} in Python)
 compute Spearman correlations with average ranks or use polychoric correlations. No library
-misbehaves here: \code{method='first'} in pandas and \code{method='ordinal'} in SciPy are documented
-options, and the double \code{argsort} is correct on continuous data. The risk lies in short custom code. A linter rule
-that flags a double \code{argsort} applied to data, and a sentence in the documentation of
-\code{argsort} about what the idiom does to ties, would address most of it.
+misbehaves here: \code{method=\sq{}first\sq{}} in pandas and \code{method=\sq{}ordinal\sq{}} in SciPy are documented
+options, and the double \code{argsort} is correct on continuous data. The risk lies in short custom
+code. A linter rule that flags a double \code{argsort} applied to data, and a sentence in the
+documentation of \code{argsort} about what the idiom does to ties, would address most of it.
 
 \subsection{Relation to Previous Work}
 
 Coarse items affect factor retention in ways that have been studied closely: parallel analysis on
 Pearson or phi correlations of skewed items can retain difficulty factors, and polychoric
 correlations and matched reference distributions reduce the problem
-\citep{weng2005,timmerman2011,garrido2013,lubbe2019}. These effects are present with correct ranks
-as well, and the midrank control in every experiment separates them from the effect of the ranking
+\citep{weng2005,timmerman2011,garrido2013,lubbe2019}. These effects are present with correct ranks as
+well, and the midrank control in every experiment separates them from the effect of the ranking
 code. Statistical packages are known to differ in how they treat ties in nonparametric tests
 \citep{hodges2023} and in how they implement factor extraction \citep{grieder2022}; the difference
-reported here lies below the level of such documented options, in how a ranking is computed at all. Polychoric and tetrachoric correlations are computed from contingency tables rather than
-ranks and are not affected by the tie-breaking rule \citep{olsson1979}. For binary items, the
-Spearman correlation with average ranks equals the phi coefficient, and for ordered categories it
-equals the Pearson correlation of ridit scores \citep{bross1958}; the correct rank analysis is thus
-the ``Pearson'' analysis of that literature. The spectral theory of rank correlation matrices
-assumes continuous data \citep{bao2015}, and the first extension to ties describes the bulk of the
-spectrum, not its edge \citep{dornemann2026}.
+reported here lies below the level of such documented options, in how a ranking is computed at all.
+Polychoric and tetrachoric correlations are computed from contingency tables rather than ranks and
+are not affected by the tie-breaking rule \citep{olsson1979}. For binary items, the Spearman
+correlation with average ranks equals the phi coefficient, and for ordered categories it equals the
+Pearson correlation of ridit scores \citep{bross1958}; the correct rank analysis is thus the
+``Pearson'' analysis of that literature. The spectral theory of rank correlation matrices assumes
+continuous data \citep{bao2015}, and the first extension to ties describes the bulk of the spectrum,
+not its edge \citep{dornemann2026}. Appendix~\ref{app:related} lists earlier reports of each layer of
+the failure.
 
 The case bears on the difference between reproducibility and correctness. A reproducible analysis
 can still be wrong \citep{leek2015}, and rerunning code checks agreement with a computation rather
@@ -75,42 +111,44 @@ operating system through file ordering \citep{bhandarineupane2019} and numerical
 rates \citep{eklund2016,eklund2016corr}; and the reliability of statistical software has long been
 known to require explicit testing \citep{mccullough1998}. Floating-point results depend on the order
 of summation, which reproducible summation algorithms address \citep{demmel2015}. The present case
-differs from these in two ways. The dependence on the machine is not numerical: the ranks are exact
-integers, and what changes is which permutation of tied values the sort produces, so the results
-differ by far more than rounding and are not addressed by the remedies for floating-point
-nondeterminism. And
-the error is present on every machine, including those where the result is perfectly reproducible;
-the machine only sets its size. A record of package versions and seeds did not specify the result;
-the instruction sets NumPy dispatched to, together with the data type and the NumPy version, did.
+differs from these in two ways. First, the dependence on the machine is not numerical: the ranks are
+exact integers, and what changes is which permutation of tied values the sort produces, so the
+results differ by far more than rounding, and the remedies for floating-point nondeterminism do not
+apply. Second, the error is present on every machine, including those where the result is perfectly
+reproducible; the machine only sets its size. A record of package versions and seeds did not
+determine the result; the instruction sets NumPy used, together with the data type and the NumPy
+version, did.
 
 \subsection{Limitations}
 
 The recalibration and parallel-analysis simulations used $K = 10$ or $12$ items, equally likely
-categories, one or two orthogonal factors with loadings of equal magnitude, and window sizes of 200
-and 400; the map of Study~1 covered $K$ from 5 to 40 and $w$ from 50 to 400. Other designs will change
-the numbers. In particular, the samples were subsamples of 200 and 400 respondents; analyses of full
-samples of several thousand respondents were not run. For ordinal ranks the damage grows with the
-sample size, as the detectability condition predicts: at five categories their false-alarm rate was
-32\% with 200 respondents and 78\% with 400. We did not study data whose rows are ordered by a
-variable related to the responses, where the cross term $X$ need not vanish. The machines covered two x86 instruction-set families from two vendors and one
-ARM processor with NumPy 2.0 to 2.5; ARM server processors and other libraries were not tested, and
-the constant 256 belongs to a particular vendored version and may change. The interventions change
-NumPy's processor dispatch as a whole; the attribution to the sort within it rests on the
-deterministic probe. The code-search counts describe files, not analyses. On the real data there is
-no known true number of factors, so we report differences between rankings rather than errors, and
-the correspondence of the 18 reverse-keyed schizotypy items to the columns of the published file was
-inferred from item labels. The eigenvalue threshold comes from a companion manuscript in preparation; its
-level is checked here by the midrank control, and the recalibrated analyses do not use it. Study~1,
-the first intervention of Study~2 and the Big Five eigenvalue analyses were not preregistered in the
-form used for the later studies, and
-the reviewers and auditors of the preregistered studies were instances of the same language model
-that wrote the code and drafted the text.
+categories, one or two orthogonal factors with loadings of equal magnitude, and sample sizes of 200
+and 400; the map of Study~1 covered $K$ from 5 to 40 and $w$ from 50 to 400. Other designs will
+change the numbers. In particular, the samples and subsamples had 200 or 400 respondents; analyses of
+full samples of several thousand respondents were not run. For ordinal ranks the damage grows with
+the sample size, as the detectability condition predicts: at five categories their
+spurious-retention rate under PA-A was 60.5\% with 200 respondents and 96.3\% with 400 (Study~4). We
+did not study data whose rows are ordered by a variable related to the responses, where the cross
+term $X$ need not vanish. The machines covered two x86 instruction-set families from two vendors and
+one ARM processor with NumPy 2.0 to 2.5; ARM server processors and other libraries were not tested,
+and the constant 256 belongs to a particular vendored version and may change. The interventions
+change NumPy's selection of processor-specific code as a whole; the attribution to the sort within
+it rests on the deterministic probe. The code-search counts describe files, not analyses. On the real
+data there is no known true number of factors, so we report differences between rankings rather than
+errors, and the correspondence of the 18 reverse-keyed schizotypy items to the columns of the
+published file was inferred from item labels. The eigenvalue threshold comes from a companion
+manuscript in preparation; its rate is checked here by the midrank control, and the recalibrated
+analyses do not use it. Study~1, the first intervention of Study~2, and the Big Five eigenvalue
+analyses were not preregistered in the form used for the later studies, and the reviewers and
+auditors of the preregistered studies were instances of the same language model that wrote the code
+and drafted the text.
 
 \subsection{Conclusion}
 
 Analysts who rank binary or Likert items in their own code should use average ranks. A one-line
-ranking idiom and a standard pandas option break ties by position, which adds a factor that the
-respondents did not produce. The damage is large on binary items, present on five-point items, and
-invisible to reruns on the same machine. Recalibrating the analysis with the same code restores the
-false-alarm rate but not the analysis. Reversing reverse-keyed items, which cannot change a correct
-rank analysis, exposes the problem when the eigenvalues of the two runs are compared.
+ranking idiom and a standard pandas option break ties by position, which adds a common component that
+the respondents did not produce. The damage is large on binary items, present on five-point items,
+and not revealed by rerunning the analysis on the same machine. A reference computed with the same
+code corrects the Type I error rate, but the power of the test and the number of retained components
+then depend on the signs of the loadings. Reversing reverse-keyed items, which cannot change a
+correct rank analysis, exposes the problem when the eigenvalues of the two runs are compared.

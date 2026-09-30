@@ -1,18 +1,18 @@
-Binary and Likert items are sometimes ranked in the analyst's own code rather than by a statistics
-library. The NumPy idiom \code{argsort(argsort(x))} and the pandas option \code{rank(method='first')}
-break ties by row position. Because all items share the row index, they receive the same
-tie-breaking pattern, which enters the rank correlation matrix as a component the responses do not
-contain. We derive an exact decomposition of that matrix and test its consequences in simulations
-and on two public questionnaires. On independent binary items, an eigenvalue test of independence
-at $\alpha = .01$ rejected in up to 100\% of samples; with average ranks (midranks), the standard
-Spearman definition, it kept its nominal rate. The inflation depended on the processor through
-NumPy's sorting routine, and disabling processor-specific instructions on one machine reproduced the
-rates of other machines. A reference distribution computed with the same code restored the Type I
-error rate, but power then depended on the signs of the loadings: with reverse-keyed binary items
-and 200 respondents, the recalibrated test rejected in 0.4--3.3\% of samples where midranks reached
-99.7\%. In Horn's parallel analysis of such items, the idiom retained a spurious component in every
-null sample against the usual normal reference and, after recalibration, recovered the number of
-mixed-sign factors in at most 1.3\% of samples. On 50 five-point personality items, the pandas option
-rejected independence in 98.5\% of permuted samples. On 60 true/false items, the idiom retained about
-two components where midranks retained six, and recoding reverse-keyed items changed its answer in a
+Binary and Likert items are sometimes ranked by custom code instead of a statistics library. The
+NumPy idiom \code{argsort(argsort(x))} and the pandas option \code{rank(method=\sq{}first\sq{})} break
+ties by row position. Because items share the row index, they receive the same tie-breaking
+pattern, which enters the rank correlation matrix as a component the responses do not contain. We
+derive an exact decomposition of that matrix and test its consequences in simulations and on two
+public questionnaires. On independent binary items, an eigenvalue test of independence at
+$\alpha = 0.01$ rejected in up to 100\% of samples; with average ranks (midranks) it kept its nominal
+rate. Its size depended on the processor through NumPy's sorting routine; disabling
+processor-specific instructions on one machine reproduced other machines' rates. A reference
+distribution computed with the same code restored the Type I error rate, but power then depended on
+the signs of the loadings: with reverse-keyed binary items and 200 respondents, the recalibrated test
+rejected in 0.4--3.3\% of samples where midranks reached 99.7\%. In Horn's parallel analysis
+of binary samples of 200 respondents, the idiom retained a spurious component in every null sample
+against the usual normal reference and, after recalibration, recovered the number of mixed-sign
+factors in at most 1.3\% of samples. On 20 five-point personality items, the pandas option rejected
+independence in 98.5\% of permuted samples. On 60 true/false items, the idiom retained about two
+components where midranks retained six, and recoding reverse-keyed items changed its answer in a
 third of samples. Average ranks avoid these errors.

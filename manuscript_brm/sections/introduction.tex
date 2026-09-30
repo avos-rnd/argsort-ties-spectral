@@ -1,67 +1,65 @@
 % Provenance: GitHub counts -- analysis/data/GITHUB_RG (F-88), snapshot 2026-08-17;
-% package behaviour -- literature check 30.09.2026 (source code of scipy, pandas, R stats).
-\section{Introduction}
+% package behavior -- literature check 30.09.2026 (source code of scipy, pandas, R stats).
+% APA: the introduction carries no heading; the title opens the text.
 
 Much of the data in behavioral research is coarse. Questionnaire items are answered on five- or
-seven-point scales or as true/false, tests are scored right or wrong, and rating scales are
-rounded. Rank-based statistics are a natural choice for such data because they do not depend on
-the spacing of the categories, and the Spearman correlation is among the most common of them.
-Coarse data have many ties, and the standard definition of Spearman's coefficient resolves them
-by giving every member of a tied group the average of the ranks the group occupies, the
-\emph{midrank} \citep{kendall1945}. Statistical software implements that definition:
-\code{scipy.stats.rankdata} and \code{scipy.stats.spearmanr} \citep{virtanen2020}, the default of
-\code{pandas.DataFrame.rank} and \code{DataFrame.corr(method='spearman')} \citep{mckinney2010},
-and \code{cor(method = "spearman")} in R all use average ranks.
+seven-point scales or as true/false, tests are scored right or wrong, and ratings are rounded.
+Rank-based statistics suit such data because they do not depend on the spacing of the categories,
+and the Spearman correlation is among the most common of them. Coarse data contain many ties, and
+the standard definition of Spearman's coefficient resolves them by giving every member of a tied
+group the average of the ranks the group occupies, its \emph{midrank} \citep{kendall1945}.
+Statistical software implements that definition: \code{scipy.stats.rankdata} and
+\code{scipy.stats.spearmanr} \citep{virtanen2020}, the default of \code{pandas.DataFrame.rank} and
+\code{DataFrame.corr(method=\sq{}spearman\sq{})} \citep{mckinney2010}, and \code{cor(method = "spearman")}
+in R all use average ranks.
 
-Analysts do not always call these functions. Simulation studies, resampling schemes and custom
-analysis pipelines can rank data inside their own vectorized code, and the shortest way to rank
-an array in NumPy \citep{harris2020} is to sort it twice: \code{np.argsort(np.argsort(x))}. On
-continuous data this is exactly correct. On tied data it is not, and the way in which it fails is
-the subject of this paper. A code search of public repositories on 17 August 2026 matched
-10,176 Python files containing \code{np.argsort(np.argsort(}, 3,408 containing
-\code{.argsort().argsort()}, and 2,756 containing \code{rank(method='first')}, the pandas option
-that breaks ties by order of appearance. These are counts of a code pattern, not of affected
-analyses, and we use them only to show that the pattern is common.
+Analysts do not always call these functions. Simulation studies, resampling schemes, and custom
+analysis pipelines sometimes rank data inside their own vectorized code, and the shortest way to
+rank an array in NumPy \citep{harris2020} is to sort it twice: \code{np.argsort(np.argsort(x))}. On
+continuous data this is exactly correct. On tied data it is not, and how it fails is the subject of
+this paper. A search of public code repositories on 17 August 2026 matched 10,176 Python files
+containing \code{np.argsort(np.argsort(}, 3,408 containing \code{.argsort().argsort()}, and 2,756
+containing \code{rank(method=\sq{}first\sq{})}, the pandas option that breaks ties by order of appearance.
+These are counts of a code pattern, not of affected analyses; they show only that the pattern is
+common.
 
-The failure follows from a single observation. A sort has to put equal values in \emph{some}
-order. For \code{argsort} NumPy does not specify that order unless a stable sort is requested
-\citep{numpydocsort}; in practice it is decided by the sorting kernel that runs, and it depends on
-the row position of the tied values. The stable alternatives, \code{kind='stable'} and
-\code{rank(method='first')}, order ties by row position explicitly. Either way the order depends
-on the row index (for the idiom also on the values in the column), and every column of a data
-matrix shares the same row index. Ties in
-different items are therefore broken by the same positional pattern, and that pattern enters every
-rank as a common component that the responses do not contain. A statistic that looks for common
-components can find it; whether it does depends on the number of categories, the sample size and
-the sorting kernel.
+The failure follows from one observation. A sort has to put equal values in \emph{some} order.
+Unless a stable sort is requested, NumPy does not specify that order \citep{numpydocsort}; in
+practice it is decided by the sorting routine that runs, and it depends on where the tied values sit
+in the column. The pandas option and a stable sort order ties by row position explicitly. Either
+way, the order depends on the row index, and every column of a data matrix shares the same row
+index. Ties in different items are therefore broken by the same positional pattern, and that pattern
+enters the ranks of every item as a common component that the responses do not contain. A statistic
+that looks for common components can find it; whether it does depends on the number of categories,
+the sample size, and the sorting routine.
 
 Two such statistics matter for behavioral research. The largest eigenvalue of a correlation matrix
-is the statistic of a classical test of independence among variables \citep{johnstone2001}, and
-the same eigenvalue theory is used to decide how many principal components are distinguishable from
-noise \citep{saccenti2011}. Horn's parallel
-analysis compares all eigenvalues with those of random data to decide how many factors or
-components to retain \citep{horn1965,buja1992}, it is one of the most widely recommended retention
-rules \citep{timmerman2011,auerswald2019}, and its first step is closely related to the eigenvalue
-test \citep{saccenti2017}. Both respond to a common component whether it
-comes from the respondents or from the ranking code.
+is the statistic of a classical test of independence among variables \citep{johnstone2001}, and the
+same eigenvalue theory is used to decide how many principal components are distinguishable from
+noise \citep{saccenti2011}. Horn's parallel analysis compares all eigenvalues with those of random
+data to decide how many factors or components to retain \citep{horn1965,buja1992}. It is one of the
+most widely recommended retention rules \citep{timmerman2011,auerswald2019}, and its first step is
+closely related to the eigenvalue test \citep{saccenti2017}. Both respond to a common component
+whether it comes from the respondents or from the ranking code.
 
 We make four contributions. First, we give an exact decomposition of a correlation matrix computed
-from ranks that give tied values distinct ranks: it separates the attenuation of the
-true correlations from the component injected by the tie-breaking, and it predicts how each
-statistic responds. Second, we measure the damage to an eigenvalue test of independence on tied
-data with no dependence at all, and we show by interventions on single machines that NumPy's processor dispatch sets its size; a
-deterministic probe and a discontinuity between arrays of 256 and 257 elements locate the effect in
-the vectorized sort that NumPy uses on x86 processors. Third, we ask whether the obvious repair, calibrating the test
-against a null distribution computed with the same ranking code, is enough; it restores the
-false-alarm rate but not the test. Fourth, we show the consequences for parallel analysis in
+from ranks that give tied values distinct ranks. It separates the attenuation of the true
+correlations from the component added by the tie-breaking, and it predicts how each statistic
+responds. Second, we measure the damage to an eigenvalue test of independence on tied items with no
+dependence at all, and we show by interventions on single machines that the processor-specific code
+NumPy selects sets its size; a deterministic probe and a discontinuity between arrays of 256 and 257
+elements locate the effect in the vectorized sort that NumPy uses on x86 processors. Third, we ask
+whether the obvious repair, calibrating the test against a null distribution computed with the same
+ranking code, is enough. It corrects the Type I error rate, but the power of the repaired test then
+depends on the signs of the loadings. Fourth, we show the consequences for parallel analysis in
 simulation and on two public questionnaires, one with binary and one with five-point items. The
-remedy is already standard: rank with average ranks. The contribution is to show what happens when
-the remedy is not used and why the resulting errors are hard to notice.
+remedy is already standard: rank with average ranks. What this paper adds is an account of what
+happens when the remedy is not used and of why the resulting errors are hard to notice.
 
 This paper is not about the statistics of coarse data. Coarse and skewed items affect factor
 analysis and parallel analysis in known ways, through difficulty factors and the choice between
 Pearson and polychoric correlations \citep{garrido2013,lubbe2019}, and those effects are present
 whether the ranks are computed correctly or not. Every experiment below carries a control ranked
-with midranks on the same design, which separates the effect of the ranking code from the effect
-of coarseness. Nor is it about floating-point rounding: the ranks are exact integers, and what the
-code changes is which permutation of tied values is produced.
+with midranks on the same design, which separates the effect of the ranking code from the effect of
+coarseness. Nor is it about floating-point rounding: the ranks are exact integers, and what the code
+changes is which permutation of the tied values it produces.
