@@ -1,0 +1,5 @@
+query,files found,HTTP,date
+"""argsort(argsort("" language:Python",,skipped,20260930_133804
+"""np.argsort(np.argsort("" language:Python",,skipped,20260930_133804
+""".argsort().argsort()"" language:Python",,skipped,20260930_133804
+"""rank(method='first')"" language:Python",,skipped,20260930_133804

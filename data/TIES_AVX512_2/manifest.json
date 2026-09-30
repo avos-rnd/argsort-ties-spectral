@@ -1,0 +1,62 @@
+{
+  "stage": "TIES",
+  "mode": "PROBE",
+  "seed": 20260815,
+  "run_stamp": "20260930_133804",
+  "is_colab": true,
+  "run_dir": "/content/results/R36_probe/TIES_PROBE_20260930_133804",
+  "timings": {
+    "TW1": 0.05,
+    "R11: ties": 42.99,
+    "R15: the 256/257 bridge": 8.74,
+    "R22: sort kind and dtype": 51.39,
+    "R23: second statistic": 4.77
+  },
+  "notes": [],
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "tiespectra": "1.1.0",
+    "arch": "x86_64"
+  },
+  "params": {
+    "N_MARG": 20000,
+    "N_PERM": 2000,
+    "tol_scale": 1.0,
+    "c_paper": 3.581,
+    "tie_levels": [
+      2,
+      3,
+      4
+    ]
+  },
+  "tw1": {
+    "johnstone_deviation": 0.004566059429550684,
+    "mean": -1.2065337724688248,
+    "sd": 1.2679856282281097,
+    "chiani_max_dCDF": 0.0011096830231457078
+  },
+  "scorecard": {
+    "ok": 0,
+    "mismatch": 0,
+    "all_ok": false
+  },
+  "artifacts": [
+    "figures",
+    "github_idiom.csv",
+    "platform_registry.csv",
+    "raw",
+    "run_log.txt",
+    "scorecard.csv",
+    "scorecard.json",
+    "second_statistic.csv",
+    "sort_kind_dtype.csv",
+    "sort_probe.csv",
+    "sort_probe_fpr.csv",
+    "tie_levels.csv",
+    "trend_random.csv"
+  ],
+  "total_seconds": 107.9
+}

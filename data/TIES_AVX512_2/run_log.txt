@@ -1,0 +1,170 @@
+environment: Colab | artifacts -> /content/results/R36_probe/TIES_PROBE_20260930_133804
+note registry: 21 claims; hard gates: 2
+almost everything is reference-only DELIBERATELY: the magnitudes are
+platform-dependent, and a MATCH/MISMATCH verdict would be meaningful only
+together with a platform label
+  [TW1] 0.1 s
+TW1 validated against Johnstone (2001): worst deviation 0.0046
+  moments: -1.2065 / 1.2680
+TW1 cross-checked against Chiani (2014): max |dCDF| = 1.11e-03  (gate 5e-3)
+     ~ R0.1  TW1 cross-check against Chiani gamma: max |d recorded  0.00100 obtained  0.00111
+core ready (CPU): TW1 anchored twice, calibrated threshold wired in
+  L=  2: idiom 1.00000 | midranks 0.01005 | randomized 0.00975 | ordinal 1.00000
+  L=  3: idiom 0.50630 | midranks 0.01055 | randomized 0.01055 | ordinal 0.99995
+  L=  4: idiom 0.09495 | midranks 0.00970 | randomized 0.01070 | ordinal 0.83845
+  [R11: ties] 43.0 s
+  saved: tie_levels.csv (3 rows)
+idiom: minimum number of levels with FPR <= 2a: inf
+Mechanism: a deterministic tie-breaking pattern, identical in every column, injects
+a common component -- a spurious factor that inflates lambda_max. Comparing the four
+variants separates a property of the METHOD from a property of the IMPLEMENTATION.
+R11.1 (L*) is not measured in PROBE: the scan is truncated at L <= 4
+     ~ R11.2  FPR of the idiom at L=2 (x86)                recorded  1.00000 obtained  1.00000
+     ~ R11.4  FPR of ordinal (deterministic idiom) at L=2  recorded  1.00000 obtained  1.00000
+     ~ R11.3  FPR of midranks at L=2 (platform-independent recorded  0.01005 obtained  0.01005
+R13 skipped in PROBE mode (a platform probe needs no map)
+  w=   50: stability 1.000 | rank-index correlation +0.395
+  w=  100: stability 1.000 | rank-index correlation +0.410
+  w=  200: stability 1.000 | rank-index correlation +0.417
+  w=  255: stability 1.000 | rank-index correlation +0.377
+  w=  256: stability 1.000 | rank-index correlation +0.369
+  w=  257: stability 0.000 | rank-index correlation -0.012
+  w=  300: stability 0.000 | rank-index correlation -0.020
+  w=  400: stability 0.000 | rank-index correlation -0.016
+  w=  512: stability 0.000 | rank-index correlation -0.003
+  w= 1600: stability 0.000 | rank-index correlation -0.016
+  saved: sort_probe.csv (10 rows)
+minimum length with unstable tie-breaking: 257.0
+  binary, K=10, w=256: FPR 1.0000
+  binary, K=10, w=257: FPR 0.1354
+  [R15: the 256/257 bridge] 8.7 s
+  saved: sort_probe_fpr.csv (2 rows)
+     ~ R15.1  minimum length with unstable tie-breaking (x recorded 257.00000 obtained 257.00000
+     ~ R15.2  FPR jump 256/257 (magnitude is microarchitec recorded  0.86455 obtained  0.86455
+  L=2: trend idiom +0.4177 | ordinal +0.4924 | ratio 0.848
+  L=3: trend idiom +0.1509 | ordinal +0.3343 | ratio 0.451
+  L=4: trend idiom +0.1325 | ordinal +0.2526 | ratio 0.525
+  L=6: trend idiom +0.0718 | ordinal +0.1751 | ratio 0.410
+  L=8: trend idiom +0.0466 | ordinal +0.1262 | ratio 0.369
+  saved: trend_random.csv (5 rows)
+the ordinal trend should follow ~1/L (the spiked model); the ratio measures how
+nearly stable the bitonic kernel is on random inputs
+kernel group for this run: avx512
+  saved: platform_registry.csv (1 rows)
+arch                                                 x86_64
+system                                                Linux
+cpu                          Intel(R) Xeon(R) CPU @ 2.00GHz
+avx512f                                                True
+os                     Linux-6.6.122+-x86_64-with-glibc2.39
+numpy                                                 2.1.3
+python                                              3.13.15
+run_stamp                                   20260930_133804
+MODE                                                  PROBE
+N_MARG                                                20000
+stab_w256                                               1.0
+stab_w257                                               0.0
+fpr_w256                                                1.0
+fpr_w257                                            0.13545
+fpr_L2_argsort                                          1.0
+fpr_L2_midranks                                     0.01005
+fpr_L3_argsort                                       0.5063
+fpr_L4_argsort                                      0.09495
+simd_intervention                                      none
+npy_disabled_features                                  none
+dispatch_AVX2                                          True
+dispatch_FMA3                                          True
+dispatch_AVX512F                                       True
+dispatch_AVX512_SKX                                    True
+dispatch_AVX512_ICL                                   False
+kernel_group                                         avx512
+
+Protocol: run on x86 (Colab), on ARM (a local machine), and on a third machine;
+collect each platform_registry.csv under data/platforms/<arch>_<stamp>.csv
+     ~ RA.1  platform registry row written (1 = yes)      recorded  1.00000 obtained  1.00000
+no token found (env / Colab secrets; ASK_GITHUB_TOKEN=False, no interactive prompt).
+The count was obtained externally on 2026-08-17: np.argsort(np.argsort( -> 10176
+files; .argsort().argsort() -> 3408; rank(method=first) -> 2756.
+no token -- section skipped (GitHub code search requires authentication).
+  saved: github_idiom.csv (4 rows)
+RG.1 not checked: the search was not run or returned nothing
+RL skipped in PROBE mode
+RL2 skipped in PROBE mode
+EXPECTATION (recorded before the run):
+  (a) ranks from kind='stable' are EXACTLY the ordinal ranks -- the documented,
+      reproducible choice is the one that fails hardest;
+  (b) 32- and 64-bit dtypes go through the vendored SIMD sort and show the unstable
+      regime; 8- and 16-bit integers are not dispatched there and should behave
+      like the order-preserving path instead.
+   float64 kind=quicksort : FPR 0.13565 | mean lmax 1.380
+   float64 kind=stable    : FPR 1.00000 | mean lmax 3.274
+   float32 kind=quicksort : FPR 0.13090 | mean lmax 1.379
+   float32 kind=stable    : FPR 1.00000 | mean lmax 3.271
+     int64 kind=quicksort : FPR 0.13050 | mean lmax 1.379
+     int64 kind=stable    : FPR 1.00000 | mean lmax 3.275
+     int32 kind=quicksort : FPR 0.13160 | mean lmax 1.379
+     int32 kind=stable    : FPR 1.00000 | mean lmax 3.274
+     int16 kind=quicksort : FPR 0.73700 | mean lmax 1.522
+     int16 kind=stable    : FPR 1.00000 | mean lmax 3.272
+      int8 kind=quicksort : FPR 0.73625 | mean lmax 1.521
+      int8 kind=stable    : FPR 1.00000 | mean lmax 3.274
+  [R22: sort kind and dtype] 51.4 s
+  saved: sort_kind_dtype.csv (12 rows)
+
+stable ranks == ordinal ranks on every dtype tested: True (6/6)
+default-kind level by dtype: {'float64': 0.1357, 'float32': 0.1309, 'int64': 0.1305, 'int32': 0.1316, 'int16': 0.737, 'int8': 0.7363}
+a dtype that is not dispatched to the vendored sort should sit near the
+order-preserving value (1.0), not near the unstable one.
+     ~ R22.1  ranks from kind='stable' equal ordinal ranks recorded  1.00000 obtained  1.00000
+     ~ R22.2  spread of the realized level across dtypes a recorded  0.00000 obtained  0.60650
+EXPECTATION (recorded before the run): the idiom inflates the mean absolute
+correlation in the same direction; midranks return it to the tie-free value.
+  L=2: idiom 0.2146 | midranks 0.0567 | ratio 3.79
+  L=3: idiom 0.0695 | midranks 0.0567 | ratio 1.23
+  L=4: idiom 0.0608 | midranks 0.0566 | ratio 1.07
+  [R23: second statistic] 4.8 s
+  saved: second_statistic.csv (3 rows)
+A ratio above 1 means the defect is not specific to the spectral statistic;
+a ratio near 1 would confine the paper claim to lambda_max.
+     ~ R23.1  second statistic: max ratio idiom / midranks recorded  1.00000 obtained  3.78759
+   id      fact                                                                  what  recorded  obtained  deviation  threshold      status
+ R0.1  Chiani14                      TW1 cross-check against Chiani gamma: max |dCDF|   0.00100   0.00111    0.00011        NaN   REFERENCE
+R11.1 F-76/F-82                    minimum L at which the idiom keeps FPR <= 2a (x86)   6.00000       NaN        NaN        NaN not checked
+R11.2      F-82                                         FPR of the idiom at L=2 (x86)   1.00000   1.00000    0.00000        NaN   REFERENCE
+R11.3      F-82                         FPR of midranks at L=2 (platform-independent)   0.01005   0.01005    0.00000        NaN   REFERENCE
+R11.4      F-86                           FPR of ordinal (deterministic idiom) at L=2   1.00000   1.00000    0.00000        NaN   REFERENCE
+R13.1      F-82                        map: max FPR of the idiom on binary data (x86)   1.00000       NaN        NaN        NaN not checked
+R13.2      F-73                                          map: max |FPR-a| of midranks   0.00000       NaN        NaN        NaN not checked
+R15.1      F-82                       minimum length with unstable tie-breaking (x86) 257.00000 257.00000    0.00000        NaN   REFERENCE
+R15.2 F-82/F-85           FPR jump 256/257 (magnitude is microarchitecture-dependent)   0.86455   0.86455    0.00000        NaN   REFERENCE
+ RA.1  platform                               platform registry row written (1 = yes)   1.00000   1.00000    0.00000        NaN   REFERENCE
+ RG.1    GitHub                       files containing argsort(argsort( (code search)   0.00000       NaN        NaN        NaN not checked
+ RL.1      F-84                         BIG5: permutation FPR of the idiom (L=5, x86)   0.04250       NaN        NaN        NaN not checked
+ RL.2      F-84            BIG5: permutation FPR of midranks (bitwise cross-platform)   0.01050       NaN        NaN        NaN not checked
+RL2.1      F-84 BIG5: mean lmax of midranks on dependent windows (same windows as RL)   6.28017       NaN        NaN        NaN not checked
+RL2.2      F-84               BIG5: mean lmax of the idiom on dependent windows (x86)   6.01453       NaN        NaN        NaN not checked
+RL2.3    decomp           BIG5: randomised <= midranks on dependent windows (1 = yes)   1.00000       NaN        NaN        NaN not checked
+RL2.4    decomp  BIG5: lmax >= Rayleigh bound on every window, all variants (1 = yes)   1.00000       NaN        NaN        NaN not checked
+RL2.5    decomp       BIG5: share of the idiom deficit explained by attenuation alone   0.00000       NaN        NaN        NaN not checked
+R22.1    review        ranks from kind='stable' equal ordinal ranks exactly (1 = yes)   1.00000   1.00000    0.00000        NaN   REFERENCE
+R22.2    review   spread of the realized level across dtypes at the default sort kind   0.00000   0.60650    0.60650        NaN   REFERENCE
+R23.1    review                          second statistic: max ratio idiom / midranks   1.00000   3.78759    2.78759        NaN   REFERENCE
+  saved: scorecard.csv (21 rows)
+[PROBE] unchecked rows R11.1/R13/RL/RG are expected: the probe measures only
+        the platform-dependent quantities
+
++------------------------------------------------------------------------------------+
+| TIES SCORECARD -- PROBE mode, platform x86_64   [VERDICT INCOMPLETE]               |
++------------------------------------------------------------------------------------+
+| matched: 0 | mismatched: 0 | reference: 10 | no power: 0 | not checked: 11         |
++------------------------------------------------------------------------------------+
+summary figure skipped in PROBE (no map)
+Run: /content/results/R36_probe/TIES_PROBE_20260930_133804
+    TW1                                   0.1 s
+    R11: ties                            43.0 s
+    R15: the 256/257 bridge               8.7 s
+    R22: sort kind and dtype             51.4 s
+    R23: second statistic                 4.8 s
+    TOTAL                               107.9 s
+
+Archive: 0.0 MB
+R36 CLI variant: no base64 link (RUNBOOK pitfall 10); the archive is fetched by colab download
