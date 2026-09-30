@@ -1,0 +1,48 @@
+% Provenance: variants -- src/tiespectra/ranking.py; kernel facts -- F-79, F-82, F-94 (x86-simd-sort
+% submodule 9a1b616d, xss-common-argsort.h line 487), numpy build files; docs quote -- numpydocsort.
+\section{How Ranking Code Breaks Ties}
+\label{sec:background}
+
+\subsection{Four Ways to Rank a Column}
+\label{sec:variants}
+
+All results below compare the same analysis under four ways of turning a column of responses into
+ranks. They differ only in what they do when two responses are equal.
+\begin{description}
+\item[Midranks] (\code{scipy.stats.rankdata(x)}): every member of a tied group receives the
+average rank of the group. This is the standard definition of Spearman's coefficient
+\citep{kendall1945} and the default of the common statistical libraries.
+\item[Idiom] (\code{np.argsort(np.argsort(x))}): ties are broken in whatever order the sorting
+kernel leaves them. The order is unspecified by the library and, as Study~2 shows, depends on the
+length of the column and on the processor.
+\item[Ordinal] (\code{scipy.stats.rankdata(x, method='ordinal')}, equivalently
+\code{pandas.Series.rank(method='first')} or \code{np.argsort(x, kind='stable')} applied twice):
+ties are broken strictly by row position. The result is fully specified and identical on every
+platform.
+\item[Randomized]: a negligible random jitter is added before the idiom, so ties are broken at
+random, independently in each column. This is the classical alternative to midranks
+\citep{putter1955} and restores the exact permutation distribution of the ranks.
+\end{description}
+Midranks and randomized ranks are correct treatments of ties; they are included as controls. The
+idiom and ordinal ranks are the two implementations that break ties by position.
+
+\subsection{What a Sort Does With Equal Values}
+\label{sec:sorts}
+
+NumPy documents that a stable sort keeps equal elements in their original order and that ``this is
+not guaranteed'' otherwise \citep{numpydocsort}. Which order the default sort produces is decided by
+the implementation that runs. On x86 processors, NumPy~2 delegates \code{argsort} of 32- and 64-bit
+data to a vendored vectorized (SIMD) sorting library, \code{x86-simd-sort} \citep{x86simdsort}, with
+separate code paths for processors with the AVX-512 and AVX2 instruction sets. In the version
+vendored by NumPy 2.0.2 and 2.2.6 (submodule commit \code{9a1b616d}), the file
+\code{src/xss-common-argsort.h} contains the test \code{if (right + 1 - left <= 256)}: partitions of
+up to 256 elements are finished by bitonic sorting networks, longer ones are split by a two-sided
+vectorized partition. The networks preserve much of the original order of tied values (on binary
+data the positional trend they leave is 0.85 of the fully order-preserving value, and 0.37--0.52 of
+it with three to eight categories); the partition scrambles it (Table~\ref{tab:trend}). On ARM processors, and for 8- and 16-bit data on any processor, no
+vectorized \code{argsort} is dispatched and a scalar introsort runs instead
+(Appendix~\ref{app:kernel}).
+
+None of this is visible in analysis code, and none of it matters on continuous data, where no two
+values are equal. On tied data it decides the ranks. The next section shows why the particular
+order matters less than the fact that it is shared by all columns.

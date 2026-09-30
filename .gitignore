@@ -41,3 +41,9 @@ Thumbs.db
 docs/VENUE.md
 manuscript/main-highlighted.pdf
 TODO.md
+manuscript_brm/*.aux
+manuscript_brm/*.log
+manuscript_brm/*.bbl
+manuscript_brm/*.blg
+manuscript_brm/*.out
+manuscript_brm/figures/png/

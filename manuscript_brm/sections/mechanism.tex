@@ -1,0 +1,85 @@
+% Provenance: decomposition -- src/tiespectra/decomp.py, F-111/F-112 (checked on 2,000 Big Five
+% windows); spiked-model boundary -- F-91; first-order response -- R38 audit (F-140), derived after
+% R37 and tested in R38.
+\section{The Mechanism: An Exact Decomposition}
+\label{sec:mechanism}
+
+Consider a window of $w$ responses to $K$ items and any ranking that assigns each column a full
+permutation of $1,\dots,w$: the idiom, ordinal ranks or randomized ranks. Write the ranks of
+column $j$ as
+\begin{equation}
+r_j = m_j + d_j ,
+\end{equation}
+where $m_j$ are the midranks and $d_j$ is the displacement of each observation within its tied
+group. Three facts are exact. Both $r_j$ and $m_j$ have mean $(w+1)/2$, so $d_j$ is centred. The
+displacements sum to zero within every tied group, so $d_j$ is orthogonal to $m_j$. And
+$\|r_j - \bar r\|^2 = wV$ with $V = (w^2-1)/12$, whereas
+$\|m_j - \bar m\|^2 = w(V - T_j)$, where $T_j$ is the classical tie correction; for equally likely
+categories $T_j/V \approx \sum_l p_l^3$ over the category proportions $p_l$, which is $0.25$ for a
+balanced binary item and about $0.04$ for five equally likely categories. With the bilinear form
+$G(x, y) = x^\top y/(wV)$ on centred vectors, the correlation matrix of the ranks splits exactly as
+\begin{equation}
+\label{eq:decomp}
+R \;=\; \underbrace{G(m, m)}_{S} \;+\; \underbrace{G(m, d) + G(d, m)}_{X} \;+\; \underbrace{G(d, d)}_{I} .
+\end{equation}
+
+\paragraph{$S$: the true correlations, attenuated.} $S$ is the midrank correlation matrix with
+row and column $j$ scaled by $\sqrt{1 - T_j/V}$. The displacement adds variance that carries no
+information about the other items, so every true correlation shrinks. For balanced binary items the
+off-diagonal elements are scaled by $0.75$.
+
+\paragraph{$X$: a cross term with mean zero.} When the row order is unrelated to the responses, as
+in any random sample, $X$ has mean zero.
+
+\paragraph{$I$: the injected component.} $I$ is the Gram matrix of the displacements. Its diagonal
+is exactly $T_j/V$ and it is positive semidefinite. Its off-diagonal elements are where the
+tie-breaking rule matters. Under midranks there is no displacement. Under randomized ranks the
+displacements of different items are independent, so the off-diagonal elements have mean zero.
+Under the idiom and ordinal ranks the displacement of a respondent is a function of the row
+position, the same in every item, so the displacements of different items are correlated. If the
+ranks carry a common positional trend $t$ (the correlation between rank and row index within the
+tied groups), the off-diagonal elements of $I$ are approximately $t^2$: an equicorrelation along the
+all-ones direction $u = K^{-1/2}(1,\dots,1)$. For ordinal ranks on $L$ equally likely categories
+$t \approx 1/L$, which we confirm by direct measurement (Table~\ref{tab:trend}).
+
+\subsection{Predictions}
+\label{sec:predictions}
+
+The decomposition predicts the behaviour of the largest eigenvalue in three regimes.
+
+\paragraph{Independent items: a spurious factor.} When the items are independent, $S$ is close to
+the identity and $I$ dominates the leading eigenvalue. An equicorrelation $\rho = t^2$ among $K$
+items produces a population eigenvalue $1 + (K-1)\rho$, which separates from sampling noise when
+$(K-1)\rho > \sqrt{K/w}$ \citep{baik2005}. For ordinal ranks this gives a threshold on the number
+of categories, $L^* = \bigl((K-1)/\sqrt{K/w}\bigr)^{1/2}$, below which a test of independence rejects
+far above its nominal level. Nothing in this calculation is fitted.
+
+\paragraph{Dependent items: attenuation.} When the items share a strong factor, the attenuation of
+$S$ removes a fixed \emph{fraction} of the signal, approximately $(T/V)(\lambda_{\text{mid}}-1)$,
+while the injection adds an \emph{amount} that does not grow with the signal. The statistic is
+then deflated relative to midranks. The same code therefore inflates the statistic on noise and
+deflates it on real data.
+
+\paragraph{Weak and moderate factors: alignment.} Between these regimes the answer depends on the
+direction of the true factor. When the injected component is the leading eigenvalue, a factor with
+loadings of sign $s_j = \pm 1$ and strength $\varphi$ (the magnitude of the correlation it induces
+between two items)
+moves the leading eigenvalue, to first order, by the Rayleigh quotient of the attenuated signal
+along $u$:
+\begin{equation}
+\label{eq:alignment}
+\Delta\lmax \;\approx\; \Bigl(1 - \frac{T}{V}\Bigr)\,(A - 1)\,\varphi ,
+\qquad A = \frac{1}{K}\Bigl(\sum_j s_j\Bigr)^2 .
+\end{equation}
+The alignment $A$ equals $K$ when all loadings have the same sign, $1$ for a direction unrelated to
+$u$, and $0$ when positive and negative loadings balance. A factor aligned with the injected
+component raises the statistic linearly from the first increment, before the correct statistic can
+detect it; a factor with balanced signs \emph{lowers} it. The alignment mechanism was formulated
+after the first recalibration experiment (Study~3a); its sign predictions were then preregistered
+and tested with new loading patterns (Study~3b). The closed form~\eqref{eq:alignment} was written
+during the audit of that second experiment and agrees with the measured shifts to about 15\%.
+
+These predictions are what the studies test: a spurious factor on tied noise (Study~1), a
+magnitude that depends on how the sort breaks ties and therefore on the machine (Study~2), power
+that depends on the alignment after recalibration (Study~3), and the consequences for the number
+of factors (Studies~4 and~5).

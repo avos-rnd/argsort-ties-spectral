@@ -1,0 +1,4 @@
+id,holds,n_points,detail
+H38.1,True,9,"z (mid - idiom), balanced: w200 L2 rho0.05: 26.2, w200 L2 rho0.07: 45.3, w200 L2 rho0.10: 64.9, w200 L5 rho0.05: 20.0, w200 L5 rho0.07: 21.3, w400 L2 rho0.05: 37.8, w400 L2 rho0.07: 44.8, w400 L5 rho0.03: 13.0, w400 L5 rho0.05: 16.6"
+H38.2,True,9,"z (mid - ordinal), balanced: w200 L2 rho0.05: 26.6, w200 L2 rho0.07: 45.4, w200 L2 rho0.10: 64.9, w200 L5 rho0.05: 43.6, w200 L5 rho0.07: 57.9, w400 L2 rho0.05: 48.7, w400 L2 rho0.07: 66.0, w400 L5 rho0.03: 37.2, w400 L5 rho0.05: 65.5"
+H38.3,False,9,w200 L2 idiom: +0.418/+0.426/+0.163; w200 L2 ordinal: +0.419/+0.427/+0.179; w200 L5 idiom: +0.097/+0.044/-0.135; w200 L5 ordinal: +0.528/+0.360/-0.195; w400 L2 idiom: +0.367/+0.359/+0.359; w400 L2 ordinal: +0.677/+0.658/+0.299; w400 L5 idiom: +0.064/+0.059/+0.043; w400 L5 ordinal: +0.572/+0.451/-0.181

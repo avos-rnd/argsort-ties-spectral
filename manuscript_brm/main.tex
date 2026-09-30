@@ -1,0 +1,57 @@
+% =====================================================================
+% Paper II, journal version for Behavior Research Methods (draft).
+% Written from the workshop manuscript (../manuscript/, submitted to AI4MetaScience,
+% NeurIPS 2026 WS, rejected 29.09.2026) and the revision runs R36--R39
+% (designs R36_DESIGN.md ... R39_DESIGN.md in the repository root).
+% Every number comes from a stored artifact; see the provenance comments in each section.
+%
+% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% The class is apa7 (APA 7th edition, as BRM requires); the Springer Nature
+% template can replace it at submission without changing the text.
+% =====================================================================
+\documentclass[doc,natbib,floatsintext,a4paper]{apa7}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xurl}
+\graphicspath{{figures/}}
+
+\newcommand{\lmax}{\lambda_{\max}}
+\newcommand{\FPR}{\ensuremath{\mathrm{FPR}}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{Ranking Code That Breaks Ties by Position Manufactures a Common Factor:\\
+Consequences for Eigenvalue Tests and Parallel Analysis of Binary and Likert Items}
+\shorttitle{Tie-breaking code manufactures a common factor}
+
+\authorsnames{Anonymous Authors}
+\authorsaffiliations{Anonymous for review}
+
+\abstract{\input{sections/abstract}}
+\keywords{ranks, ties, Spearman correlation, parallel analysis, number of factors, Likert items,
+binary items, reproducibility, scientific software}
+
+\begin{document}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/mechanism}
+\input{sections/methods}
+\input{sections/study1}
+\input{sections/study2}
+\input{sections/study3}
+\input{sections/study4}
+\input{sections/study5}
+\input{sections/discussion}
+\input{sections/statements}
+
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

@@ -1,0 +1,199 @@
+{
+  "mode": "PAPER",
+  "phase": "merge",
+  "arch": "x86_64",
+  "ok": 9,
+  "mismatch": 0,
+  "reference": 8,
+  "unchecked": 0,
+  "all_ok": true,
+  "claims": {
+    "R0.1": {
+      "fact": "Chiani14",
+      "what": "TW1 cross-check against Chiani gamma: max |dCDF|",
+      "recorded": 0.001,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0011096830231456523,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "G39.01": {
+      "fact": "design",
+      "what": "generator: mean phi and level frequencies (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G39.02": {
+      "fact": "design",
+      "what": "normal reference: traces = K, q95(l1) larger at w=200 (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G39.03": {
+      "fact": "design",
+      "what": "PA-B midranks k=0 false retention in 99.9% band of 0.05 (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G39.04": {
+      "fact": "symmetry",
+      "what": "WSS midranks spectra equal across codings, max rel diff",
+      "recorded": 0.0,
+      "tolerance": 1e-09,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "MATCH",
+      "threshold": 1e-09
+    },
+    "G39.05": {
+      "fact": "data",
+      "what": "WSS shapes, values, keyed/raw correlation signs (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G39.06": {
+      "fact": "data",
+      "what": "BIG5 50 items, complete answers 1..5 (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G39.07": {
+      "fact": "numerics",
+      "what": "finite; rank-matrix traces = K (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G39.08": {
+      "fact": "design",
+      "what": "PA-B k=0 false retention within the exact-nominal band, all variants (was H39.2)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G39.09": {
+      "fact": "platform",
+      "what": "all parts on the same kernel group (avx2) (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "H39.1": {
+      "fact": "R39",
+      "what": "PA-A k=0 L=2 w=200: idiom >= 1 in >= 90%, midranks <= 10% (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H39.3": {
+      "fact": "R39",
+      "what": "PA-B L=2 w=200 mixed: acc(mid) - acc(idiom) >= 0.20, z >= 3 (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H39.4": {
+      "fact": "R39",
+      "what": "PA-B L=5: |acc(idiom) - acc(mid)| <= 0.10 (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H39.5": {
+      "fact": "R39",
+      "what": "WSS null: idiom >= 2a at w=200; midranks in [0.5a, 2a] (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H39.6": {
+      "fact": "R39",
+      "what": "WSS w=200: idiom PA-A k differs across codings in >= 20% (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H39.7": {
+      "fact": "R39",
+      "what": "WSS w=200: mean lmax idiom keyed > raw (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H39.8": {
+      "fact": "R39",
+      "what": "WSS second sample repeats H39.7 sign and H39.6 first part (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    }
+  }
+}

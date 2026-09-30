@@ -1,0 +1,133 @@
+{
+  "mode": "PAPER",
+  "phase": "all",
+  "arch": "x86_64",
+  "ok": 5,
+  "mismatch": 0,
+  "reference": 6,
+  "unchecked": 0,
+  "all_ok": true,
+  "claims": {
+    "R0.1": {
+      "fact": "Chiani14",
+      "what": "TW1 cross-check against Chiani gamma: max |dCDF|",
+      "recorded": 0.001,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0011096830231456523,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "G37.01": {
+      "fact": "TIES_X86_3",
+      "what": "rho=0,(10,200),L=2: max |z| of 4 variants vs tie_levels",
+      "recorded": 0.0,
+      "tolerance": 3.29,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.641481262070153,
+      "status": "MATCH",
+      "threshold": 3.29
+    },
+    "G37.02": {
+      "fact": "design",
+      "what": "rho=0: max |z| recalibrated level vs alpha (32 checks)",
+      "recorded": 0.0,
+      "tolerance": 4.164160673544261,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.6288517104809874,
+      "status": "MATCH",
+      "threshold": 4.164160673544261
+    },
+    "G37.03": {
+      "fact": "numerics",
+      "what": "finite and 1 <= lambda <= K (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G37.04": {
+      "fact": "design",
+      "what": "part B rho=0: permutation alarms in 99.9% band (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G37.05": {
+      "fact": "design",
+      "what": "generator: level frequencies and mean phi at rho=.15 (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "H37.1": {
+      "fact": "R37",
+      "what": "L=2: idiom recal power < midranks recal (z >= 3) (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H37.2": {
+      "fact": "R37",
+      "what": "L=2: ordinal recal power < midranks recal (z >= 3) (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H37.3": {
+      "fact": "R37",
+      "what": "L=5: |idiom - midranks| recal power <= 0.05 (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H37.4": {
+      "fact": "R37",
+      "what": "L=5: |randomized - midranks| recal power <= 0.05 (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H37.5": {
+      "fact": "R37",
+      "what": "part B: |perm power - part A power at B=199| <= 0.06 (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    }
+  }
+}

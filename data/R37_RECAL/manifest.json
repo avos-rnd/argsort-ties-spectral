@@ -1,0 +1,210 @@
+{
+  "stage": "R37",
+  "mode": "PAPER",
+  "seed": 20260815,
+  "run_stamp": "20260930_133645",
+  "is_colab": true,
+  "run_dir": "/content/results/R37_all_PAPER_20260930_133645",
+  "timings": {
+    "TW1": 0.07,
+    "A w=200 L=2": 78.61,
+    "A w=200 L=5": 84.61,
+    "A w=400 L=2": 153.11,
+    "A w=400 L=5": 170.62,
+    "B rho=0.0": 114.5,
+    "B rho=0.05": 114.06,
+    "B rho=0.1": 116.31
+  },
+  "notes": [],
+  "versions": {
+    "python": "3.13.15",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3",
+    "tiespectra": "1.1.0",
+    "arch": "x86_64"
+  },
+  "params": {
+    "N_MARG": 20000,
+    "N_PERM": 1000,
+    "tol_scale": 1.0,
+    "c_paper": 3.581,
+    "phase": "all",
+    "N_cal": 20000,
+    "N_null": 20000,
+    "N_alt": 5000,
+    "B_perm": 199,
+    "N_perm_win": 1000,
+    "K": 10,
+    "ws": [
+      200,
+      400
+    ],
+    "levels": [
+      2,
+      5
+    ],
+    "rhos": [
+      0.0,
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.07,
+      0.1,
+      0.15
+    ],
+    "rhos_B": [
+      0.0,
+      0.05,
+      0.1
+    ],
+    "alphas": [
+      0.01,
+      0.05
+    ],
+    "variants": [
+      "idiom",
+      "midranks",
+      "randomized",
+      "ordinal"
+    ],
+    "batch": 500,
+    "n_boot": 200,
+    "seed_streams": {
+      "cal": "[SEED, 37, 1, K, w, L]",
+      "eval": "[SEED, 37, 2, K, w, L, round(1000 rho)]",
+      "jitter": "[SEED, 37, 3, K, w, L, round(1000 rho), 1 cal | 2 eval]",
+      "partB": "[SEED, 37, 4, round(1000 rho)]",
+      "boot": "[SEED, 37, 5, K, w, L]",
+      "generator_check": "[SEED, 37, 9]"
+    }
+  },
+  "effective_simd": {
+    "AVX2": true,
+    "FMA3": true,
+    "AVX512F": false,
+    "AVX512_SKX": false,
+    "AVX512_ICL": false
+  },
+  "kernel_group": "avx2",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "inputs": {
+    "tie_levels": {
+      "path": "data/TIES_X86_3/tie_levels.csv",
+      "sha256": "245c69da003cbdb434f6c4d23a5cd040071f74e3a60e3f44385f43abe9d1883c"
+    }
+  },
+  "tw1": {
+    "johnstone_deviation": 0.004566059429547575,
+    "mean": -1.2065337724688239,
+    "sd": 1.267985628228112,
+    "chiani_max_dCDF": 0.0011096830231456523
+  },
+  "G37_05": {
+    "L2_freqs": [
+      0.499478,
+      0.500522
+    ],
+    "L2_max_abs_z": 1.044000000000045,
+    "L5_freqs": [
+      0.199875,
+      0.199748,
+      0.200351,
+      0.199682,
+      0.200344
+    ],
+    "L5_max_abs_z": 0.8774999999999755,
+    "phi_mean_L2_rho015": 0.09524345612999038,
+    "phi_theory": 0.09585473954087376
+  },
+  "n_unique_cal": {
+    "w200 L2": {
+      "idiom": 20000,
+      "midranks": 20000,
+      "randomized": 20000,
+      "ordinal": 20000
+    },
+    "w200 L5": {
+      "idiom": 20000,
+      "midranks": 20000,
+      "randomized": 20000,
+      "ordinal": 20000
+    },
+    "w400 L2": {
+      "idiom": 20000,
+      "midranks": 20000,
+      "randomized": 20000,
+      "ordinal": 20000
+    },
+    "w400 L5": {
+      "idiom": 20000,
+      "midranks": 20000,
+      "randomized": 20000,
+      "ordinal": 20000
+    }
+  },
+  "max_abs_idiom_minus_ordinal_w200": {
+    "L2": 0.5993309900460364,
+    "L5": 0.42355897422751565
+  },
+  "G37_01": {
+    "idiom": 0.0,
+    "midranks": 0.641481262070153,
+    "randomized": 0.5025189076296065,
+    "ordinal": 0.0
+  },
+  "G37_02": {
+    "w200 L2 idiom a0.01": -0.4020151261036859,
+    "w200 L2 midranks a0.01": 0.25125945381480325,
+    "w200 L2 randomized a0.01": -0.0502518907629603,
+    "w200 L2 ordinal a0.01": -1.2562972690740146,
+    "w200 L2 idiom a0.05": -0.2752988806446756,
+    "w200 L2 midranks a0.05": -0.022941573387056834,
+    "w200 L2 randomized a0.05": 0.894721362095191,
+    "w200 L2 ordinal a0.05": 0.2982404540317293,
+    "w200 L5 idiom a0.01": 0.80403025220737,
+    "w200 L5 midranks a0.01": -1.55780861365178,
+    "w200 L5 randomized a0.01": -0.80403025220737,
+    "w200 L5 ordinal a0.01": 0.20100756305184295,
+    "w200 L5 idiom a0.05": -0.7341303483857996,
+    "w200 L5 midranks a0.05": -0.11470786693528098,
+    "w200 L5 randomized a0.05": -0.6653056282246291,
+    "w200 L5 ordinal a0.05": -0.18353258709645148,
+    "w400 L2 idiom a0.01": 1.0050378152592112,
+    "w400 L2 midranks a0.01": 0.1507556722888809,
+    "w400 L2 randomized a0.01": -1.2060453783110543,
+    "w400 L2 ordinal a0.01": 0.35176323534072385,
+    "w400 L2 idiom a0.05": 0.5047146145152345,
+    "w400 L2 midranks a0.05": 1.6288517104809874,
+    "w400 L2 randomized a0.05": 0.9635460822563584,
+    "w400 L2 ordinal a0.05": -0.7341303483857996,
+    "w400 L5 idiom a0.01": -0.25125945381480325,
+    "w400 L5 midranks a0.01": 0.7035264706814477,
+    "w400 L5 randomized a0.01": 0.0502518907629603,
+    "w400 L5 ordinal a0.01": 0.4020151261036842,
+    "w400 L5 idiom a0.05": -1.2159033895139773,
+    "w400 L5 midranks a0.05": -0.344123600805843,
+    "w400 L5 randomized a0.05": 0.0,
+    "w400 L5 ordinal a0.05": -1.353552829836315
+  },
+  "scorecard": {
+    "ok": 5,
+    "mismatch": 0,
+    "all_ok": true
+  },
+  "artifacts": [
+    "figures",
+    "hypotheses.csv",
+    "manifest.json",
+    "r37A_points.csv",
+    "r37B_points.csv",
+    "r37_summary_alpha001.csv",
+    "raw",
+    "run_log.txt",
+    "scorecard.csv",
+    "scorecard.json",
+    "thresholds.json"
+  ],
+  "total_seconds": 831.9
+}

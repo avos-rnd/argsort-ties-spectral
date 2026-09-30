@@ -1,0 +1,114 @@
+% Provenance: registry -- data/platforms/*.csv (nine rows); probe -- data/TIES_*/sort_probe.csv;
+% i5 intervention -- data/SIMD_INTERVENTION (F-92, F-111); AVX-512 intervention -- data/SIMD_INTERVENTION_AVX512,
+% data/TIES_AVX512_2 (R36, F-138); dtype scan -- data/TIES_AVX2_i5_12600KF/sort_kind_dtype.csv (AVX2, NumPy 2.5.2)
+% and data/TIES_AVX512_2/sort_kind_dtype.csv (AVX-512, NumPy 2.1.3).
+\section{Study 2: The Size of the Error Depends on the Processor}
+\label{sec:study2}
+
+Study~1 found lower levels at $w = 400$ than at $w = 200$, and two x86 machines running the same
+code on the same data with the same seeds gave different levels above that length. Section~\ref{sec:sorts}
+suggests why: on x86, partitions of up to 256 elements are sorted by networks that preserve much of
+the order of tied values, longer ones by a partition that scrambles it, and the partition differs
+between the AVX-512 and AVX2 code paths. Study~2 tests this account in three steps: a prediction
+at the length threshold, a registry of machines, and interventions on single machines.
+
+\subsection{A Discontinuity at One Element}
+
+If the constant 256 separates the regimes, the behaviour must change between windows of 256 and
+257 respondents. We measured two quantities on deterministic inputs that use no random numbers:
+the correlation between the idiom's ranks of an alternating $1, 0, 1, 0, \dots$ column and the row
+index (the injected trend), and the realized level on binary data with $K = 10$. On every x86
+machine the trend fell from $0.369$ at $w = 256$ to between $-0.015$ and $-0.012$ at $w = 257$, and
+the level fell from $1.0000$ to $0.13545$ or $0.23110$, depending on the machine. On the ARM
+machine, where no vectorized sort is dispatched, there was no jump: the level was $0.7388$ at
+$w = 256$ and $0.73910$ at $w = 257$, the trend stayed near $-0.18$, and the scalar kernel kept
+almost no tied value in its original position at any length (Figure~\ref{fig:mechanism}).
+The ARM machine still rejected in 64.5\% of binary windows at $w = 200$ (Study~1): what matters is
+not whether the kernel preserves order, but that its pattern is the same in every column.
+
+\subsection{A Registry of Machines}
+
+Each run of the reproduction notebook added a row to a registry of machines
+(Table~\ref{tab:plat}). Grouped by the vectorized path NumPy used, the level at $w = 257$ repeated
+to the last reported digit within each group: $0.13545$ on two AVX-512 hosts with different
+processors and NumPy versions, $0.23110$ in four AVX2 runs covering three NumPy versions and an
+AMD processor (one of these runs predates the recording of processor flags, and its label is
+inferred from its output), and $0.73910$ in three ARM runs.
+The AVX-512 and AVX2 values differ by about 25 Monte Carlo standard errors. The registry thus
+turns an apparent irreproducibility into a reproducible dependence on the sort path. It is still
+an observation across machines, which cannot exclude every other difference between them.
+
+\subsection{Interventions on Single Machines}
+
+NumPy reads the environment variable \code{NPY\_DISABLE\_CPU\_FEATURES} when it is imported and
+then stops dispatching to the named instruction sets. Setting it in a fresh process moves one
+machine between code paths while the processor, operating system, library versions, data and seeds
+stay fixed. We ran eleven quantities (the trend and the tie-preservation of the probe at $w = 256$,
+$257$ and $400$; the level at $w = 256$ and $257$; and the level at $L = 2, 3, 4$ with $w = 200$)
+in three configurations on two machines.
+
+On an AVX2 desktop processor (Intel Core i5-12600KF, NumPy 2.5.2), disabling AVX2 moved all eleven
+quantities to the values recorded on the ARM machine, each to its last stored digit
+(Figure~\ref{fig:intervention}); requesting the AVX-512 switch, which this processor lacks, changed
+nothing. On an AVX-512 server processor (Intel Xeon at 2.00~GHz, NumPy 2.1.3), in a preregistered
+run, the unmodified configuration reproduced the values of the earlier AVX-512 host on all eleven
+quantities; disabling AVX-512 moved exactly the three quantities that distinguish the AVX-512 and
+AVX2 paths to the values of an AVX2 host with the same NumPy version and left the other eight
+unchanged; and disabling AVX2 as well moved all eleven to the scalar values
+(Table~\ref{tab:intervention}). The level at $w = 257$ went from 2,709 rejections in 20,000
+windows to 4,622, and then to 14,782.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{fig7_intervention.pdf}
+  \caption{Intervention on one AVX2 machine (Intel Core i5-12600KF, NumPy 2.5.2). Filled orange: the
+  machine as installed; filled blue: the same machine in a fresh process with AVX2 dispatch disabled
+  before NumPy was imported; open rings: the values recorded on the ARM machine, a different
+  processor, architecture and NumPy version. All eleven quantities land on the rings to the last
+  stored digit. Requesting the AVX-512 switch, which this processor lacks, moves none of them. Ticks
+  on the $w = 257$ row mark the registry runs. Daggered rows are the fully tied probe, whose value
+  on this machine differs because of its newer NumPy.}
+  \label{fig:intervention}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Intervention on one AVX-512 machine (Intel Xeon at 2.00~GHz, NumPy 2.1.3). The three
+  quantities that separate the AVX-512 and AVX2 paths, in each configuration, with the values
+  recorded on other machines in parentheses. Rejections are out of 20,000 binary windows with
+  $K = 10$ at nominal level $0.01$. The eight other quantities were unchanged by disabling AVX-512
+  and matched the scalar values after disabling AVX2. Preregistered as R36.}
+  \label{tab:intervention}
+  \centering
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Configuration & Rejections, $w = 257$ & Trend, $w = 257$ & Trend, $w = 400$ \\
+    \midrule
+    As installed & 2,709 (AVX-512 host: 2,709) & $-0.01181$ ($-0.01181$) & $-0.01589$ ($-0.01589$) \\
+    AVX-512 disabled & 4,622 (AVX2 host: 4,622) & $-0.01461$ ($-0.01461$) & $-0.00375$ ($-0.00375$) \\
+    AVX-512 and AVX2 disabled & 14,782 (ARM: 14,782) & $-0.17051$ ($-0.17051$) & $-0.17850$ ($-0.17850$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The switch acts on every loop NumPy dispatches by processor features, not only on the sort, so the
+interventions identify NumPy's dispatch as the cause. The attribution to the sort within it rests
+on the probe: the injected trend is an exact function of the permutation that \code{argsort}
+returns for a fixed tied input, and it moves together with the level. A second route to the same
+conclusion needs no environment variable. NumPy dispatches only 32- and 64-bit keys to the
+vectorized sort, so ranking the same binary data stored as 8- or 16-bit integers selects the scalar
+kernel: on both the AVX2 and the AVX-512 machine the level at $w = 257$ was then $0.736$ to $0.737$,
+the scalar value, while 32- and 64-bit keys gave $0.228$ to $0.234$ on AVX2 and $0.130$ to $0.136$ on
+AVX-512 (Table~\ref{tab:dtype}).
+
+\subsection{Discussion}
+
+The same analysis code, run on the same data with the same seeds, rejects independence of binary
+items in 13.5\%, 23.1\% or 73.9\% of windows of 257 respondents, depending on the processor and the
+data type. Within each kernel the result is reproducible to the last digit, which is why rerunning
+an analysis on the same machine cannot reveal the problem. The dependence on the machine is,
+however, a secondary symptom: every configuration we measured, including the fully specified ordinal
+ranks, rejects far above the nominal level on binary data, and the midrank control rejects at the
+nominal level on every machine. The mechanism pins these numbers to specific vendored code: the
+AVX2 path of \code{argsort} exists only from NumPy 2.0, and the constant can change in any
+release. The class of failure does not depend on it.

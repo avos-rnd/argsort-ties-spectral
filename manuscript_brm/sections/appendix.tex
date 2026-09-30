@@ -1,0 +1,289 @@
+% Provenance: every table below is copied from a stored CSV; sources are named in the captions.
+\section{The Platform Registry}
+\label{app:plat}
+
+\begin{table}[H]
+  \caption{Every recorded run of the reproduction notebook. \FPR{} is the realized level of the
+  idiom on binary data with $K = 10$, $N = 20{,}000$ windows per cell, nominal level $0.01$;
+  \emph{stab} is the fraction of positions that a fully tied array of length 257 keeps. Rows with
+  the same vectorized path agree on \FPR{} to the last digit. One label is inferred rather than
+  recorded: the earliest x86 run predates the flag column, and its level classifies it as AVX2. The
+  fully tied probe is a diagnostic of the kernel, not a property of the method: on NumPy 2.5.2 it
+  reads $1.000$ while the level is unchanged. Source: \code{data/platforms/}.}
+  \label{tab:plat}
+  \centering
+  \small
+  \begin{tabular}{lllrrr}
+    \toprule
+    Machine & Vectorized path & NumPy & stab$_{257}$ & \FPR{}, $w = 256$ & \FPR{}, $w = 257$ \\
+    \midrule
+    Xeon 2.20~GHz (GPU host) & AVX-512 & 2.0.2 & 0.000 & 1.0000 & \textbf{0.13545} \\
+    Xeon 2.00~GHz (GPU host) & AVX-512 & 2.1.3 & 0.000 & 1.0000 & \textbf{0.13545} \\
+    \midrule
+    Xeon 2.20~GHz & AVX2 & 2.0.2 & 0.000 & 1.0000 & \textbf{0.23110} \\
+    x86, flags not recorded & AVX2 (inferred) & 2.0.2 & 0.000 & 1.0000 & \textbf{0.23110} \\
+    Core i5-12600KF & AVX2 & 2.5.2 & 1.000 & 1.0000 & \textbf{0.23110} \\
+    AMD EPYC 7B12 & AVX2 & 2.1.3 & 0.000 & 1.0000 & \textbf{0.23110} \\
+    \midrule
+    Apple M1 Pro & none (scalar sort) & 2.2.6 & 0.0117 & 0.7388 & \textbf{0.73910} \\
+    Apple M1 Pro, earlier run & none (scalar sort) & 2.2.6 & 0.0117 & 0.7388 & \textbf{0.73910} \\
+    Apple M1 Pro, later run & none (scalar sort) & 2.2.6 & 0.0117 & 0.7388 & \textbf{0.73910} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\textwidth]{fig2_mechanism.pdf}
+  \caption{Fraction of positions a fully tied array keeps under \code{argsort}, against its length;
+  the vertical line is the constant found in the vendored sources. On NumPy 2.5.2 this diagnostic
+  stays at 1 above the constant, while the trend on alternating input still collapses (Study~2).}
+  \label{fig:mechanism}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{fig5_platforms.pdf}
+  \caption{The level at $w = 257$ in every registry run, grouped by the recorded vectorized path.}
+  \label{fig:platforms}
+\end{figure}
+
+\section{Two Properties of the Sort Kernel}
+\label{app:kernel}
+
+The length test in \code{xss-common-argsort.h} is evaluated on the current \emph{partition}, not
+on the input. A long input therefore meets the bitonic networks again in the tail of the recursion,
+on sub-partitions whose contents depend on the pivots above them. This is why the regime above 256
+is a mixture rather than a second clean mode, and why its size depends on the kernel rather than on
+the length alone.
+
+Dispatch is also per data type: the vectorized argsort covers 32- and 64-bit keys only. Data
+stored as 8- or 16-bit integers reach the scalar sort on any processor (Table~\ref{tab:dtype}).
+Stable sorting (\code{kind='stable'}), which is the ordinal variant, fails completely on every data
+type.
+
+\begin{table}[H]
+  \caption{Realized level of the idiom at $w = 257$, $K = 10$, binary data, nominal $0.01$,
+  $N = 20{,}000$, by data type and \code{kind} argument of \code{argsort}, on an AVX2 machine (Core
+  i5-12600KF, NumPy 2.5.2) and an AVX-512 machine (Xeon at 2.00~GHz, NumPy 2.1.3). This scan uses
+  its own random stream, so its \code{float64} entries differ slightly from Table~\ref{tab:plat}.
+  Sources: \code{data/TIES\_AVX2\_i5\_12600KF/} and \code{data/TIES\_AVX512\_2/},
+  \code{sort\_kind\_dtype.csv}.}
+  \label{tab:dtype}
+  \centering
+  \small
+  \begin{tabular}{lrrrl}
+    \toprule
+    Data type & AVX2 & AVX-512 & \code{kind='stable'} & Sort path \\
+    \midrule
+    \code{float64} & 0.23285 & 0.13565 & 1.00000 & vectorized \\
+    \code{float32} & 0.23410 & 0.13090 & 1.00000 & vectorized \\
+    \code{int64}   & 0.22825 & 0.13050 & 1.00000 & vectorized \\
+    \code{int32}   & 0.22900 & 0.13160 & 1.00000 & vectorized \\
+    \midrule
+    \code{int16}   & 0.73700 & 0.73700 & 1.00000 & scalar \\
+    \code{int8}    & 0.73625 & 0.73625 & 1.00000 & scalar \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{The Failure Map}
+\label{app:map}
+
+\begin{table}[H]
+  \caption{Realized level and mean $\lmax$ on binary data, nominal $0.01$, AVX2 machine (NumPy
+  2.0.2), $N = 20{,}000$ windows per cell. The $w = 400$ cells lie above the length constant of the
+  sort and therefore in the other regime. Source: \code{data/TIES\_X86\_2/tie\_map.csv}.}
+  \label{tab:map}
+  \centering
+  \small
+  \begin{tabular}{rrrrrr}
+    \toprule
+    $K$ & $w$ & Threshold & \FPR{}, idiom & Mean $\lmax$, idiom & Mean $\lmax$, midranks \\
+    \midrule
+     5 &  50 & 1.748 & 0.71495 & 1.891 & 1.413 \\
+     5 & 100 & 1.509 & 0.98245 & 1.868 & 1.286 \\
+     5 & 200 & 1.350 & \textbf{1.00000} & 1.871 & 1.200 \\
+     5 & 400 & 1.242 & 0.10910 & 1.179 & 1.141 \\
+    10 &  50 & 2.151 & 0.99490 & 3.001 & 1.779 \\
+    10 & 100 & 1.769 & \textbf{1.00000} & 2.964 & 1.530 \\
+    10 & 200 & 1.522 & \textbf{1.00000} & 2.964 & 1.365 \\
+    10 & 400 & 1.358 & 0.27420 & 1.328 & 1.254 \\
+    20 &  50 & 2.771 & \textbf{1.00000} & 5.227 & 2.343 \\
+    20 & 100 & 2.160 & \textbf{1.00000} & 5.149 & 1.896 \\
+    20 & 200 & 1.774 & \textbf{1.00000} & 5.156 & 1.609 \\
+    20 & 400 & 1.524 & 0.63440 & 1.549 & 1.417 \\
+    40 &  50 & 3.751 & \textbf{1.00000} & 9.694 & 3.258 \\
+    40 & 100 & 2.761 & \textbf{1.00000} & 9.519 & 2.468 \\
+    40 & 200 & 2.153 & \textbf{1.00000} & 9.529 & 1.975 \\
+    40 & 400 & 1.769 & 0.97330 & 1.885 & 1.658 \\
+    \midrule
+    \multicolumn{3}{l}{Midrank control, all 16 cells} & \multicolumn{3}{l}{\FPR{} between 0.00795 and 0.01170} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig3_map.pdf}
+  \caption{(a) Realized level of the idiom on binary data against window length, one curve per $K$;
+  (b) its mean $\lmax$ divided by the threshold. The band is the midrank control over all 16 cells.}
+  \label{fig:map}
+\end{figure}
+
+\section{The Injected Component, Measured}
+\label{app:trend}
+
+\begin{table}[H]
+  \caption{Positional trend of the ranks, measured directly on random input with $L$ equally likely
+  categories and $w = 200$, AVX-512 machine. Ordinal ranks follow the prediction $1/L$; the idiom
+  carries a damped version. Source: \code{data/TIES\_AVX512/trend\_random.csv}.}
+  \label{tab:trend}
+  \centering
+  \small
+  \begin{tabular}{rrrrr}
+    \toprule
+    $L$ & Predicted $1/L$ & Ordinal & Idiom & Ratio \\
+    \midrule
+    2 & 0.500 & 0.4924 & 0.4177 & 0.848 \\
+    3 & 0.333 & 0.3343 & 0.1509 & 0.451 \\
+    4 & 0.250 & 0.2526 & 0.1325 & 0.525 \\
+    6 & 0.167 & 0.1751 & 0.0718 & 0.410 \\
+    8 & 0.125 & 0.1262 & 0.0466 & 0.369 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig4_spike.pdf}
+  \caption{(a) The measured trend against $1/L$. (b) The realized level of ordinal ranks with the
+  detectability boundary implied by (a). Nothing is fitted.}
+  \label{fig:spike}
+\end{figure}
+
+\section{The Decomposition on the Big Five Windows}
+\label{app:decomp}
+
+\begin{table}[H]
+  \caption{Terms of Equation~\eqref{eq:decomp} on the 2,000 unpermuted Big Five windows ($K = 20$,
+  $w = 200$), on an AVX2 machine (NumPy 2.1.3) and, for the idiom, also on the ARM machine; the
+  midrank, randomized and ordinal rows agree on the two machines to $10^{-14}$. The deficit is the
+  paired difference to midranks. The three matrix terms are quadratic forms on the leading midrank
+  eigenvector; the injection is shown net of its diagonal. The last two columns are the permutation
+  null on the same windows. Sources: \code{data/TIES\_X86\_3/} and \code{data/TIES\_ARM\_3/},
+  \code{likert\_big5\_*.csv}.}
+  \label{tab:decomp}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    Variant & Mean $\lmax$ & Deficit & $v^\top S v$ & $v^\top X v$ & $v^\top I v$ (off-diag.)
+      & Gap & Trend & Null \FPR{} & Null $\lmax$ \\
+    \midrule
+    Midranks   & 6.280 & --- & --- & --- & --- & --- & --- & 0.0105 & 1.607 \\
+    Randomized & 6.005 & $0.275 \pm 0.002$ & 5.945 & $+0.002$ & $+0.000$ & 0.005 & 0.000 & 0.0125 & 1.607 \\
+    Idiom (x86) & 6.015 & $0.266 \pm 0.002$ & 5.945 & $-0.001$ & $+0.011$ & 0.006 & $+0.083$ & 0.0425 & 1.642 \\
+    Idiom (ARM) & 6.035 & $0.246 \pm 0.002$ & 5.945 & $-0.000$ & $+0.031$ & 0.005 & $-0.043$ & 0.0165 & 1.615 \\
+    Ordinal & 6.054 & $0.226 \pm 0.002$ & 5.945 & $-0.000$ & $+0.031$ & 0.025 & 0.219 & 0.985 & 2.074 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{The Level Scan}
+\label{app:levels}
+
+\begin{table}[H]
+  \caption{Realized level at nominal $0.01$, $K = 10$, $w = 200$, $N = 20{,}000$ per cell. The
+  rejection counts in the midranks, randomized and ordinal columns are identical on the x86 and ARM
+  machines, which ran different NumPy and SciPy versions. Sources: \code{data/TIES\_X86\_2/} and
+  \code{data/TIES\_ARM\_2/}, \code{tie\_levels.csv}.}
+  \label{tab:levels}
+  \centering
+  \small
+  \begin{tabular}{rrrrrr}
+    \toprule
+    $L$ & Idiom (x86) & Idiom (ARM) & Midranks & Randomized & Ordinal \\
+    \midrule
+    2  & 1.00000 & 0.64525 & 0.01005 & 0.00975 & 1.00000 \\
+    3  & 0.50630 & 0.03385 & 0.01055 & 0.01055 & 0.99995 \\
+    4  & 0.09495 & 0.01480 & 0.00970 & 0.01070 & 0.83845 \\
+    6  & 0.01225 & 0.01120 & 0.01110 & 0.01110 & 0.09855 \\
+    8  & 0.01050 & 0.01105 & 0.00990 & 0.01020 & 0.02430 \\
+    16 & 0.01160 & 0.01165 & 0.01000 & 0.01205 & 0.01065 \\
+    64 & 0.00980 & 0.00925 & 0.00995 & 0.01015 & 0.00900 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Preregistered Hypotheses and Outcomes}
+\label{app:prereg}
+
+\begin{table}[H]
+  \caption{Every preregistered hypothesis of the revision runs and its outcome. Acceptance checks of
+  the computing pipeline are listed in the design documents; all passed. Two hypotheses (R38.4 and
+  R39.2) were reclassified as pipeline checks before their runs because they hold by construction.}
+  \label{tab:prereg}
+  \centering
+  \footnotesize
+  \begin{tabular}{p{1.1cm}p{9.6cm}p{3.2cm}}
+    \toprule
+    ID & Hypothesis & Outcome \\
+    \midrule
+    R36.1 & Disabling AVX-512 on an AVX-512 machine moves all eleven quantities to the AVX2 values & held \\
+    R36.2 & The unmodified machine reproduces the earlier AVX-512 values on all eleven & held \\
+    R36.3 & Disabling AVX2 as well gives the scalar values on all eleven & held \\
+    R36.4 & The registry row of this machine equals the earlier AVX-512 row & held \\
+    \midrule
+    R37.1 & Recalibrated idiom less powerful than midranks on binary data wherever midrank power is in $[0.1, 0.9]$, $z \ge 3$ & failed at one point ($z = 2.6$) \\
+    R37.2 & The same for ordinal ranks & held (one point just outside the window favoured ordinal) \\
+    R37.3 & Five categories: idiom within 0.05 of midranks & failed (idiom gained up to 0.18) \\
+    R37.4 & Five categories: randomized within 0.05 of midranks & held \\
+    R37.5 & Permutation test power equals Monte Carlo power at the same number of permutations within 0.06 & held (0.013) \\
+    \midrule
+    R38.1 & Balanced signs: recalibrated idiom less powerful than midranks at every informative point, $z \ge 3$ & held ($z \ge 13$) \\
+    R38.2 & The same for ordinal ranks & held ($z \ge 26$) \\
+    R38.3 & Power loss strictly ordered by alignment (balanced, questionnaire, one sign) & failed (tie at the floor, $z = -0.6$) \\
+    \midrule
+    R39.1 & Normal reference, no factor, binary, $w = 200$: idiom retains a component in $\ge 90\%$, midranks in $\le 10\%$ & held (100\%, 5.0\%) \\
+    R39.3 & Permutation reference, mixed signs, binary, $w = 200$: idiom accuracy at least 0.20 below midranks, $z \ge 3$ & held ($z = 17$--$20$) \\
+    R39.4 & Permutation reference, five categories: idiom within 0.10 of midranks & held (0.037) \\
+    R39.5 & Schizotypy null: idiom $\ge 2\%$ at $w = 200$; midranks between 0.5\% and 2\% & held \\
+    R39.6 & Schizotypy, $w = 200$: idiom's count differs between codings in $\ge 20\%$; midranks never & held (32\%, 0\%) \\
+    R39.7 & Schizotypy, $w = 200$: idiom's mean $\lmax$ larger in the keyed coding & held \\
+    R39.8 & Independent sample repeats R39.6 and R39.7 & held (34\%) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Precedents}
+\label{app:related}
+
+Each layer of this failure has a public precedent. Ties in rank statistics are classical
+\citep{kendall1945,putter1955}, and they break the spectral distribution-freeness of the
+multivariate Kendall's $\tau$, while Spearman's $\rho$ keeps a universal limiting spectral
+distribution under a suitable normalization \citep{dornemann2026}, a result about the bulk of the
+spectrum rather than its edge. Arbitrary tie order biases measured quantities in information
+retrieval \citep{cabanac2010,linyang2019}, and a shared deterministic order inflates rank agreement
+\citep{corsi2024}. That the double \code{argsort} is invalid under ties is known among programmers,
+with a 2015 NumPy report of length-dependent scatter \citep{numpy6357}; tie order is known to differ
+across architectures in the vectorized sort \citep{numpy24064}, after its AVX-512 optimization
+\citep{numpy23707}, and across devices elsewhere \citep{pytorch120874}, where it has broken a
+cross-validation splitter \citep{sklearn29495}; NumPy records that sorting results may change
+between versions \citep{numpy2notes}; and a ranking implementation bug has been reported in a
+machine-learning metrics library \citep{torchmetrics444}. A separate report on the same vectorized
+sort concerns compiler-induced floating-point state, not tie order \citep{simdsort154}.
+Reassociated floating-point reductions are the usual account of hardware-dependent numerics
+\citep{shanmugavelu2024}; here the ranks are exact integers and the hardware changes which
+permutation of equal keys is produced.
+
+\section{One Numerical Path per Variant}
+\label{app:paths}
+
+The four variants must follow identical numerical paths apart from the ranking itself. They did not
+at first: \code{rankdata} returns a non-contiguous array while \code{argsort} returns a contiguous
+one, and \code{einsum} with path optimization contracted them in different orders, so the variants
+disagreed in the last bit for a reason unrelated to ties. Forcing contiguity before the product
+removed the difference; afterwards \code{kind='stable'} and ordinal ranks agree exactly. The
+parallel-analysis runs (Studies~4 and~5) compute the product with \code{matmul} throughout.

@@ -1,0 +1,103 @@
+% Provenance: threshold -- src/tiespectra/threshold.py (c = 3.581, companion paper); TW1 validation --
+% notebook core cell (Johnstone 2001 table, Chiani 2014); designs -- R36_DESIGN.md ... R39_DESIGN.md
+% with their revision sections; hosts -- data/platforms/ and the run manifests.
+\section{General Method}
+\label{sec:methods}
+
+\subsection{The Eigenvalue Test}
+
+For a window of $w$ responses to $K$ items we rank each column with one of the four variants,
+compute the $K \times K$ correlation matrix of the ranks and take its largest eigenvalue $\lmax$.
+The test rejects independence among the items when $\lmax$ exceeds a threshold. We use the
+Tracy--Widom approximation of \citet{johnstone2001}, with centring
+$\mu(n, K) = (\sqrt{n-1} + \sqrt{K})^2/n$ and scale
+$\sigma(n, K) = (\sqrt{n-1} + \sqrt{K})\,(1/\sqrt{n-1} + 1/\sqrt{K})^{1/3}/n$, evaluated at an
+effective sample size $n = w(1 + c/K)$ with $c = 3.581$, a constant calibrated for correlation
+matrices in companion work that is under review. The threshold at level $\alpha$ is
+$\mu + \sigma q_{1-\alpha}$, where $q_{1-\alpha}$ is the quantile of the Tracy--Widom law of order
+one; our implementation of that law is validated against the tables of \citet{johnstone2001} and
+the approximation of \citet{chiani2014} before every run. The conclusions do not depend on this
+particular threshold. Every experiment carries a control ranked with midranks on the same design,
+which shows that the threshold holds its level for correctly ranked tied data; where the idiom
+fails, its mean statistic lies far above the threshold (Study~1); and Studies~3--5 replace the
+threshold by references computed with the same ranking code.
+
+The \emph{realized level} is the fraction of windows without dependence in which the test rejects.
+Unless stated otherwise the nominal level is $\alpha = 0.01$ and each cell uses $N = 20{,}000$
+windows, so the Monte Carlo standard error of a rate near $0.01$ is $0.0007$. Intervals are 95\%
+Wilson intervals.
+
+\subsection{Parallel Analysis}
+\label{sec:pa-methods}
+
+Parallel analysis retains the leading eigenvalues that exceed a reference computed from data
+without dependence, stopping at the first one that does not \citep{horn1965}. We use four
+variants, all on the rank correlation matrix of each window.
+\begin{description}
+\item[PA-A] The reference is the 95th percentile of each eigenvalue in 2,000 samples of
+uncorrelated normal data of the same size \citep{horn1965,glorfeld1995}. This is the default of
+the common implementations. The reference contains no ties and therefore does not depend on the
+ranking variant.
+\item[PA-B] The reference is the 95th percentile of each eigenvalue in 100 samples obtained by
+permuting each column of the observed window independently \citep{buja1992} and ranking the
+permuted data with \emph{the same} variant. This is the recalibrated version: whatever the
+ranking code does to the observed data, it also does to the reference.
+\item[PA-C] As PA-A, but on the matrix with squared multiple correlations on the diagonal, the
+starting point of principal-axis factoring \citep{crawford2010}.
+\item[EKC] The empirical Kaiser criterion, which needs no simulated reference
+\citep{braeken2017}.
+\end{description}
+Because PA-B compares the first observed eigenvalue with the 95th percentile of 100 permutation
+values computed by linear interpolation, its nominal false-retention rate for the first
+component lies between $5/101$ and $6/101$, not exactly $0.05$. We report the exact permutation
+$p$-value, $(1 + \#\{\lambda_1^{\text{perm}} \ge \lambda_1\})/101$, alongside.
+
+\subsection{Data}
+
+\paragraph{Tied noise.} Studies~1 and~2 draw independent responses uniformly on $L$ categories,
+$L \in \{2, 3, 4, 6, 8, 16, 64\}$, so every rejection is a false alarm.
+
+\paragraph{Factor models.} Studies~3 and~4 draw latent responses
+$Z_{tj} = \sum_g \lambda_{jg} F_{tg} + \sqrt{1 - \sum_g\lambda_{jg}^2}\,e_{tj}$ with independent
+standard normal factors $F$ and errors $e$, and cut each latent response at the quantiles
+$\Phi^{-1}(i/L)$, $i = 1,\dots,L-1$, which gives $L$ equally likely categories. Each item loads on
+at most one factor. Loadings have the same sign for all items or mixed signs; mixed signs model
+reverse-keyed items.
+
+\paragraph{Questionnaires.} Study~5 uses two public data sets. The IPIP Big Five markers
+\citep{goldberg1992,goldberg2006} from the Open-Source Psychometrics Project \citep{big5}: 50 five-point items, 19,718
+complete response sets. The Wisconsin Schizotypy Scales, short forms (WSS-SF), from
+\citet{christensen2018}: 60 true/false items in four scales of 15, with 5,831 respondents in the
+main sample and 2,171 in an independent one, released under a CC0 licence \citep{christensen2018osf}. We do
+not redistribute either data set; the analysis code downloads them and stores only derived
+statistics. Windows are random samples of respondents; the items stay in their recorded order.
+
+\subsection{Computing Environment}
+
+All computations ran on central processing units; a graphics processor would sort with different
+semantics, and tie-breaking is the object of study. The machines were virtual machines on Google
+Colab (Intel Xeon at 2.20~GHz with AVX2; AMD EPYC 7B12 with AVX2; Intel Xeon at 2.20~GHz and at
+2.00~GHz with AVX-512, the host processors of two GPU instances, of which only the processor was
+used), a desktop with an Intel Core
+i5-12600KF (AVX2), and an Apple M1 Pro (ARM). NumPy versions were 2.0.2, 2.1.3, 2.2.6 and 2.5.2.
+Every run of the reproduction notebook writes a registry row with the processor, its
+instruction-set flags, the library versions and, from the sixth run on, the dispatch state NumPy
+reports (Appendix~\ref{app:plat}). Random numbers come from NumPy's
+\code{default\_rng} with a separate seed sequence for every cell, so adding or removing a cell does
+not change the others.
+
+\subsection{Preregistration, Validation and Audit}
+
+The experiments of Study~2 on the AVX-512 host, Study~3, Study~4 and the WSS-SF analyses of
+Study~5 were preregistered. For each, a design document stating the hypotheses, the acceptance
+checks of the computing pipeline and the analysis was committed to a version-control repository
+before any code of the run was executed. Before the run, the code was checked against the design
+by an independent reviewer; after the run, an independent auditor recomputed every reported
+quantity from the stored raw outputs. We report every preregistered hypothesis with its outcome,
+including those that failed. Changes made after the design was committed are recorded in the
+design documents with their reasons; all but one were made before any data of the run existed,
+and the exception, a reformulated acceptance check in Study~3b, is described there. Studies~1
+and~2 and the Big Five analyses were run earlier, before we adopted this procedure; for the Big
+Five decomposition the expected outcomes were recorded in the analysis notebook before the run.
+The reviewers and auditors were independent instances of the language model described in the
+disclosure at the end of the paper.

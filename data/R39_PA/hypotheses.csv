@@ -1,0 +1,8 @@
+id,holds,detail
+H39.1,True,"k=0 L=2 w=200 PA-A false retention idiom 1.000, midranks 0.050"
+H39.3,True,"acc mid - idiom (z): k1 lam0.4: +0.98 (19.8), k1 lam0.6: +1.00 (20.0), k2 lam0.4: +0.77 (17.4), k2 lam0.6: +1.00 (20.0)"
+H39.4,True,max |acc diff| at L=5 0.037
+H39.5,True,w200 keyed: 0.0100/1.0000/1.0000; w200 raw: 0.0100/1.0000/1.0000; w400 keyed: 0.0095/1.0000/1.0000; w400 raw: 0.0095/1.0000/1.0000
+H39.6,True,"share of windows with different PA-A k across codings: idiom 0.318, midranks 0.000"
+H39.7,True,mean lmax idiom keyed 36.674 vs raw 35.185
+H39.8,True,second sample: keyed 36.345 vs raw 34.888; share differs 0.343

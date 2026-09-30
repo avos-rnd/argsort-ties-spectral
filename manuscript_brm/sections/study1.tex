@@ -1,0 +1,59 @@
+% Provenance: data/TIES_X86_2 (AVX2, NumPy 2.0.2) tie_levels.csv, tie_map.csv; data/TIES_X86_3 second_statistic.csv;
+% data/TIES_ARM_2 tie_levels.csv; data/TIES_AVX512 trend_random.csv (F-82, F-84, F-91, F-92).
+\section{Study 1: False Alarms on Tied Noise}
+\label{sec:study1}
+
+\subsection{Method}
+
+We applied the eigenvalue test to windows of independent responses on $L$ equally likely categories
+with $K = 10$ items and $w = 200$ respondents, $N = 20{,}000$ windows per cell, on an x86 machine
+with AVX2 and on an ARM machine. To check that the result is not specific to one geometry we then
+mapped the level on binary data over $K \in \{5, 10, 20, 40\}$ and $w \in \{50, 100, 200, 400\}$
+on the x86 machine. Every cell carried the midrank control.
+
+\subsection{Results}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.78\textwidth]{fig1_levels.pdf}
+  \caption{Realized level of the eigenvalue test against the number of equally likely categories,
+  $K = 10$, $w = 200$, nominal level $0.01$, $N = 20{,}000$ windows per point. The idiom fails
+  differently on the x86 (AVX2) and ARM machines; ordinal ranks, the same on both, fail at coarser
+  data than the idiom; midranks stay at the nominal level. Exact values are in
+  Table~\ref{tab:levels}.}
+  \label{fig:levels}
+\end{figure}
+
+On binary data the idiom rejected independence in 100\% of windows on the x86 machine and in
+64.5\% on the ARM machine (Figure~\ref{fig:levels}, Table~\ref{tab:levels}). With three
+categories it still rejected 50.6\% on x86; by eight categories it had returned to the nominal
+level. Midranks and randomized ranks held the level at every $L$, and their rejection counts were
+identical on the two machines. Ordinal ranks, which break ties by position on every machine, failed
+at coarser data than the idiom: 83.8\% at $L = 4$, 9.9\% at $L = 6$ and 2.4\% at $L = 8$, where the
+idiom was at 1.05\%, and they returned to the nominal level only at $L = 16$. Their rejection counts
+were identical on the two machines, as expected of a fully specified rule; being reproducible did
+not make them correct.
+
+Over the 16 geometries of the map the idiom reached a level of $1.000$ in 9 cells, and the midrank
+control stayed between $0.00795$ and $0.01170$ in all of them (Table~\ref{tab:map},
+Figure~\ref{fig:map}). The failure is not a small miscalibration of the threshold: with $K = 40$ and
+$w = 200$ the mean $\lmax$ under the idiom was $9.53$, against a threshold of $2.15$ and a midrank
+mean of $1.97$. The idiom changes the statistic, not only its comparison with a critical value.
+In the four cells with $w = 400$ the levels were lower, $0.109$ to $0.973$; Study~2 explains why.
+
+The failure of ordinal ranks is predicted without fitting (Section~\ref{sec:predictions}). The
+positional trend of ordinal ranks, measured directly on random input, follows $1/L$ to within a few
+percent (Table~\ref{tab:trend}); inserting it into the detectability condition gives
+$L^* = 6.3$ for this geometry, or $6.6$ with the measured rather than the idealized trend. The
+observed level returns to nominal between $L = 8$ and $L = 16$, somewhat above the predicted
+boundary, which is consistent with the smearing of a boundary in finite windows; the scan is too
+coarse to test the shape of the transition (Figure~\ref{fig:spike}). The
+idiom's positional trend is a damped version of the ordinal one, $0.85$ of it on binary data and
+$0.37$ to $0.52$ of it with three to eight categories, which is why the idiom's failure is confined
+to coarser data.
+
+The defect does not require an eigenvalue. On the same tied windows the mean absolute pairwise rank
+correlation, a statistic with no spectral theory behind it, was 3.8 times larger under the idiom
+than under midranks on binary data (5,000 windows, AVX2 machine). The mechanism implies that any
+statistic sensitive to a component shared by all items is exposed; we have measured two such
+statistics here and parallel analysis in Studies~4 and~5.

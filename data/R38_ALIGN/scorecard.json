@@ -1,0 +1,111 @@
+{
+  "mode": "PAPER",
+  "phase": "all",
+  "arch": "x86_64",
+  "ok": 5,
+  "mismatch": 0,
+  "reference": 4,
+  "unchecked": 0,
+  "all_ok": true,
+  "claims": {
+    "R0.1": {
+      "fact": "Chiani14",
+      "what": "TW1 cross-check against Chiani gamma: max |dCDF|",
+      "recorded": 0.001,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0011096830231456523,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "G38.01": {
+      "fact": "R37",
+      "what": "calibration lambdas and thresholds reproduce R37 (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G38.02": {
+      "fact": "numerics",
+      "what": "finite and 1 <= lambda <= K (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G38.03": {
+      "fact": "design",
+      "what": "generator: within/between-sign mean phi at rho=.15 (1 = yes)",
+      "recorded": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "MATCH",
+      "threshold": 0.0
+    },
+    "G38.04": {
+      "fact": "symmetry",
+      "what": "midranks power equal across patterns: max |z| (vs R37 aligned)",
+      "recorded": 0.0,
+      "tolerance": 4.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 2.8695323737692213,
+      "status": "MATCH",
+      "threshold": 4.0
+    },
+    "G38.05": {
+      "fact": "symmetry",
+      "what": "randomized gap equal across patterns: max |z| (was H38.4)",
+      "recorded": 0.0,
+      "tolerance": 4.0,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 2.1638972372740004,
+      "status": "MATCH",
+      "threshold": 4.0
+    },
+    "H38.1": {
+      "fact": "R38",
+      "what": "balanced: idiom recal power < midranks (z >= 3), all points (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H38.2": {
+      "fact": "R38",
+      "what": "balanced: ordinal recal power < midranks (z >= 3), all points (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 1.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    },
+    "H38.3": {
+      "fact": "R38",
+      "what": "median power gap ordered balanced < bigfive < aligned (1 = holds)",
+      "recorded": 1.0,
+      "tolerance": null,
+      "unit": "",
+      "alpha": 0.01,
+      "obtained": 0.0,
+      "status": "REFERENCE",
+      "threshold": NaN
+    }
+  }
+}
