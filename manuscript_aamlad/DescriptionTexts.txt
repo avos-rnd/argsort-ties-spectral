@@ -1,0 +1,3 @@
+1 (Fig. 1) - Nine panels compare recalibrated power by loading signs, category count, and sample size. The idiom nearly never detects mixed-sign binary factors at 200 rows.
+2 (Fig. 2) - Panel a compares null component retention under normal and permutation references. Panel b compares component-count accuracy for alternating-sign factors across binary and five-category items and sample sizes of 200 and 400.
+3 (Fig. 3) - Histograms compare retained components under midranks and the idiom. WSS changes from about six to about two, with a difference across item codings; Big Five shifts from five or six toward six.

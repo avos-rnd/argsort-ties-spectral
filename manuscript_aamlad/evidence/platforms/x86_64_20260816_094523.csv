@@ -1,0 +1,2 @@
+arch,system,numpy,python,run_stamp,MODE,N_MARG,stab_w256,stab_w257,fpr_w256,fpr_w257,fpr_L2_argsort,fpr_L2_midranks,fpr_L3_argsort,fpr_L4_argsort
+x86_64,Linux,2.0.2,3.12.13,20260816_094523,PAPER,20000,1.0,0.0,1.0,0.23109999999999997,1.0,0.010050000000000003,0.5063,0.09494999999999998

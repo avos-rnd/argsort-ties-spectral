@@ -1,0 +1,36 @@
+# Changes from journal-brm @9f291a1
+
+- Reorganized the 39-page APA draft into a compact LNCS article about reliable rank
+  preprocessing, PCA/component selection, and two real questionnaire applications.
+  No downstream classifier or predictive performance claim was added.
+- Retained the exact rank-matrix decomposition, R36 one-host intervention, R37–R38
+  recalibration and sign-dependent power, R39 parallel analysis, Big Five, and WSS-SF.
+  Omitted extensive appendices, secondary criteria plots, full registry table, and raw-only
+  post hoc diagnostic counts. Existing vector plots and numerical summaries were reused.
+- Replaced the old broad threshold claim: recalibration can control Type I error but
+  does not recover the intended statistic or guarantee its power/component-selection behavior.
+  Both same-sign power gains and mixed-sign losses are described.
+- Distinguished the observational registry from new one-host causal dispatch interventions.
+  Sorting attribution remains tied to deterministic probes and the dispatch-wide limitation.
+- Corrected `S ≈ I` under the null to `S + diag(P) ≈ I`; stated exact diagonal attenuation,
+  corrected terminology for entries of P, and corrected the rounded trend range to 0.37–0.53.
+  Formula for unequal tie shares and Rayleigh gap retained; finite-permutation retention
+  bands now explicitly assume no equal statistic values, with discreteness conservatism noted.
+- Separated binary McNemar comparisons, paired mean errors, and component-count sign tests.
+  Kept non-external preregistration, pilot overlap, a changed pipeline check, unsuccessful
+  hypotheses, and language-model audit limitations visible.
+- Real-data component differences are not called errors against an unknown true count.
+  GitHub pattern counts are neither an analysis census nor a harm estimate.
+- Omitted all previous author names and affiliation by explicit user instruction because
+  the author group has changed. Both PDF builds are anonymous. No new author list,
+  corresponding email/ORCID/funding metadata was invented.
+- Expanded AI disclosure to include the current Codex/OpenAI contribution. Included the
+  pending interests declaration for the changed author group, without asserting unverified
+  conflicts, funding, or ethics clearance.
+- Added 44 byte-identical summary/provenance evidence files with SHA-256 and source mapping;
+  openly identified the absence of full raw-run archives from this local submission subset.
+- Independent QA checked principal summary claims and all 14 rendered pages. Its caption
+  correction for the four category/sample-size panels of the parallel-analysis figure was applied.
+
+The old main, review-addendum, and journal-brm sources and PDFs were not rewritten.
+Changes are on `codex/aamlad-2026`; no push or submission was performed.

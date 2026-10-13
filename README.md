@@ -1,5 +1,11 @@
 # `argsort(argsort(x))` on tied data breaks spectral tests — differently on every machine
 
+> **Current conference draft (13 October 2026):** the separate AAMLAD-2026 LNCS adaptation is
+> [`manuscript_aamlad/main.pdf`](manuscript_aamlad/main.pdf), based on the latest `journal-brm`
+> results R36–R39. Its source, anonymous alternate, summary evidence, and remaining submission
+> metadata are described in [`manuscript_aamlad/README.md`](manuscript_aamlad/README.md).
+> Earlier workshop and BRM manuscripts below are preserved as prior versions.
+
 The vectorised ranking one-liner taught by tutorials is **exactly correct on continuous data**
 and **silently destructive on tied data**: binary flags, Likert scales, rounded measurements.
 

@@ -1,0 +1,42 @@
+# AAMLAD-2026 manuscript package
+
+This is a separate conference adaptation of `journal-brm` at `9f291a1`, prepared on
+13 October 2026. The older NeurIPS manuscript, submitted-plus-addendum line, and BRM
+draft are preserved unchanged. No new scientific experiment, simulation, or local
+test execution was used to prepare this version.
+
+- `main.pdf`: anonymous LNCS draft, the default candidate for author review.
+- `main-anonymous.pdf`: equivalent anonymous build alias.
+- `main.tex`: source; `main-anonymous.tex` supplies an anonymous build alias.
+- `llncs.cls`, `splncs04.bst`: actual Springer package supplied for this preparation,
+  class v2.25 dated 3 September 2026; the LNCS geometry and font sizes are unchanged.
+- `figures/`: existing vector figures copied from the BRM draft, without scientific edits.
+- `evidence/`: byte-identical summary CSV/JSON files, original-source map, and SHA-256 hashes.
+- `CHANGELOG.md`: scientific and editorial changes relative to the source draft.
+
+Build both variants from this directory with `make`. Only LaTeX/BibTeX runs are
+needed; figure generation and scientific simulations are not part of the build.
+The submitted PDF must be reviewed by the human authors before submission.
+
+The user instructed that author names be omitted because the author group has changed.
+This new package therefore omits the former author list and affiliation. Before submission,
+the current author group, corresponding author and verified email, ORCIDs if used, any
+funding statement, and the interests declaration must be supplied or confirmed as the
+submission system requires. The AI disclosure describes the earlier Claude contribution
+and the current Codex adaptation; it does not claim that authors have already approved
+this new PDF.
+
+The public CFP specifies Springer LNCS, describes full papers as 12–15+ pages, and lists
+a six-page minimum. It does not state a hard maximum. This package uses a conservative
+14-page target including the bibliography, pending confirmation in the submission system.
+The draft is anonymous by user instruction; the public
+CFP did not establish an anonymity rule, so final metadata must follow the submission system
+or the chairs' guidance.
+The source bundle is locally reviewable; it has not been uploaded, published, or submitted.
+A permanent public archive remains an outstanding packaging step.
+
+The evidence subset is enough to trace the principal reported tables and figures to stored
+summaries, but it is not the full raw-run archive. Raw NPZ spectra, executed Colab notebooks,
+and detailed run logs remain in the umbrella project under `analysis/data/R37_PAPER_COLAB/`,
+`R38_PAPER_COLAB/`, and `R39_PAPER_COLAB/`. The merged release summaries contain fewer files
+than their manifests list. The paper and evidence notes state this limitation explicitly.

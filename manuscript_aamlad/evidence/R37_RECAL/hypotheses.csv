@@ -1,0 +1,6 @@
+id,holds,n_points,detail
+H37.1,False,"5 (w200: 3, w400: 2)","paired z (mid - idiom): w200 rho0.05: 2.6, w200 rho0.07: 19.5, w200 rho0.10: 39.7, w400 rho0.05: 36.6, w400 rho0.07: 45.0"
+H37.2,True,"5 (w200: 3, w400: 2)","paired z (mid - ordinal): w200 rho0.05: 3.5, w200 rho0.07: 21.3, w200 rho0.10: 41.1, w400 rho0.05: 23.3, w400 rho0.07: 41.7"
+H37.3,False,16,max |diff| 0.180
+H37.4,True,16,max |diff| 0.044
+H37.5,True,4,max |diff| vs power at B=199: 0.013; vs recalibrated MC power (reference): 0.029

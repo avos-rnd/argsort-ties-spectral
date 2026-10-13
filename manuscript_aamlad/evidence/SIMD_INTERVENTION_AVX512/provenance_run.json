@@ -1,0 +1,7 @@
+{
+ "session": "r36gT4",
+ "gpu": "T4",
+ "repo_tar_sha256": "a07b57806191360d88e2244883211971bcc04c72e55c3c63226948a4208f094a",
+ "repo_commit": "c7ea0e8f95708f590938cc2a10ed3ead8db82f04",
+ "probe_notebook": "REPRODUCE_TIES_PROBE_CLI.ipynb = notebooks/REPRODUCE_TIES.ipynb with cell 2 (MODE='PROBE', OUTPUT_DIR_OVERRIDE='/content/results/R36_probe', AUTO_DOWNLOAD_ZIP=False) and cell 28 (no base64 link) changed"
+}
