@@ -1,11 +1,14 @@
 # Private AAMLAD source snapshot and reviewer release
 
 Repository: [avos-rnd/argsort-ties-spectral](https://github.com/avos-rnd/argsort-ties-spectral).
-Target tag: `aamlad-2026-review-20261013`.
-Target [private release](https://github.com/avos-rnd/argsort-ties-spectral/releases/tag/aamlad-2026-review-20261013).
-This document specifies the prepared release; it does not assert that the tag or release
-already exists. Repository visibility must stay private. GitHub links require authorized
+Published tag: `aamlad-2026-review-20261013`.
+[Uploaded private release](https://github.com/avos-rnd/argsort-ties-spectral/releases/tag/aamlad-2026-review-20261013),
+frozen source commit `2d199b73160a939596dec75f59f81f45ec505700`.
+The release and its five assets exist; nothing has been submitted to Meteor by this preparation.
+Repository visibility must stay private. GitHub links require authorized
 access; reviewers can instead receive the self-contained archive through the submission system.
+For the team's next steps, use [SUBMISSION_HANDOFF.md](../SUBMISSION_HANDOFF.md).
+Documentation on `main` may advance while the original tag, PDF and artifact ZIP remain frozen.
 
 ## Assets
 
@@ -24,20 +27,20 @@ it does not substitute for the complete reviewer package and its extra `fullruns
 
 ## Snapshot and verification
 
-Create the release from the exact clean source commit recorded in the manifest. Update
-`main` by a normal fast-forward only after fetching and confirming its ancestry; do not
-force-push. Preserve the historical `review-addendum` and `revision-1` branches and manuscript
-directories. A remote advance requires a fresh ancestry check before publishing.
+The release was created from the exact clean source commit recorded in its manifest. The
+historical `review-addendum` and `revision-1` branches and manuscript directories are preserved.
+Do not retag or replace this frozen snapshot when adding documentation to `main`. A manuscript
+change requires a separate source version with matching PDF, metadata and artifact hashes.
 
-Before uploading, verify `SHA256SUMS.txt`, the manifest's source commit and each asset's
+When downloading, verify `SHA256SUMS.txt`, the manifest's source commit and each asset's
 hash/byte count. The PDF must match `manuscript_aamlad/main.pdf` at the recorded snapshot.
 The reviewer ZIP is derived from that snapshot plus retained accepted run records. Its
 manifest discloses removal of owner-identifying URLs, personal paths or redundant embedded
 download archives; measured CSV/NPZ values remain unchanged. Original historical records
 stay intact in the private repository. No permanent public archive is claimed.
 
-After creation, verify the remote tag target, private visibility and all five uploaded
-assets. Downloaded artifacts should pass the supplied checksums. Preparation and upload
+The remote release contains all five listed assets. Downloaded artifacts should pass the
+supplied checksums. Preparation and upload
 do not imply AAMLAD submission, acceptance, publication, or approval by every author.
 The final author composition and Meteor anonymity/upload requirements are separate tasks.
 

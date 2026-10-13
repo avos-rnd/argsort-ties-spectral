@@ -1,5 +1,9 @@
 # Position-based ranking can distort component selection despite null recalibration
 
+> **Для команды подачи:** начните с [SUBMISSION_HANDOFF.md](SUBMISSION_HANDOFF.md).
+> Там указаны закреплённый приватный релиз, файлы для Meteor, проверка хешей и три
+> оставшиеся задачи команды. [Метаданные для формы](submission/METADATA.txt) доступны в репозитории.
+
 > **Current conference draft (13 October 2026):** the separate AAMLAD-2026 LNCS adaptation is
 > [`manuscript_aamlad/main.pdf`](manuscript_aamlad/main.pdf), based on the latest `journal-brm`
 > results R36–R39. The revised presentation foregrounds rank preprocessing, representation
@@ -9,11 +13,13 @@
 > Earlier workshop and BRM manuscripts below are preserved as prior versions.
 
 The repository is private at [avos-rnd/argsort-ties-spectral](https://github.com/avos-rnd/argsort-ties-spectral).
-The prepared private release `aamlad-2026-review-20261013` pairs a source snapshot with the
-current PDF and a complete reviewer archive; its assets and checksums are described in
+The uploaded private [release `aamlad-2026-review-20261013`](https://github.com/avos-rnd/argsort-ties-spectral/releases/tag/aamlad-2026-review-20261013)
+pairs frozen source commit `2d199b73160a939596dec75f59f81f45ec505700` with the current PDF
+and a complete reviewer archive; its five assets and checksums are described in
 [`docs/GITHUB_RELEASE.md`](docs/GITHUB_RELEASE.md). The reviewer archive includes retained
 full run records that are not all stored in Git. It can be supplied separately to reviewers.
 No permanent public archive or completed AAMLAD submission is claimed.
+`main` can advance for documentation while that release remains pinned to its source snapshot.
 
 The vectorised ranking one-liner taught by tutorials is **exactly correct on continuous data**
 and **silently destructive on tied data**: binary flags, Likert scales, rounded measurements.

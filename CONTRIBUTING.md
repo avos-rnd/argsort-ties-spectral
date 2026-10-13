@@ -67,7 +67,7 @@ that pins one is a platform detector rather than a test.
 
 The owner requested anonymous manuscripts while the author composition is finalized.
 Please do not add author names, affiliations, funding acknowledgements or institutional
-identifiers without the owner's direction. The repository and planned release remain private;
+identifiers without the owner's direction. The repository and uploaded release remain private;
 this instruction does not assert an active NeurIPS review or an AAMLAD anonymity policy.
 
 ## Licence

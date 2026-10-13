@@ -1,5 +1,10 @@
 # AAMLAD-2026 manuscript package
 
+For the submission team, start with [`../SUBMISSION_HANDOFF.md`](../SUBMISSION_HANDOFF.md)
+and [`../submission/METADATA.txt`](../submission/METADATA.txt). The uploaded private release
+`aamlad-2026-review-20261013` is frozen at `2d199b73160a939596dec75f59f81f45ec505700`;
+later documentation commits on `main` do not change its manuscript or artifact assets.
+
 This is a separate conference adaptation of `journal-brm` at `9f291a1`, prepared on
 13 October 2026 and revised the same day after a venue-fit assessment. The title and
 opening now foreground representation construction and component selection despite null
@@ -36,8 +41,9 @@ a six-page minimum. It does not state a hard maximum. This package uses a conser
 The draft is anonymous by user instruction; the public
 CFP did not establish an anonymity rule, so final metadata must follow the submission system
 or the chairs' guidance.
-The source bundle is locally reviewable; it has not been uploaded, published, or submitted.
-A permanent public archive remains outstanding. The private snapshot/release asset plan is
+The source bundle and five release assets have been uploaded to the private GitHub release.
+Nothing has been submitted to Meteor in this preparation. A permanent public archive remains
+outstanding. The private snapshot/release assets are
 documented in [`../docs/GITHUB_RELEASE.md`](../docs/GITHUB_RELEASE.md); a private release
 requires GitHub access and does not replace providing the reviewer archive separately.
 
