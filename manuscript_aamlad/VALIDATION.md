@@ -1,27 +1,36 @@
-# Local validation, 13 October 2026
+# Local validation after the presentation revision, 13 October 2026
 
-- Both anonymous builds completed with pdflatex/BibTeX. Each PDF contains 14 pages,
-  including the references, using the supplied Springer LNCS class and bibliography style.
-- No undefined citations/references or overfull boxes remain in either final log.
-  One underfull vertical box and an amsmath warning about the class's vector accent remain;
-  they do not indicate missing content or clipped text in the inspected pages.
-- All 14 pages of the candidate PDF were rendered and inspected by the independent QA
-  agent. Detailed inspection included pages 1, 6, 8, 9, and 11; the authoring agent also
-  inspected final pages 1, 9, and 11 after correcting the parallel-analysis figure caption.
-- Principal null, R37/R38 power, Big Five decomposition, and WSS claims were checked against
-  existing stored CSV summaries. The new paper distinguishes observational registry data
-  from dispatch interventions, finite-permutation error control from power, and real-data
-  component differences from unknown ground-truth factor counts.
-- The 44 copied summary/provenance files passed SHA-256 verification. No summaries were
-  edited. Complete raw spectra and executed notebooks are retained in the umbrella project
-  but are not included in this evidence subset.
+- Both anonymous builds completed with pdflatex/BibTeX. Each PDF contains 15 pages,
+  including references, using the supplied Springer LNCS class and bibliography style.
+  No font size or page geometry was changed to meet the page target.
+- Neither final log contains undefined citations/references or overfull boxes. Two
+  underfull vertical boxes, one underfull table-text box, and the existing amsmath vector
+  accent warning remain. Visual inspection shows no clipped, overlapping, or missing content.
+- All 15 pages of the final candidate PDF were rendered at a 1200-pixel page height and
+  inspected. The code, practical table, mathematical displays, figure labels, bibliography,
+  headers and page numbers are legible and contained within the LNCS text area.
+- A read-only cross-review by the authoring agent for the companion paper found no new
+  scientific overclaim. Its precision suggestions were applied: PCA directions come from
+  the eigendecomposition; the version-specific bound is a sorting partition bound; unstable
+  tie displacement need not be monotone in row index.
+- Static comparison with the previous AAMLAD source at `6ff8c1c` preserved all seven exact
+  equation/align blocks, the multiset of 500 numeric tokens in the scientific body from
+  Ranking Rules through the dispatch results, and all 18 citation occurrences. Only the
+  order and explanatory presentation changed. The two figure captions now state their
+  central findings while preserving experimental sizes and design qualifiers.
+- The earlier principal null, R37/R38 power, Big Five decomposition, and WSS source checks
+  remain applicable. Own-null calibration, positive same-sign power cases, mixed-sign
+  losses, unknown real-data factor counts, and causal-dispatch limits remain explicit.
+- All 44 copied summary/provenance files passed SHA-256 verification after editing.
+  No evidence values or figures were changed. The small `evidence/` directory remains a
+  summary subset; a separate supplemental archive adds retained full revision run records,
+  raw spectra and executed notebooks. No permanent public archive is claimed.
 - Previous manuscript-author names and affiliation are absent from the new TeX and PDF.
   Both builds show Anonymous Authors, as requested after the author-group change.
-- This validation used file reading, static inspection, copying/hashing, and document
+- This validation used file reading, static text comparison, hashing and document
   compilation/rendering only. No scientific simulation, pytest run, or new local numerical
   experiment was performed.
 
 Before submission, the final author group must review and approve the manuscript,
 confirm its interests statement, and supply any required names/contact/funding metadata
-to the submission system. The archive link, complete raw-run deposit, and final venue
-metadata remain packaging tasks; the paper states the current evidence limitation.
+to the submission system. Exact submission-system requirements remain to be checked.

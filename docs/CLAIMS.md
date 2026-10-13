@@ -1,5 +1,11 @@
 # What is claimed, at what strength
 
+The current AAMLAD-2026 version is `manuscript_aamlad/main.tex`. It foregrounds representation
+construction, calibrated power and component selection, and the two questionnaires, then uses
+processor-dispatch interventions to explain differences in magnitude. It evaluates neither
+downstream prediction nor a new learning algorithm. The source/evidence package is local;
+the manuscript states what is available and what is outside its summary evidence subset.
+
 ## Reproducible to the last reported digit on every platform tested
 
 *Scope of the word "bitwise":* what agrees bitwise are the realized **levels**, which are counts.
@@ -14,8 +20,9 @@ moves no reported rate.
   between w = 256 and w = 257, measured on deterministic inputs with no randomness. This
   diagnostic is version-dependent: the AVX2 i5-12600KF run on NumPy 2.5.2 remains at 1.000,
   while the injected-trend discontinuity underlying the paper's boundary claim remains.
-* Both fixes: midranks and randomised tie-breaking hold the nominal level, and their numbers
-  agree bitwise across architectures and library versions.
+* Midranks and independent randomised tie-breaking hold the nominal level in the original scans,
+  and their rejection counts agree bitwise across architectures and library versions. Only
+  midranks compute the usual Spearman statistic; randomised ranks attenuate correlations.
 * The entire deterministic `ordinal` curve — including the values 0.838 at L = 4 and 0.0243 at
   L = 8 — identical across platforms *and* across NumPy/SciPy versions.
 

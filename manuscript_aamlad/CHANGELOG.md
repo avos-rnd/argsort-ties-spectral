@@ -1,5 +1,26 @@
 # Changes from journal-brm @9f291a1
 
+## Presentation revision after the AAMLAD fit assessment, 13 October 2026
+
+- Retitled the paper around rank-based component selection after null recalibration.
+  Rewrote the abstract and introduction around ranking, representation construction,
+  and component decisions. The absence of downstream predictive evaluation stays explicit.
+- Placed the controlled processor-dispatch explanation after power, parallel analysis,
+  and both questionnaires. The experimental designs, exact equations, numerical result
+  paragraphs, positive power cases, and causal-attribution limitations were preserved.
+- Added a complete-data, nonconstant-column example using
+  `scipy.stats.rankdata(X, axis=0, method='average')`, and a compact table of null,
+  order-reversing item-recoding, and joint-row-reordering checks. Missing-value and
+  constant-feature policies, unknown true factor counts, and discrete-data caveats remain.
+- Updated availability for the separate supplemental source archive with retained revision
+  records, raw spectra, executed cloud notebooks, source mapping and hashes. The small
+  `evidence/` directory remains byte-identical; no permanent public archive is claimed.
+- Updated the repository README and claims notes, including retiring broad claims that
+  no threshold adjustment can restore the level, and distinguishing midranks from the
+  attenuated randomized statistic. No scientific computation or test execution was added.
+
+## Initial conference adaptation
+
 - Reorganized the 39-page APA draft into a compact LNCS article about reliable rank
   preprocessing, PCA/component selection, and two real questionnaire applications.
   No downstream classifier or predictive performance claim was added.

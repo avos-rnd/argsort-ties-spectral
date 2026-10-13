@@ -1,8 +1,10 @@
-# `argsort(argsort(x))` on tied data breaks spectral tests — differently on every machine
+# Position-based ranking can distort component selection despite null recalibration
 
 > **Current conference draft (13 October 2026):** the separate AAMLAD-2026 LNCS adaptation is
 > [`manuscript_aamlad/main.pdf`](manuscript_aamlad/main.pdf), based on the latest `journal-brm`
-> results R36–R39. Its source, anonymous alternate, summary evidence, and remaining submission
+> results R36–R39. The revised presentation foregrounds rank preprocessing, representation
+> construction, sign-dependent power, and component selection on two questionnaires; processor
+> dispatch explains differences in magnitude. Its source, anonymous alternate, summary evidence, and remaining submission
 > metadata are described in [`manuscript_aamlad/README.md`](manuscript_aamlad/README.md).
 > Earlier workshop and BRM manuscripts below are preserved as prior versions.
 
@@ -14,12 +16,25 @@ ranks = np.argsort(np.argsort(x))     # correct on continuous data, dangerous on
 ranks = scipy.stats.rankdata(x)       # midranks: the one-line fix
 ```
 
+For a complete, finite observations-by-features matrix with nonconstant columns, use
+`scipy.stats.rankdata(X, axis=0, method='average')` before correlation. Handle missing values
+and constant columns with an explicit policy. Average ranks compute the intended Spearman
+statistic; independent random tie-breaking avoids a shared positional component but attenuates
+correlations and does not compute that statistic.
+
+The later R37–R39 experiments establish a separate point: recalibration with the same ranking
+rule restores Type I error control, but may leave severe power and component-selection losses.
+Same-sign designs can also show power gains. In mixed-sign binary simulations the recalibrated
+idiom rejected 0.4–3.3% of samples where midranks reached 99.7%; parallel analysis recovered
+the true factor count in at most 1.3% of the corresponding samples. Real-data counts are
+pipeline differences, not errors against a known true count. No downstream prediction was evaluated.
+
 | Pure noise, nominal level **0.01** | `argsort` idiom | `pandas rank(method='first')` | midranks |
 |---|---|---|---|
 | binary (*L* = 2) | **1.000** (x86) / 0.645 (ARM) | **1.000** (both architectures) | 0.0100 |
 | 4 levels | 0.095 (x86) / 0.015 (ARM) | **0.838** (both architectures) | 0.0097 |
 | 8 levels | 0.0105 | **0.0243** (≈ +20 SE) | 0.0099 |
-| real 5-point Likert, permutation null | 0.0425 (x86) / 0.0165 (ARM) | — | 0.0105 |
+| real 5-point Likert, permutation null | 0.0425 (x86) / 0.0165 (ARM) | 0.985 | 0.0105 |
 
 20 000 replicates per cell (2 000 permutations for the Likert row).
 
@@ -29,7 +44,7 @@ ranks = scipy.stats.rankdata(x)       # midranks: the one-line fix
 
 <p align="center"><sub>
 The whole paper in one plot. Horizontal axis: how coarse the data are. Vertical: the realized
-false-alarm rate against a nominal 0.01. The two fixes (green) sit on the nominal line at every
+false-alarm rate against a nominal 0.01. Midranks and independent random tie-breaking (green) sit on the nominal line at every
 coarseness and give <b>identical rejection counts across architectures</b>. The idiom (red / blue) fails, and fails
 by a different amount on each machine. The <b>documented</b> variant (gold) fails
 <b>hardest and furthest</b> — and identically everywhere, which is the uncomfortable part.
@@ -64,10 +79,10 @@ eigenvalue of the correlation matrix — then fires on pure noise.
    column 3 ties → broken in position order  ─┘   index trend → a spike in the spectrum
 ```
 
-**This is not a miscalibrated threshold.** On binary noise the idiom drives the mean
+**Ranking changes the statistic as well as its null reference.** On binary noise the idiom drives the mean
 λ<sub>max</sub> to **9.53** at *K* = 40 against a threshold of 2.15; midranks on the same data
-give 1.97. No threshold placed anywhere in a correct null distribution rescues a statistic whose
-null mean has quadrupled.
+give 1.97. Recalibrating against the idiom's own null controls false alarms, but does not restore
+the midrank statistic, its invariances, or its component-selection behavior.
 
 **And order-preservation is not the mechanism, only its extreme case.** On ARM, where no SIMD
 `argsort` is dispatched at all and tie-break stability sits at chance level (≈ 3/*w*), the test
@@ -80,7 +95,7 @@ same in every column*.
 flowchart LR
     A["Tied data<br/>w × K"] --> B{"How are<br/>ties broken?"}
     B -->|"argsort(argsort(x))<br/>unspecified"| C["shared index trend<br/>t ≈ 1/L"]
-    B -->|"rank(method='first')<br/>specified, by position"| C2["shared index trend<br/>t = 1/L exactly"]
+    B -->|"rank(method='first')<br/>specified, by position"| C2["shared index trend<br/>t ≈ 1/L"]
     B -->|"rankdata — midranks"| D["no trend"]
     B -->|"jitter, then rank"| D
     C --> E["equicorrelation ρ = t²"]
@@ -105,7 +120,7 @@ parameter** (§5).
 | **Deterministic probe inputs** | the mechanism, with **no randomness at all** | all-zero array; alternating 1,0,1,0 | generated |
 | **Open Psychometrics Big Five** | external validity on real questionnaire data | ~19 000 respondents × 50 five-point items; we use *K* = 20, *w* = 200 | downloaded at run time; not redistributed |
 | **GitHub code search** | prevalence, for triage | 10 176 / 3 408 / 2 756 files (three queries, 2026-08-17) | [`data/GITHUB_RG/`](data/GITHUB_RG/) |
-| **Platform registry** | the sharpest claim — one row per run | 8 rows, 3 sort kernels, 2 architectures, 2 x86 vendors | [`data/platforms/`](data/platforms/) |
+| **Platform registry** | recorded sort paths; supplemented by one-host interventions | 9 rows, 3 sort kernels, 2 architectures, 2 x86 vendors | [`data/platforms/`](data/platforms/) |
 
 The Big Five null is built by **permutation**: permuting each column independently destroys the
 dependence between items while preserving their real, skewed margins. The null is therefore
@@ -122,7 +137,8 @@ Four ways to turn a column into ranks, differing **only** in what they do with t
 | **randomized** | jitter, then the idiom | …at random, restoring the exact permutation null (Putter 1955) |
 | **ordinal** | `rankdata(x, method='ordinal')` ≡ `pandas.rank(method='first')` ≡ `argsort(kind='stable')` | …strictly by position. Fully specified, fully deterministic |
 
-Two of these are fixes; two are not. **`ordinal` makes the decision specified rather than
+Midranks compute Spearman correlation. Randomized ranks remove the common positional component
+but attenuate correlations. **`ordinal` makes the decision specified rather than
 absent — which turns out not to help.**
 
 Each (*L*, variant) cell draws its own stream, so the four variants see statistically identical
@@ -296,9 +312,10 @@ On the Big Five corpus under a permutation null the idiom rejects **4.25 %** of 
 personality items is real, the idiom **deflates** the statistic instead: mean λ<sub>max</sub>
 6.01 against 6.28 for midranks.
 
-A defect that inflates the statistic under the null and attenuates it under the alternative is
-not a level shift. It is a two-sided corruption, and **no post-hoc threshold adjustment
-addresses both directions at once.**
+A ranking rule can inflate the null statistic and attenuate genuine dependence. **An own-null
+threshold restores the false-alarm rate, but leaves a different statistic.** R37–R39 measure
+the resulting sign-dependent power and component-selection behavior; neither loss nor gain
+is universal across designs.
 
 **The reversal is predicted, not just observed (revision, `tiespectra.decomp`).** The ranks of
 any full-permutation variant are midranks plus a displacement inside each tied group, and the
@@ -327,7 +344,7 @@ by a machine-dependent amount, and the deterministic <code>ordinal</code> path r
 windows. <b>(b)</b> On the unpermuted windows, where the dependence between personality items is
 real, every full-permutation variant sits <b>below</b> midranks, in the order fixed by the sign of
 the injection. <b>(c)</b> The idiom's deficit split exactly: attenuation, then the signed injection
-with the cross term, then the Rayleigh gap. No threshold adjustment fixes both directions at once.
+with the cross term, then the Rayleigh gap. Recalibration does not undo these changes to the statistic.
 </sub></p>
 
 *On ARM the Likert inflation (1.65 %) is not resolved at 2 000 permutations — the intervals
@@ -422,7 +439,7 @@ print((lmax_midranks(X) > thr).mean())   # ~0.01 on every platform — as promis
 ## Send us a platform row
 
 The claim *"the magnitude is determined by the SIMD kernel"* is only as strong as the set of
-kernels tested: eight runs, three sort paths, two architectures. Adding a machine is cheap — set
+kernels tested: nine runs, three sort paths, two architectures. Adding a machine is cheap — set
 `MODE = 'PROBE'`, run all (about two minutes), and one registry row is written with
 architecture, CPU model, the SIMD dispatch flags that actually took effect, library versions and
 the key numbers. Figure 5 reads every row in `data/platforms/`, so a new row appears without
