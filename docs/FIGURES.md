@@ -1,6 +1,25 @@
 # Which figure comes from which file
 
-Every figure in the manuscript is rendered by `figures/make_figures.py` from a CSV that is
+## Current AAMLAD figures
+
+The AAMLAD PDF uses stored vector PDFs in `manuscript_aamlad/figures/`, copied from the
+longer BRM draft. `figures/make_figures_brm.py` reads the existing R37–R39 summaries and
+writes to `manuscript_brm/figures/`; compilation uses the copied figures and runs no simulation.
+
+| AAMLAD figure | Stored file | Summary inputs |
+|---|---|---|
+| Recalibrated power | `fig8_power.pdf` | `data/R37_RECAL/`, `data/R38_ALIGN/` |
+| Parallel analysis | `fig9_pa.pdf` | `data/R39_PA/r39A_points.csv` and summary |
+| WSS-SF and Big Five counts | `fig10_real.pdf` | `data/R39_PA/r39B2_wss_real.csv`, `r39B_big5.csv` |
+
+The detailed claim/figure map is in
+[`../manuscript_aamlad/evidence/SOURCES.md`](../manuscript_aamlad/evidence/SOURCES.md).
+[AAMLAD_ARTIFACTS.md](AAMLAD_ARTIFACTS.md) identifies full retained run records in the
+complete reviewer archive. The following map describes the historical workshop figures.
+
+## Historical workshop figures
+
+Every figure in the historical workshop manuscript is rendered by `figures/make_figures.py` from a CSV that is
 already in `data/`. Nothing is re-simulated at figure time.
 
 ```bash

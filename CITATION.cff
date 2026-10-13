@@ -1,16 +1,17 @@
 cff-version: 1.2.0
 message: >-
   If you use this software, the measurements, or the platform registry, please
-  cite the accompanying manuscript. Author information is withheld while the
-  manuscript is under double-blind review and will be added on acceptance.
-title: "tiespectra: what argsort(argsort(x)) does to spectral tests on tied data"
+  cite the accompanying manuscript and identify the software snapshot. Author
+  information is withheld at the owner's request while the revised author
+  composition is finalized.
+title: "tiespectra: position-based ranking and rank-based component selection"
 abstract: >-
-  Measurement, mechanism and fix for a silent failure of the vectorised ranking
-  idiom argsort(argsort(x)) on tied data, including its localisation to a
-  hard-coded constant in NumPy's vendored SIMD sort and its dependence on the
-  host CPU's SIMD kernel.
-version: "1.0.0"
-date-released: "2026-08-23"
+  Exact mechanism and measured consequences of positional tie-breaking in rank
+  preprocessing, including calibrated power, component selection, two real
+  questionnaires and controlled processor-dispatch interventions. No downstream
+  predictive performance is claimed.
+version: "1.1.0"
+date-released: "2026-10-13"
 license: Apache-2.0
 type: software
 keywords:
@@ -21,14 +22,15 @@ keywords:
   - SIMD
   - numerical software
 authors:
-  - name: "Anonymous (double-blind review)"
+  - name: "Anonymous (author information withheld)"
 preferred-citation:
   type: article
-  title: "One Line of Ranking Code Breaks a Standard Statistical Test - Differently Across SIMD Kernels"
+  title: "Position-Based Tie-Breaking Distorts Rank-Based Component Selection Even After Recalibration"
   year: 2026
   notes: >-
-    Under review at a NeurIPS 2026 workshop. Anonymous during review; the venue
-    is named in docs/VENUE.md, which is not part of a public release while the
-    review is open.
+    AAMLAD-2026 submission draft prepared on 13 October 2026. This metadata
+    does not assert submission, acceptance or publication. The private
+    aamlad-2026-review-20261013 release identifies the source snapshot and
+    accompanying reviewer artifacts.
   authors:
-    - name: "Anonymous (double-blind review)"
+    - name: "Anonymous (author information withheld)"

@@ -7,15 +7,14 @@ tested.**
 
 The paper's sharpest claim is that the magnitude of the failure above array length 256 is a
 deterministic function of the host's SIMD sort kernel — bitwise reproducible within a kernel,
-about 25 standard errors apart between kernels. That claim is exactly as strong as the set of
-kernels behind it, which is currently three (AVX-512, AVX2, ARM-without-SIMD-argsort) across
-eight runs.
+about 25 standard errors apart between the recorded x86 paths. The current registry covers
+three paths (AVX-512, AVX2, scalar on Apple ARM) across nine runs. Same-host dispatch
+interventions extend the cross-machine comparisons; repeated ARM runs use one Apple host.
 
 Rows we would particularly like:
 
-* a **second flagged AVX-512** host — our AVX-512 evidence is one run with recorded CPU flags
-  plus one earlier run classified by its numbers (`data/TIES_AVX512_PRIOR/`);
-* **AMD Zen** of any generation — a different AVX2 implementation entirely;
+* further **AVX-512** hosts beyond the two already recorded;
+* further **AMD Zen** generations beyond the recorded EPYC 7B12 (Zen 2);
 * **ARM server** parts (Graviton, Ampere) as against Apple silicon;
 * anything where NumPy's vendored `x86-simd-sort` is **not** used: a conda build, a distribution
   package, an older NumPy, a `NPY_DISABLE_CPU_FEATURES` build.
@@ -27,6 +26,10 @@ git clone <this repository> && cd argsort-ties-spectral
 pip install -e ".[dev]"
 pytest                                    # seconds; confirms the package works here
 ```
+
+For the current AAMLAD source and complete reviewer archive, start with
+[`docs/REPRODUCING.md`](docs/REPRODUCING.md). The archive can be used without private GitHub
+access. Running new experiments is separate from inspecting its frozen records.
 
 Then open `notebooks/REPRODUCE_TIES.ipynb`, set `MODE = 'PROBE'`, and run all. That takes about
 two minutes and measures at full volume — a probe is a reduced *scope*, not a reduced *sample
@@ -62,9 +65,10 @@ that pins one is a platform detector rather than a test.
 
 ## Anonymity
 
-This work is under double-blind review. Please do not add author names, affiliations, funding
-acknowledgements or institutional identifiers to anything in this repository, and avoid
-attaching the repository to a public identity until review concludes.
+The owner requested anonymous manuscripts while the author composition is finalized.
+Please do not add author names, affiliations, funding acknowledgements or institutional
+identifiers without the owner's direction. The repository and planned release remain private;
+this instruction does not assert an active NeurIPS review or an AAMLAD anonymity policy.
 
 ## Licence
 

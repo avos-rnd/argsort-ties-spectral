@@ -37,11 +37,14 @@ The draft is anonymous by user instruction; the public
 CFP did not establish an anonymity rule, so final metadata must follow the submission system
 or the chairs' guidance.
 The source bundle is locally reviewable; it has not been uploaded, published, or submitted.
-A permanent public archive remains outstanding; the separate supplemental archive is local.
+A permanent public archive remains outstanding. The private snapshot/release asset plan is
+documented in [`../docs/GITHUB_RELEASE.md`](../docs/GITHUB_RELEASE.md); a private release
+requires GitHub access and does not replace providing the reviewer archive separately.
 
 The unchanged `evidence/` subset traces principal tables and figures to stored summaries;
 it is not itself the full raw-run archive. The separate supplemental source archive adds
 retained full revision records, including raw NPZ spectra and executed Colab notebooks,
-under `repository/full_runs/`, with an artifact map and hashes. It does not claim to retain
+under `repository/fullruns/`, with an artifact map and hashes. It does not claim to retain
 every pilot or attempted run. Reproducing processor-specific results needs the documented
-NumPy version and dispatch path; the public GitHub branch is an older version.
+NumPy version and dispatch path. The release manifest records the exact source commit;
+the repository and its release remain private.

@@ -25,9 +25,14 @@ with `R38_REF_R37_THR`, `R38_REF_R37_SUM`, and `R38_REF_R37_CAL` (the latter is 
 format string with `{w}` and `{L}`). These file paths change setup only; they do
 not change seeds, models, grids or statistical calculations.
 
-Compile the AAMLAD PDF with `make -C ../manuscript` from the extracted repository using stored figure PDFs.
+Compile the AAMLAD PDF with `make -C ../manuscript` from the extracted archive's `repository/`
+directory, or `make -C manuscript_aamlad` from a source checkout, using stored figure PDFs.
 The three AAMLAD figure sources are documented in AAMLAD_ARTIFACTS.md;
 `figures/make_figures.py` below redraws the earlier manuscript instead.
+
+The private GitHub snapshot and asset plan are described in [GITHUB_RELEASE.md](GITHUB_RELEASE.md).
+The complete reviewer archive adds retained run records beyond a Git clone; private GitHub
+credentials are not a prerequisite for a reviewer who receives the archive.
 
 Saved executed notebooks are records of the earlier experiments. A package
 manifest discloses any removal of embedded download archives or personal paths.

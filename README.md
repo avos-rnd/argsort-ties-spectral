@@ -8,6 +8,13 @@
 > metadata are described in [`manuscript_aamlad/README.md`](manuscript_aamlad/README.md).
 > Earlier workshop and BRM manuscripts below are preserved as prior versions.
 
+The repository is private at [avos-rnd/argsort-ties-spectral](https://github.com/avos-rnd/argsort-ties-spectral).
+The prepared private release `aamlad-2026-review-20261013` pairs a source snapshot with the
+current PDF and a complete reviewer archive; its assets and checksums are described in
+[`docs/GITHUB_RELEASE.md`](docs/GITHUB_RELEASE.md). The reviewer archive includes retained
+full run records that are not all stored in Git. It can be supplied separately to reviewers.
+No permanent public archive or completed AAMLAD submission is claimed.
+
 The vectorised ranking one-liner taught by tutorials is **exactly correct on continuous data**
 and **silently destructive on tied data**: binary flags, Likert scales, rounded measurements.
 
@@ -29,32 +36,35 @@ idiom rejected 0.4–3.3% of samples where midranks reached 99.7%; parallel anal
 the true factor count in at most 1.3% of the corresponding samples. Real-data counts are
 pipeline differences, not errors against a known true count. No downstream prediction was evaluated.
 
-| Pure noise, nominal level **0.01** | `argsort` idiom | `pandas rank(method='first')` | midranks |
+| Original null scans, nominal **0.01** | `argsort` idiom | `pandas rank(method='first')` | midranks |
 |---|---|---|---|
 | binary (*L* = 2) | **1.000** (x86) / 0.645 (ARM) | **1.000** (both architectures) | 0.0100 |
 | 4 levels | 0.095 (x86) / 0.015 (ARM) | **0.838** (both architectures) | 0.0097 |
 | 8 levels | 0.0105 | **0.0243** (≈ +20 SE) | 0.0099 |
 | real 5-point Likert, permutation null | 0.0425 (x86) / 0.0165 (ARM) | 0.985 | 0.0105 |
 
-20 000 replicates per cell (2 000 permutations for the Likert row).
+Synthetic rows use *K* = 10, *w* = 200 and 20 000 replicates per cell; the x86 idiom is
+the recorded AVX-512 path. The Likert row uses 2 000 permutation-null windows.
 
 <p align="center">
   <img src="docs/img/fig1_levels.png" width="82%" alt="Realized level against the number of discrete levels, for four tie-breaking variants on two architectures">
 </p>
 
 <p align="center"><sub>
-The whole paper in one plot. Horizontal axis: how coarse the data are. Vertical: the realized
-false-alarm rate against a nominal 0.01. Midranks and independent random tie-breaking (green) sit on the nominal line at every
-coarseness and give <b>identical rejection counts across architectures</b>. The idiom (red / blue) fails, and fails
-by a different amount on each machine. The <b>documented</b> variant (gold) fails
+The original null scans in one plot. Horizontal axis: how coarse the data are. Vertical: the realized
+false-alarm rate against a nominal 0.01. Midranks and independent random tie-breaking (green)
+remain near nominal at every tested coarseness and give <b>identical rejection counts across
+recorded architectures</b>. The idiom (red / blue) changes the rate differently across recorded
+sort paths. The <b>documented</b> ordinal variant (gold) fails
 <b>hardest and furthest</b> — and identically everywhere, which is the uncomfortable part.
 </sub></p>
 
-> **Status.** The manuscript is complete and compiles ([`manuscript/main.pdf`](manuscript/main.pdf)).
-> The current notebook has been executed end-to-end in `PAPER` mode; the executed copy and its
-> artifacts are in [`data/TIES_AVX2_i5_12600KF/`](data/TIES_AVX2_i5_12600KF/). Start with
-> `pytest` (seconds), then
-> [`docs/RUNNING_EXPERIMENTS.md`](docs/RUNNING_EXPERIMENTS.md).
+> **Current version.** Read [`manuscript_aamlad/main.pdf`](manuscript_aamlad/main.pdf),
+> then [`docs/REPRODUCING.md`](docs/REPRODUCING.md) and
+> [`docs/AAMLAD_ARTIFACTS.md`](docs/AAMLAD_ARTIFACTS.md). The revised bootstrap was checked
+> statically; no scientific rerun was performed during the October preparation.
+> [`manuscript/main.pdf`](manuscript/main.pdf) and the executed baseline notebook in
+> [`data/TIES_AVX2_i5_12600KF/`](data/TIES_AVX2_i5_12600KF/) are historical versions.
 
 ---
 
@@ -171,7 +181,7 @@ number. Confirmed on deterministic inputs with no randomness at all:
 
 | *w* | injected trend (the invariant) | realized level |
 |---|---|---|
-| 255 | +0.377 | 1.0000 |
+| 255 | +0.377 | — (not measured) |
 | **256** | **+0.369** | **1.0000** |
 | **257** | **−0.015** | **0.1354** or **0.2311**, by host |
 | 400 | −0.004 | — |
@@ -215,9 +225,9 @@ identical OS and NumPy. After recording the CPU's SIMD flags:
 
 | Sort path | Runs | FPR at *w* = 257 |
 |---|---|---|
-| AVX-512 (`avx512f = True`) | 1 flagged + 1 earlier, unflagged | **0.13545** |
-| AVX2 (`avx512f = False`) | 3, incl. a consumer i5-12600KF on NumPy 2.5.2 | **0.23110**, to the last reported digit |
-| ARM / no SIMD argsort | 2 | **0.73910**, to the last reported digit |
+| AVX-512 (`avx512f = True`) | 2 flagged hosts; an earlier unflagged probe also agrees | **0.13545** |
+| AVX2 (`avx512f = False`) | 4 runs, including AMD EPYC and an i5-12600KF on NumPy 2.5.2 | **0.23110**, to the last reported digit |
+| ARM / no SIMD argsort | 3 runs on the same Apple M1 Pro | **0.73910**, to the last reported digit |
 
 Two regimes about **25 standard errors apart**, on identical code, data and seeds, indexed by a
 hardware coordinate no conventional environment record captures. The ARM rows are the **negative
@@ -225,25 +235,26 @@ control**: no discontinuity at 256/257 at all (0.7388 vs 0.7391), because no ven
 `argsort` is dispatched there. The jump appears exactly where the kernel switches and nowhere
 else.
 
-Read honestly, this grouping is *observational*: one AVX-512 label and one AVX2 label are
-inferred from matching output rather than from a recorded flag, and no machine has both an
-AVX-512 and an AVX2 path to compare on. That is why the next result matters.
+Cross-machine grouping is observational; the early unflagged AVX-512 probe and one AVX2
+label are inferred from matching output. The later R36 intervention switches one AVX-512
+host to AVX2 and then scalar dispatch with unchanged inputs, extending the earlier i5
+vector-to-scalar comparison. See the current [claim boundaries](docs/CLAIMS.md).
 
 <p align="center">
   <img src="docs/img/fig5_platforms.png" width="84%" alt="The same measured quantity across eight recorded runs, grouped by sort path">
 </p>
 
 <p align="center"><sub>
-The same quantity, eight runs. Read it by blocks: within one sort path the number repeats to the
+This historical plot contains eight registry rows. The current registry adds the ninth R36
+AVX-512 probe. Read it by blocks: within one sort path the number repeats to the
 last reported digit; between paths it moves by about 25 standard errors. The grey bar is the run
 that predates the platform registry and carries no CPU flags — exactly the gap the registry
 closed.
 </sub></p>
 
-*Honest caveat:* the AVX-512 evidence rests on one flagged run plus one earlier session
-classified as AVX-512 **by its numbers, not by a flag** — its probe tables are shipped as
-[`data/TIES_AVX512_PRIOR/`](data/TIES_AVX512_PRIOR/) and a test enforces the agreement. A second
-flagged AVX-512 row is the single most useful thing an outside reader can send.
+The early probe in [`data/TIES_AVX512_PRIOR/`](data/TIES_AVX512_PRIOR/) is classified
+**by its numbers, not by a flag**. Two later flagged hosts agree on the recorded path;
+ARM replication is still limited to repeated runs on one Apple machine.
 
 ### 5.3 One host, one switch: the difference reproduced on demand
 
@@ -361,18 +372,20 @@ re-execution as verification cannot see this class of defect at all.
 are all recorded and all insufficient. The coordinate that matters here is the CPU's SIMD
 dispatch, which nothing in a standard provenance record captures.
 
-**The prevalence is not small.** A GitHub code search on 2026-08-17 found **10 176** Python
+**The code pattern is common.** A GitHub code search on 2026-08-17 found **10 176** Python
 files containing `np.argsort(np.argsort(`, **3 408** containing `.argsort().argsort()`, and
-**2 756** containing `rank(method='first')`. Most of those uses are on continuous data and are
-perfectly correct — which is precisely why the defect survives.
+**2 756** containing `rank(method='first')`. These overlapping pattern counts do not establish
+how many uses encounter ties, how many analyses are affected, or the extent of scientific harm.
 
 **The audit is one question, the fix is one line.** *What does this ranking call do on ties?* —
-then `scipy.stats.rankdata` (midranks by default), or explicit randomised tie-breaking, which
-restores the exact permutation null.
+then `scipy.stats.rankdata` with average ranks and the intended column axis. Independent
+random tie-breaking avoids a common positional component, but changes the statistic through
+attenuation and is not a substitute for the intended Spearman correlation.
 
 **A cheap generic defence for any null-hypothesis pipeline:** run it once on degenerate inputs —
-pure noise, then pure noise coarsened to a few levels — and check that nothing fires. That
-single check costs seconds and catches this entire failure class.
+pure noise, then pure noise coarsened to a few levels — and compare the observed false-alarm
+rate with the stated nominal rate using enough samples to resolve it. A calibrated null
+alone can leave power and representation failures, so also check row-order and recoding invariances.
 
 ---
 
@@ -380,11 +393,14 @@ single check costs seconds and catches this entire failure class.
 
 | Path | What it is |
 |---|---|
-| [`manuscript/`](manuscript/) | The paper (`main.tex`, `main.pdf`), bibliography, figures |
+| [`manuscript_aamlad/`](manuscript_aamlad/) | Current anonymous AAMLAD PDF, LNCS source, summary evidence and validation |
+| [`manuscript/`](manuscript/) | Historical NeurIPS workshop source and PDF |
+| [`manuscript_brm/`](manuscript_brm/) | Preserved longer BRM draft with the revision experiments |
 | [`src/tiespectra/`](src/tiespectra/) | The package: the four variants, the sort probe, the experiments, the spiked model — numpy-style docstrings throughout |
 | [`notebooks/`](notebooks/) | Full reproduction as a regression test; also a 2-minute `PROBE` mode for adding a machine |
-| [`data/`](data/) | Eight runs across three sort paths (`TIES_X86_3` and `TIES_ARM_3` are the revision runs and carry the decomposition tables), the single-host SIMD intervention, the earlier AVX-512 probe tables, the platform registry |
-| [`figures/make_figures.py`](figures/make_figures.py) | Renders every manuscript figure from the CSVs in `data/` |
+| [`data/`](data/) | Nine registry runs, baseline/R28 tables, R36 dispatch interventions and R37–R39 revision summaries; complete retained runs are supplied in release artifacts |
+| [`figures/make_figures.py`](figures/make_figures.py) | Renders historical workshop figures from stored CSVs |
+| [`figures/make_figures_brm.py`](figures/make_figures_brm.py) | Renders the existing R37–R39 figures reused by AAMLAD, from stored summaries |
 | [`tests/`](tests/) | `pytest` suite: contracts and directions, **never magnitudes** — those are platform-dependent |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to send a platform row, which is the ask |
 
@@ -392,7 +408,9 @@ single check costs seconds and catches this entire failure class.
 
 | Document | What it answers |
 |---|---|
-| [`docs/RUNNING_EXPERIMENTS.md`](docs/RUNNING_EXPERIMENTS.md) | **Start here to run anything.** The runs, the SIMD intervention, the traps, what to send back |
+| [`docs/AAMLAD_ARTIFACTS.md`](docs/AAMLAD_ARTIFACTS.md) | Current complete reviewer archive, accepted run records and sanitization |
+| [`docs/GITHUB_RELEASE.md`](docs/GITHUB_RELEASE.md) | Private snapshot release, assets and verification |
+| [`docs/RUNNING_EXPERIMENTS.md`](docs/RUNNING_EXPERIMENTS.md) | Historical baseline run operations, the SIMD intervention and delivery traps |
 | [`docs/REPRODUCING.md`](docs/REPRODUCING.md) | What can be reproduced independently, and at what cost |
 | [`docs/DATA.md`](docs/DATA.md) | Every artifact: which file, what its columns mean, which kernel produced it |
 | [`docs/CLAIMS.md`](docs/CLAIMS.md) | What is claimed bitwise, what only with a platform label, what is not claimed |
@@ -445,22 +463,24 @@ architecture, CPU model, the SIMD dispatch flags that actually took effect, libr
 the key numbers. Figure 5 reads every row in `data/platforms/`, so a new row appears without
 touching any code.
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) says which kernels would help most: a second flagged
-AVX-512 host, AMD Zen, an ARM server part, or any build where the vendored sort is absent.
+[`CONTRIBUTING.md`](CONTRIBUTING.md) describes useful extensions: independent ARM server
+hosts, further CPU generations or builds where the vendored sort is absent.
 
 ## What is claimed, and what is not
 
-**Claimed, reproducible to the last reported digit everywhere tested:** the failure class; the
-entire bitonic regime at *w* ≤ 256; the one-element collapse of the injected trend at 257; both
-fixes; the whole deterministic `ordinal` curve, across platforms *and* library versions.
+**Recorded agreement:** midrank and ordinal rejection counts agree across the recorded
+architectures and versions. Randomized-rank counts agree in the original null scans,
+with the real-data jitter collision qualified below. Null failures and the 256/257
+behavior are measurements on the named geometries, versions and sort paths; they are
+not assertions about every array length or future NumPy release.
 
-**Claimed causally, from an intervention on one host:** that the sort path, not the architecture,
-sets the magnitude for the vector-to-scalar transition. Eleven quantities, exact float equality
-against a different machine, with a placebo arm that moves none of them.
+**Controlled interventions:** on an AVX-512 host, switching NumPy dispatch to AVX2 reproduces
+the three distinguishing quantities; switching to scalar reproduces all eleven. The earlier
+i5 intervention supplies a vector-to-scalar comparison and a placebo arm. The switch changes
+NumPy dispatch as a whole; attribution within it to sorting rests on deterministic probes.
 
-**Claimed only observationally, with a platform label:** the AVX-512 against AVX2 split. One
-label in each x86 group is inferred from matching output, and no available machine has both
-paths.
+**Cross-machine limits:** the registry is observational, an early AVX2 label and the earlier
+AVX-512 probe lack recorded flags, and all three ARM runs use the same Apple host.
 
 **Version-dependent, and labelled as such:** tie-break stability on a fully tied array. It
 collapsed at *w* = 257 on NumPy 2.0.2 and does not on 2.5.2, while the realized level is
@@ -495,17 +515,20 @@ within a single library version.
 
 ## Companion repository
 
-`correlation-eigenvalue-calibration` contains the calibrated threshold used here: a closed-form
-replacement for Monte-Carlo calibration of the same spectral test, and the reason the level is
-nominal in the tie-free case. The two repositories are independent — each reproduces its own
-paper from a single clone. What they share is **copied rather than imported**: the Tracy–Widom
+`correlation-eigenvalue-calibration` contains the empirical correction used for the original
+eigenvalue scans. Midrank controls check its realized level on those designs; it is not a
+universal calibration for all geometries or tied margins. The later own-null recalibration
+and parallel analysis use independent references. The two packages are independent; their
+complete reviewer archives add full run records beyond a Git clone. Shared code is
+**copied rather than imported**: the Tracy–Widom
 law, the metrics and claim-registry helpers, Johnstone's constants, and the constant 3.581
 (`C_CALIBRATED` here, `C_PAPER` there — the same number).
 
 ## Citing
 
-See [`CITATION.cff`](CITATION.cff). The manuscript is under double-blind review; author
-information will be added on acceptance.
+See [`CITATION.cff`](CITATION.cff) for the current software and AAMLAD manuscript titles.
+Author information remains withheld at the owner's request while the revised author
+composition is finalized; no active NeurIPS review or completed AAMLAD submission is asserted.
 
 ## License
 

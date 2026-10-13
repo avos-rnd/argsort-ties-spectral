@@ -1,10 +1,15 @@
 # Running the experiments
 
+This document retains the historical baseline operations. For the current AAMLAD archive,
+R28/R36–R39 source inputs and notebook setup, start with [REPRODUCING.md](REPRODUCING.md)
+and [AAMLAD_ARTIFACTS.md](AAMLAD_ARTIFACTS.md). The October bootstrap edits were checked
+statically; the old execution record is not evidence that the revised setup was rerun.
+
 Operational instructions for whoever executes the runs. [`REPRODUCING.md`](REPRODUCING.md) says
 *what* can be reproduced; this document says *how*, in order, with the traps that have actually
 bitten us.
 
-> **Reference execution.** The current notebook has been executed end-to-end in `PAPER` mode on
+> **Historical reference execution.** The baseline notebook was executed end-to-end in `PAPER` mode on
 > an AVX2 host. Its executed copy, manifest, logs and generated tables are stored in
 > `data/TIES_AVX2_i5_12600KF/`. A new platform is still a new experimental condition: keep the
 > real seeds and retain its platform registry row.
@@ -169,17 +174,17 @@ stalls the run silently.
 
 ### Getting the repository onto the VM
 
-This repository is hosted at `github.com/<ORG>/argsort-ties-spectral` and is **private**, so a
-bare `git clone` from a fresh Colab machine will not work. The real value of `<ORG>` is
-deliberately not written down anywhere in this repository, because the hosting organisation is an
-identity link; substitute the address you already know. For the same reason `REPO_URL` in cell 1
-is left as a deliberate placeholder (`OWNER`), so that nothing inside the artifact names an owner.
+The repository is private at
+[avos-rnd/argsort-ties-spectral](https://github.com/avos-rnd/argsort-ties-spectral).
+For reviewer setup, extract the complete archive and use its local `repository/` directory;
+private GitHub access is not required. The current notebook finds that local source, or uses
+an explicit `RCCADS_REPO_ROOT`. Optional `RCCADS_REPO_URL` and `RCCADS_REPO_REF` request an
+authenticated clone through the user's existing Git setup, without embedding credentials
+in a notebook cell or URL. See [REPRODUCING.md](REPRODUCING.md).
 
-Either set `REPO_URL` to `https://<token>@github.com/<ORG>/argsort-ties-spectral.git` with a
-token that can read the organisation --- which puts a credential in a notebook cell, so do not
-save the notebook afterwards --- or upload a zip, which is what we recommend. The bootstrap cell
-is in the companion repository's `RUNNING_EXPERIMENTS.md`; use it with
-`NAME = 'argsort-ties-spectral'`.
+Earlier execution records retain the deliberate `OWNER` placeholder and original Colab
+bootstrap. Those historical records are preserved; the current source bootstrap has no
+default owner or private-clone assumption.
 
 ---
 
