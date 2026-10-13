@@ -1,26 +1,28 @@
 # -*- coding: utf-8 -*-
 """The spectral threshold that the tie-breaking failure is measured against.
 
-This paper is not about the threshold -- it is about what a ranking idiom does
-to the data before the threshold is ever applied.  A threshold is nevertheless
-needed to express the damage in the only unit practitioners care about: the
-realised false-positive rate at a stated nominal level.
+The paper examines how positional tie-breaking changes the correlation matrix
+used for representation construction and component selection. This threshold
+expresses the original scans as false-positive rates at a stated nominal level;
+the exact rank decomposition and invariance checks do not require it.
 
 The threshold used here is the calibrated one from the companion paper,
 
 .. math:: n_{\\mathrm{eff}} = w\\left(1 + \\frac{c}{K}\\right), \\quad c = 3.581,
 
-substituted into Johnstone's centering and scaling.  Two remarks keep this
-honest:
+substituted into Johnstone's centering and scaling. Its scope is explicit:
 
-* Nothing in the tie results depends on which calibrated threshold is used.
-  With midranks the level sits at nominal; with the idiom on binary data the
-  mean :math:`\\lambda_{\\max}` reaches 9.5 against thresholds near 2.2, so the
-  failure is threshold-independent by a factor of four.  The calibrated
-  threshold is used because an uncalibrated one would confound this paper's
-  effect with the companion paper's defect.
-* The constant is imported as a number, not as a dependency: this repository
-  does not import the companion package.
+* The original scans use adjacent midrank controls to check the realized level
+  on each tested design. Rates depend on the chosen threshold; the measured
+  control does not establish calibration for every discrete margin.
+* Recalibrating each ranking on its own null can restore Type I error control,
+  but does not restore the intended midrank statistic or its invariances.
+  The later experiments measure sign-dependent power gains and losses, and
+  component-selection failures, after this recalibration.
+* The empirical and permutation recalibration experiments and parallel analysis
+  use their own references, independently of the companion constant.
+* The constant is recorded locally as a number, not re-fitted here; this
+  repository does not import the companion package.
 
 References
 ----------
@@ -34,8 +36,9 @@ import numpy as np
 
 __all__ = ["C_CALIBRATED", "mu_johnstone", "sigma_johnstone", "neff_threshold"]
 
-#: Calibration constant of the companion paper, used here only to place the
-#: threshold at its nominal level.  Recorded value, not re-fitted.
+#: Frozen empirical constant of the companion calibration, checked by midrank
+#: controls in the original scans. Own-null recalibration and parallel-analysis
+#: references do not use it. Recorded value, not re-fitted here.
 C_CALIBRATED = 3.581
 
 

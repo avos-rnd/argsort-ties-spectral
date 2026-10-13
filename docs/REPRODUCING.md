@@ -1,4 +1,59 @@
-# Reproducing the paper
+# Reproducing the AAMLAD paper
+
+For this version, use the self-contained reviewer archive and the current map in
+[AAMLAD_ARTIFACTS.md](AAMLAD_ARTIFACTS.md). Start from the extracted `repository/`
+directory; reviewers do not need access to the private GitHub repository.
+The archive adds the full R28/R36–R39 run records to the historical release.
+`../manuscript/evidence/SOURCES.md` in the extracted archive (`manuscript_aamlad/evidence/SOURCES.md` in the source checkout) maps the summaries used by the paper.
+The adaptation did not rerun these experiments.
+
+The source notebook bootstrap finds the nearest parent with `src/tiespectra`,
+uses that local source, and changes into the repository root so relative data
+paths work when Jupyter starts in `notebooks/`. From another runtime directory,
+set `RCCADS_REPO_ROOT` to the extracted `repository/` directory. Optional
+`RCCADS_REPO_URL` and `RCCADS_REPO_REF` settings request an explicit accessible
+clone; there is no default owner or private-clone assumption.
+
+`notebooks/REPRODUCE_TIES.ipynb` covers the baseline experiments and R28
+questionnaire decomposition. The same-host R36 intervention recipe is
+`tools/simd_intervention.py`; it creates fresh subprocesses and records live
+dispatch flags. `notebooks/RUN_R37_PAPER.ipynb`, `RUN_R38_PAPER.ipynb`, and
+`RUN_R39_PAPER.ipynb` cover recalibration, mixed-sign loadings, and parallel
+analysis. R38 defaults to saved R37 thresholds, summary and calibration arrays
+under `fullruns/R37_PAPER_COLAB/R37_all_PAPER_20260930_133645/`; override them
+with `R38_REF_R37_THR`, `R38_REF_R37_SUM`, and `R38_REF_R37_CAL` (the latter is a
+format string with `{w}` and `{L}`). These file paths change setup only; they do
+not change seeds, models, grids or statistical calculations.
+
+Compile the AAMLAD PDF with `make -C ../manuscript` from the extracted repository using stored figure PDFs.
+The three AAMLAD figure sources are documented in AAMLAD_ARTIFACTS.md;
+`figures/make_figures.py` below redraws the earlier manuscript instead.
+
+Saved executed notebooks are records of the earlier experiments. A package
+manifest discloses any removal of embedded download archives or personal paths.
+No claim is made that the revised bootstrap has been executed. ARM R28 has
+stored logs and per-window outputs but no surviving executed notebook in the
+project's archive. Public questionnaire inputs are fetched from the source URLs
+recorded in the manifests; the supplied raw spectra support the reported
+per-sample comparisons without fetching those inputs again.
+
+
+The local archive takes priority over optional clone settings. `RCCADS_REPO_REF`
+is a branch or tag passed to `git clone --branch` only when a fresh clone is
+needed. An invalid explicit `RCCADS_REPO_ROOT` fails clearly; an existing clone
+destination is not silently reused for a requested URL/ref. To reuse a reviewed
+checkout, point `RCCADS_REPO_ROOT` to it explicitly.
+
+
+The notebooks preserve the original Colab output configuration (`/content/results`).
+On another runtime, choose a writable `OUTPUT_DIR_OVERRIDE` or `RESULTS_ROOT` in
+the configuration cell before running. This setup change does not alter the
+scientific parameters; a staged merge must point to the stored part directories.
+
+## Historical baseline reproduction instructions
+
+The following commands and comparisons describe the earlier release. Use the
+AAMLAD paths and additional notebooks above for the current submission.
 
 ## 1. The figures and the PDF (seconds)
 
@@ -33,8 +88,9 @@ is *common to all columns*, not that it preserves order.
 
 ## 3. The full run
 
-Open `notebooks/REPRODUCE_TIES.ipynb`, set `REPO_URL` if you are on a fresh Colab session,
-choose `MODE`, run all.
+Open `notebooks/REPRODUCE_TIES.ipynb` from the extracted repository, choose `MODE`,
+and run all on the intended experimental platform. For a fresh Colab session,
+extract the reviewer archive first and set `RCCADS_REPO_ROOT` if needed.
 
 | MODE | Time | What it does |
 |---|---|---|

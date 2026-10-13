@@ -1,8 +1,32 @@
 # Data dictionary and provenance
 
-Every number in the manuscript comes from a file in [`../data/`](../data/). Because several
-claims of this paper are *about* reproducibility across machines, the run each number comes
-from matters as much as the number.
+For the AAMLAD manuscript, use [`AAMLAD_ARTIFACTS.md`](AAMLAD_ARTIFACTS.md) and
+`../manuscript/evidence/SOURCES.md` in the extracted archive (`manuscript_aamlad/evidence/SOURCES.md` in the source checkout) as the current source map. Stored summary
+evidence is in `../manuscript/evidence/` in the extracted archive; the complete reviewer archive also
+contains raw spectra, per-window tables, and executed records under `fullruns/`.
+The original private repository alone does not contain all those run records.
+The run each number comes from matters as much as the number, because several
+claims concern reproducibility across machines.
+
+The current version includes the R36 same-host SIMD intervention, R37
+recalibration, R38 mixed-sign loadings, and R39 parallel analysis on simulated
+and real data. The registry has nine stored runs, including the R36 AVX-512
+probe. R39's paired Big Five component-count comparisons require its raw
+`r39B_big5_w200.npz` and `r39B_big5_w400.npz`, rather than summary means alone.
+
+The R38 calibration arrays are byte-identical to R37 calibration arrays. A
+reviewer archive may store the R37 copies once and record R38 aliases in its
+source manifest. Such deduplication changes no numbers. Public questionnaire
+inputs are fetched by the source notebooks; manifests record their source URLs
+and SHA-256. The archive supplies saved derived spectra and tables, not a new
+redistribution of participant-level questionnaire files.
+
+## Historical release below
+
+The remaining dictionary describes the earlier release and keeps its original
+cross-platform comparisons. Where it says eight registry rows or one flagged
+AVX-512 session, that describes the earlier release; the current AAMLAD map
+above additionally includes R36–R39.
 
 ## Runs
 

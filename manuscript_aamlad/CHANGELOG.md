@@ -46,8 +46,8 @@
   the author group has changed. Both PDF builds are anonymous. No new author list,
   corresponding email/ORCID/funding metadata was invented.
 - Expanded AI disclosure to include the current Codex/OpenAI contribution. Included the
-  pending interests declaration for the changed author group, without asserting unverified
-  conflicts, funding, or ethics clearance.
+  interests declaration for the changed author group after the owner's explicit confirmation
+  on 13 October that there are no competing interests. Funding and ethics clearance are not invented.
 - Added 44 byte-identical summary/provenance evidence files with SHA-256 and source mapping;
   openly identified the absence of full raw-run archives from this local submission subset.
 - Independent QA checked principal summary claims and all 14 rendered pages. Its caption

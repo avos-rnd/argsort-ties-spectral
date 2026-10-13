@@ -32,5 +32,6 @@
   experiment was performed.
 
 Before submission, the final author group must review and approve the manuscript,
-confirm its interests statement, and supply any required names/contact/funding metadata
-to the submission system. Exact submission-system requirements remain to be checked.
+and supply any required names/contact/funding metadata
+to the submission system. The owner confirmed no competing interests on 13 October; the
+manuscript contains the declaration. Exact submission-system requirements remain to be checked.

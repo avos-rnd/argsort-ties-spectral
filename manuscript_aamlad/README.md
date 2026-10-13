@@ -24,8 +24,9 @@ The submitted PDF must be reviewed by the human authors before submission.
 The user instructed that author names be omitted because the author group has changed.
 This new package therefore omits the former author list and affiliation. Before submission,
 the current author group, corresponding author and verified email, ORCIDs if used, any
-funding statement, and the interests declaration must be supplied or confirmed as the
-submission system requires. The AI disclosure describes the earlier Claude contribution
+funding statement must be supplied as the submission system requires. The owner confirmed
+on 13 October that the changed author group has no competing interests; that declaration is
+included. The AI disclosure describes the earlier Claude contribution
 and the current Codex adaptation; it does not claim that authors have already approved
 this new PDF.
 
