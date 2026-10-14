@@ -6,4 +6,4 @@ Rank preprocessing determines the correlation matrix used to construct features 
 AUTHORS: intentionally unspecified by owner.
 INTERESTS: The authors declare that they have no competing interests.
 FROZEN RELEASE COMMIT: 2d199b73160a939596dec75f59f81f45ec505700
-CURRENT PDF: ../manuscript_aamlad/main-anonymous.pdf
+CURRENT PDF: ../manuscript_aamlad/main.pdf

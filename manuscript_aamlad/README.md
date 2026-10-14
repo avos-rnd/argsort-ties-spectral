@@ -3,7 +3,7 @@
 For the submission team, start with [`../SUBMISSION_HANDOFF.md`](../SUBMISSION_HANDOFF.md)
 and [`../submission/METADATA.txt`](../submission/METADATA.txt). The uploaded private release
 `aamlad-2026-review-20261013` is frozen at `2d199b73160a939596dec75f59f81f45ec505700`;
-the release tag remains frozen, while the current submission PDF is `main-anonymous.pdf` in this directory. Do not use the older PDF from that release for the current submission.
+the release tag remains frozen, while the current submission PDF is `main.pdf` in this directory. Do not use the older PDF from that release for the current submission.
 
 This is a separate conference adaptation of `journal-brm` at `9f291a1`, prepared on
 13 October 2026 and revised the same day after a venue-fit assessment. The title and
@@ -13,8 +13,8 @@ The older NeurIPS manuscript, submitted-plus-addendum line, and BRM
 draft are preserved unchanged. No new scientific experiment, simulation, or local
 test execution was used to prepare this version.
 
-- `main.pdf`: anonymous LNCS draft, the default candidate for author review.
-- `main-anonymous.pdf`: equivalent anonymous build alias.
+- `main.pdf`: current anonymous LNCS PDF for submission.
+- `main-anonymous.pdf`: equivalent anonymous build alias; no need to upload both.
 - `main.tex`: source; `main-anonymous.tex` supplies an anonymous build alias.
 - `llncs.cls`, `splncs04.bst`: actual Springer package supplied for this preparation,
   class v2.25 dated 3 September 2026; the LNCS geometry and font sizes are unchanged.

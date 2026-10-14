@@ -2,9 +2,9 @@
 
 ## Файл для загрузки
 
-Загружайте текущий анонимный PDF из [manuscript_aamlad/main-anonymous.pdf](manuscript_aamlad/main-anonymous.pdf): 15 страниц, Springer LNCS, включая литературу.
+Загружайте текущий анонимный PDF из [manuscript_aamlad/main.pdf](manuscript_aamlad/main.pdf): 15 страниц, Springer LNCS, включая литературу.
 
-SHA-256 текущего PDF: 19a0745e24ff113c01563ecb3f53c8457c9b03a9740982edbcef9b5062cefeb5.
+SHA-256 текущего PDF: cac40e2b2e637418f8d1393707ca87b46d021fe964f872f0a9ec89314fda18c5.
 
 Название, аннотация и ключевые слова для формы находятся в [submission/METADATA.txt](submission/METADATA.txt). Состав и порядок авторов, affiliation и email нужно проверить и внести в Meteor. PDF анонимный; имена в форме должны быть настоящими и согласованными. Статус уже созданной подачи проверяйте в своём аккаунте Meteor: репозиторий не содержит подтверждённого submission ID.
 

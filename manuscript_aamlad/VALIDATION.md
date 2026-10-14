@@ -42,6 +42,6 @@ The current anonymous PDF was rebuilt after the visual abstract was kept as a st
 asset. Both build aliases contain the same extracted text and 15 pages. The first page
 starts with the abstract after the title block; the hero figure is absent from the
 manuscript. Three scientific figures remain, citations resolve, and the current PDF has
-SHA-256 19a0745e24ff113c01563ecb3f53c8457c9b03a9740982edbcef9b5062cefeb5.
+SHA-256 cac40e2b2e637418f8d1393707ca87b46d021fe964f872f0a9ec89314fda18c5.
 The first, representative figure, and last pages were visually checked. Tectonic was
 used for this local rebuild because the system pdflatex lacks newtxtext.sty.
