@@ -1,3 +1,4 @@
-1 (Fig. 1) - Nine panels compare recalibrated power by loading signs, category count, and sample size. The idiom nearly never detects mixed-sign binary factors at 200 rows.
-2 (Fig. 2) - Panel a compares null component retention under normal and permutation references. Panel b compares component-count accuracy for alternating-sign factors across binary and five-category items and sample sizes of 200 and 400.
-3 (Fig. 3) - Histograms compare retained components under midranks and the idiom. WSS changes from about six to about two, with a difference across item codings; Big Five shifts from five or six toward six.
+1 (Fig. 1) - The tied values zero, zero, one, one become equal midranks within each pair or four distinct positional ranks. The diagram contrasts the observed rejection rates of a one-percent null test and states that null recalibration cannot repair the ranking.
+2 (Fig. 2) - Nine panels compare recalibrated power by loading signs, category count, and sample size. The idiom nearly never detects mixed-sign binary factors at 200 rows.
+3 (Fig. 3) - Panel a compares null component retention under normal and permutation references. Panel b compares component-count accuracy for alternating-sign factors across binary and five-category items and sample sizes of 200 and 400.
+4 (Fig. 4) - Histograms compare retained components under midranks and the idiom. WSS changes from about six to about two, with a difference across item codings; Big Five shifts from five or six toward six.

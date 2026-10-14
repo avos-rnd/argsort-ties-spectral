@@ -45,3 +45,27 @@ manuscript. Three scientific figures remain, citations resolve, and the current 
 SHA-256 cac40e2b2e637418f8d1393707ca87b46d021fe964f872f0a9ec89314fda18c5.
 The first, representative figure, and last pages were visually checked. Tectonic was
 used for this local rebuild because the system pdflatex lacks newtxtext.sty.
+
+## Graphical abstract integration, 14 October 2026
+
+The compact vector graphical abstract was added as Fig. 1 after the abstract. Tectonic
+rebuilt `main.pdf` and `main-anonymous.pdf`; both have 15 pages and identical extracted
+text. The new figure appears at the top of page 2, with its caption legible at LNCS
+text width. The earlier wide outreach figure remains outside the paper. That graphical-abstract build
+had SHA-256 77c2eabe849f12c7208809df5c2d97930ef6c11ac868732c22ec3f4e04380ff9.
+
+## Narrative revision, 14 October 2026
+
+The edited TeX and the equivalent `main-anonymous.tex` alias compile to 15-page
+anonymous PDFs with identical extracted text. The opening, graphical abstract, moved
+mechanism section and WSS recoding result were visually inspected after rendering.
+The source claims and numerical evidence were checked against the previous text; no
+simulations or evidence files changed. That editorial build SHA-256: 1fa4695301691fcac82371a0740a05c6dd217fa6afee6ac600ee8775ad992988.
+
+## Layout repair, 14 October 2026
+
+Rendered and visually inspected all 14 pages after placing large figures and tables
+with their completed explanatory blocks. The power and PA figures no longer occupy
+intervening float-only pages, and the questionnaire and processor displays follow
+the text that introduces them. Both anonymous builds have identical extracted text;
+no experimental numbers or plotted assets changed. Current main PDF SHA-256: 2f92e9e9ccaabf716bea0646fc8fe4ad1e1a80017804e1bd82dcadb62229b3f7.

@@ -21,6 +21,8 @@ test execution was used to prepare this version.
 - `figures/`: existing vector figures copied from the BRM draft, without scientific edits.
 - `figures/fig_visual_abstract.pdf` and `.svg`: standalone visual abstract for outreach;
   it is excluded from the submission PDF because its lettering is too small at LNCS width.
+- `figures/fig_graphical_abstract.pdf` and `.png`: redesigned compact candidate for the paper;
+  `figures/build_graphical_abstract.py` is its editable vector source. It is embedded as Fig. 1 in `main.pdf`.
 - `evidence/`: byte-identical summary CSV/JSON files, original-source map, and SHA-256 hashes.
 - `CHANGELOG.md`: scientific and editorial changes relative to the source draft.
 
@@ -56,3 +58,19 @@ under `repository/fullruns/`, with an artifact map and hashes. It does not claim
 every pilot or attempted run. Reproducing processor-specific results needs the documented
 NumPy version and dispatch path. The release manifest records the exact source commit;
 the repository and its release remain private.
+
+## Editorial revision, 14 October 2026
+
+The opening now states the tie-breaking defect directly. The eight-row example precedes
+the formal decomposition; real-item recoding is introduced as a testable spectral
+invariant. The abstract and Big Five/WSS results were shortened without changing
+figures, simulations, or stored evidence. That editorial build had 15 pages;
+SHA-256: `1fa4695301691fcac82371a0740a05c6dd217fa6afee6ac600ee8775ad992988`. Copy the updated abstract from
+`../submission/METADATA.txt` into the submission form.
+
+## Layout repair, 14 October 2026
+
+The power and parallel-analysis figures now follow completed results instead of
+interrupting the next paragraph. Fixed placement keeps the questionnaire figure and
+processor table after their explanations. The current anonymous `main.pdf` is 14 pages;
+SHA-256: `2f92e9e9ccaabf716bea0646fc8fe4ad1e1a80017804e1bd82dcadb62229b3f7`. `main-anonymous.pdf` has identical extracted text.
