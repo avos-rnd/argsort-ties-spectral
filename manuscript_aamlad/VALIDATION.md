@@ -35,3 +35,13 @@ Before submission, the final author group must review and approve the manuscript
 and supply any required names/contact/funding metadata
 to the submission system. The owner confirmed no competing interests on 13 October; the
 manuscript contains the declaration. Exact submission-system requirements remain to be checked.
+
+## 14 October 2026 handoff check
+
+The current anonymous PDF was rebuilt after the visual abstract was kept as a standalone
+asset. Both build aliases contain the same extracted text and 15 pages. The first page
+starts with the abstract after the title block; the hero figure is absent from the
+manuscript. Three scientific figures remain, citations resolve, and the current PDF has
+SHA-256 19a0745e24ff113c01563ecb3f53c8457c9b03a9740982edbcef9b5062cefeb5.
+The first, representative figure, and last pages were visually checked. Tectonic was
+used for this local rebuild because the system pdflatex lacks newtxtext.sty.
