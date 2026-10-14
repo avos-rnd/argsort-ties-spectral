@@ -1,5 +1,14 @@
 # Changes from journal-brm @9f291a1
 
+## Proofreading and visual abstract, 14 October 2026
+
+- Proofread the introduction, related work and limitations for flow; numbers, citations and claims
+  are unchanged.
+- Added a visual abstract as Fig. 1 on the first page, between the title block and the abstract
+  (`figures/fig_visual_abstract.pdf`, editable source `figures/fig_visual_abstract.svg`). LNCS
+  forbids top floats on the title page, so it is set in place with `capt-of`. Later figures are
+  renumbered automatically; the paper stays at 15 pages.
+
 ## Presentation revision after the AAMLAD fit assessment, 13 October 2026
 
 - Retitled the paper around rank-based component selection after null recalibration.
