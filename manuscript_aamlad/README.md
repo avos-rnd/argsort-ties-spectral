@@ -19,6 +19,8 @@ test execution was used to prepare this version.
 - `llncs.cls`, `splncs04.bst`: actual Springer package supplied for this preparation,
   class v2.25 dated 3 September 2026; the LNCS geometry and font sizes are unchanged.
 - `figures/`: existing vector figures copied from the BRM draft, without scientific edits.
+- `figures/fig_visual_abstract.pdf` and `.svg`: standalone visual abstract for outreach;
+  it is excluded from the submission PDF because its lettering is too small at LNCS width.
 - `evidence/`: byte-identical summary CSV/JSON files, original-source map, and SHA-256 hashes.
 - `CHANGELOG.md`: scientific and editorial changes relative to the source draft.
 

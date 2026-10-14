@@ -15,7 +15,6 @@
 \newcommand{\lmax}{\lambda_{\max}}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\sq}{\textquotesingle}
-\usepackage{capt-of}
 \begin{document}
 \title{Position-Based Tie-Breaking Distorts Rank-Based Component Selection Even After Recalibration}
 \titlerunning{Tie-Breaking Distorts Rank-Based Component Selection}
@@ -23,18 +22,6 @@
 \authorrunning{Anonymous Authors}
 \institute{Anonymous affiliation}
 \maketitle
-
-% Visual abstract on the first page. \maketitle forbids top floats on the title page,
-% so the figure is set in place, between the title block and the abstract, with \captionof.
-\noindent
-\begin{minipage}{\textwidth}
-\centering
-\includegraphics[width=\textwidth]{fig_visual_abstract.pdf}
-\captionof{figure}{Visual abstract. Position-based tie-breaking adds a spurious component that recalibration does not remove; average ranks avoid it. Panel~2 shows one simulated sample.}
-\label{fig:visual-abstract}
-\end{minipage}
-\medskip
-
 
 \begin{abstract}
 Rank preprocessing determines the correlation matrix used to construct features and select
