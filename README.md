@@ -1,4 +1,4 @@
-# Position-based ranking can distort component selection despite null recalibration
+# Position-based ranking can distort component selection despite null recalibration [PBT]
 
 > **Для команды подачи:** начните с [SUBMISSION_HANDOFF.md](SUBMISSION_HANDOFF.md).
 > Там указаны закреплённый приватный релиз, файлы для Meteor, проверка хешей и три
