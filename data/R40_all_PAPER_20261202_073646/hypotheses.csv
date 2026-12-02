@@ -1,0 +1,4 @@
+id,holds,detail
+H40.1,True,"5 cells; min idiom 1.000, min ordinal 1.000, max midranks 0.070"
+H40.2,True,19 cells; share with acc(mid) - acc(idiom) >= 0.20: 1.00; min difference +0.38
+H40.3,True,ordinal 1.000 vs R39 0.605; idiom 0.463 vs R39 0.060
