@@ -1,0 +1,118 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{baik2005}
+Baik, J., Ben~Arous, G., P{\'e}ch{\'e}, S.: Phase transition of the largest
+  eigenvalue for nonnull complex sample covariance matrices. Annals of
+  Probability  \textbf{33}(5),  1643--1697 (2005).
+  \doi{10.1214/009117905000000233}
+
+\bibitem{braeken2017}
+Braeken, J., van Assen, M.A.L.M.: An empirical {Kaiser} criterion.
+  Psychological Methods  \textbf{22}(3),  450--466 (2017).
+  \doi{10.1037/met0000074}
+
+\bibitem{buja1992}
+Buja, A., Eyuboglu, N.: Remarks on parallel analysis. Multivariate Behavioral
+  Research  \textbf{27}(4),  509--540 (1992). \doi{10.1207/s15327906mbr2704_2}
+
+\bibitem{chiani2014}
+Chiani, M.: Distribution of the largest eigenvalue for real {Wishart} and
+  {Gaussian} random matrices and a simple approximation for the {Tracy--Widom}
+  distribution. Journal of Multivariate Analysis  \textbf{129},  69--81 (2014).
+  \doi{10.1016/j.jmva.2014.04.002}
+
+\bibitem{christensen2018osf}
+Christensen, A.P., Kenett, Y., Aste, T., Silvia, P., Kwapil, T.: Data and code
+  for ``{Network structure of the Wisconsin Schizotypy Scales--Short Forms}''
+  [data set]. OSF repository, \url{https://osf.io/c6rqy/} (2018).
+  \doi{10.17605/OSF.IO/C6RQY}, data set accompanying the article in
+  \emph{Behavior Research Methods}; CC0 1.0. Files used:
+  \texttt{WSS-SF\_5831.csv} (osf.io/xw47t) and \texttt{WSS-SF\_2171.csv}
+  (osf.io/xg3hs); accessed 2026-09-30
+
+\bibitem{christensen2018}
+Christensen, A.P., Kenett, Y.N., Aste, T., Silvia, P.J., Kwapil, T.R.: Network
+  structure of the {Wisconsin Schizotypy Scales--Short Forms}: examining
+  psychometric network filtering approaches. Behavior Research Methods
+  \textbf{50}(6),  2531--2550 (2018). \doi{10.3758/s13428-018-1032-9}
+
+\bibitem{dobriban2020}
+Dobriban, E.: Permutation methods for factor analysis and {PCA}. Annals of
+  Statistics  \textbf{48}(5),  2824--2847 (2020). \doi{10.1214/19-AOS1907}
+
+\bibitem{glorfeld1995}
+Glorfeld, L.W.: An improvement on {Horn's} parallel analysis methodology for
+  selecting the correct number of factors to retain. Educational and
+  Psychological Measurement  \textbf{55}(3),  377--393 (1995).
+  \doi{10.1177/0013164495055003002}
+
+\bibitem{goldberg1992}
+Goldberg, L.R.: The development of markers for the {Big-Five} factor structure.
+  Psychological Assessment  \textbf{4}(1),  26--42 (1992).
+  \doi{10.1037/1040-3590.4.1.26}
+
+\bibitem{hope1968}
+Hope, A.C.A.: A simplified {Monte Carlo} significance test procedure. Journal
+  of the Royal Statistical Society: Series B (Methodological)  \textbf{30}(3),
+  582--598 (1968). \doi{10.1111/j.2517-6161.1968.tb00759.x}
+
+\bibitem{horn1965}
+Horn, J.L.: A rationale and test for the number of factors in factor analysis.
+  Psychometrika  \textbf{30}(2),  179--185 (1965). \doi{10.1007/BF02289447}
+
+\bibitem{jockel1986}
+J{\"o}ckel, K.H.: Finite sample properties and asymptotic efficiency of {Monte
+  Carlo} tests. Annals of Statistics  \textbf{14}(1),  336--347 (1986).
+  \doi{10.1214/aos/1176349860}
+
+\bibitem{johnstone2001}
+Johnstone, I.M.: On the distribution of the largest eigenvalue in principal
+  components analysis. Annals of Statistics  \textbf{29}(2),  295--327 (2001).
+  \doi{10.1214/aos/1009210544}
+
+\bibitem{kendall1945}
+Kendall, M.G.: The treatment of ties in ranking problems. Biometrika
+  \textbf{33}(3),  239--251 (1945). \doi{10.1093/biomet/33.3.239}
+
+\bibitem{lubbe2019}
+Lubbe, D.: Parallel analysis with categorical variables: impact of category
+  probability proportions on dimensionality assessment accuracy. Psychological
+  Methods  \textbf{24}(3),  339--351 (2019). \doi{10.1037/met0000171}
+
+\bibitem{numpy2notes}
+{NumPy contributors}: {NumPy} 2.0.0 release notes: minor changes in behavior of
+  sorting functions.
+  \url{https://numpy.org/doc/stable/release/2.0.0-notes.html} (2024)
+
+\bibitem{olsson1979}
+Olsson, U.: Maximum likelihood estimation of the polychoric correlation
+  coefficient. Psychometrika  \textbf{44}(4),  443--460 (1979).
+  \doi{10.1007/BF02296207}
+
+\bibitem{big5}
+{Open-Source Psychometrics Project}: Answers to the {Big Five Personality
+  Test}, constructed with items from the {International Personality Item Pool}
+  [data set \texttt{BIG5.zip}]. \url{https://openpsychometrics.org/_rawdata/}
+  (2014), listed as updated 2014-05-18; 50 Likert items; $n = 19{,}719$ as
+  listed; accessed 2026-08-19
+
+\bibitem{putter1955}
+Putter, J.: The treatment of ties in some nonparametric tests. Annals of
+  Mathematical Statistics  \textbf{26}(3),  368--386 (1955).
+  \doi{10.1214/aoms/1177728485}
+
+\bibitem{timmerman2011}
+Timmerman, M.E., Lorenzo-Seva, U.: Dimensionality assessment of ordered
+  polytomous items with parallel analysis. Psychological Methods
+  \textbf{16}(2),  209--220 (2011). \doi{10.1037/a0023353}
+
+\bibitem{x86simdsort}
+{x86-simd-sort contributors}: x86-simd-sort: {C++} template library for high
+  performance {SIMD} based sorting algorithms.
+  \url{https://github.com/numpy/x86-simd-sort} (2026), software; vendored by
+  NumPy on x86 since version 1.25; inspected at submodule commit 9a1b616d
+
+\end{thebibliography}

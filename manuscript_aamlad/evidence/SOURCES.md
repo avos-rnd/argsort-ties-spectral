@@ -3,6 +3,7 @@
 Files below are copies from the original publication repository `data/` directories,
 without numeric editing. `SHA256SUMS` records hashes relative to this directory.
 All are stored results from earlier experiments; the AAMLAD preparation did not rerun them.
+`R40_EXT/` is the one post-review experiment (December 2026).
 
 | Paper result | Evidence files, fields, and original source |
 |---|---|
@@ -19,6 +20,7 @@ All are stored results from earlier experiments; the AAMLAD preparation did not 
 | Fig3, BigFive counts | `R39_PA/r39B_big5.csv`: w,method,N,mean_k_*,dist_k_*,disagree_*. The paired directional counts reported in the text came from the prior raw-spectrum audit; complete raw arrays are outside this subset. |
 | WSS permutation-null rejection and skew | `R39_PA/r39B1_wss_null.csv`, `wss_item_stats.csv`; original `data/R39_PA/`. |
 | BigFive null and exact decomposition | `TIES_X86_3/likert_big5_decomp.csv`, `likert_big5_null.csv`, `likert_big5_ingredients.csv`, plus ARM comparison in `TIES_ARM_3/`; original same `data/` suffixes. |
+| Robustness-extension table (`tab:r40`, R40, post-review) | `R40_EXT/r40_points.csv` (all 81 cells × 5 criteria), `r40_summary.csv`, `hypotheses.csv`, `scorecard.json`, `manifest.json`; original `data/R40_all_PAPER_20261202_073646/` (PR #1). Design `R40_DESIGN.md`, committed before the run at 93d4ba8. Table built by `tables/build_r40_table.py`. |
 | Design hypotheses, unsuccessful outcomes, gate/provenance information | `R37_RECAL`, `R38_ALIGN`, `R39_PA`: hypotheses.csv, manifest.json, scorecard.json. Designs R36_DESIGN.md–R39_DESIGN.md and code are at the repository root. |
 
 ## Figure lineage
