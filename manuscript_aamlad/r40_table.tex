@@ -1,0 +1,30 @@
+\begin{table}[!tb]
+\ifhighlight\color{blue}\fi
+\caption{Post-review robustness extension: percent of 400 samples, midranks/idiom/ordinal.
+Null: at least one component retained without factors. Correct: PA-B count equals the number $q$
+of alternating-sign factors (loading 0.6 unless stated; $\psi$, factor correlation). --: not in
+the design. AVX2 sort path, NumPy 2.1.3; idiom values at $w>256$ are kernel-specific.}
+\label{tab:r40}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Condition & Null, PA-A & Null, PA-B & Correct, $q=1$ & Correct, $q=2$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Category probabilities} ($K=12$, $w=200$)}\\
+\quad binary, 20\% ones & 4/100/100 & 5/5/5 & 98/0/0 & 99/1/0 \\
+\quad binary, 5--35\% ones by item & 5/100/100 & 5/7/7 & 97/0/0 & 98/2/2 \\
+\quad five levels, skewed & 4/46/100 & 5/7/7 & 100/99/14 & 100/93/2 \\
+\multicolumn{5}{@{}l}{\emph{Loadings, factor correlation} (binary, $K=12$, $w=200$)}\\
+\quad loadings 0.3--0.7 & -- & -- & 100/0/0 & 100/0/0 \\
+\quad loadings 0.3--0.7, $\psi=0.3$ & -- & -- & -- & 94/0/0 \\
+\quad loadings 0.6, $\psi=0.3$ & -- & -- & -- & 100/0/0 \\
+\quad loadings 0.3--0.7, $\psi=0.5$ & -- & -- & -- & 62/2/0 \\
+\multicolumn{5}{@{}l}{\emph{Items and rows} (binary)}\\
+\quad $K=6$, $w=200$ & 5/100/100 & 6/6/6 & 100/0/0 & 99/0/0 \\
+\quad $K=24$, $w=200$ & 6/100/100 & 6/6/6 & 100/0/0 & 100/0/0 \\
+\quad $K=12$, $w=100$ & 7/100/100 & 8/8/7 & 100/0/0 & 99/0/0 \\
+\quad $K=12$, $w=1000$ & 4/92/100 & 5/4/7 & 100/100/0 & 100/99/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
