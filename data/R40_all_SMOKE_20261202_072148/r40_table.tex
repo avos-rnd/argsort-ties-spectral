@@ -1,0 +1,35 @@
+\begin{table}[t]
+\caption{Robustness extension (R40). Percent of 40 samples per cell, midranks / idiom / ordinal. Null: retaining at least one component without factors. Correct: PA-B count equals the number $q$ of alternating-sign factors (loading 0.6 unless stated). $K=12$, $w=200$, equally likely categories unless stated. Sort kernel avx2, NumPy 2.1.3; idiom values at $w>256$ are kernel-specific.}
+\label{tab:r40}
+\centering
+\scriptsize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Varied & Condition & Null, PA-A & Null, PA-B & Correct, $q=1$ & Correct, $q=2$ \\
+\midrule
+Categories & binary, 20\% ones & 0 / 100 / 100 & 0 / 8 / 8 & 98 / 0 / 0 & 100 / 2 / 0 \\
+ & binary, 5--35\% ones by item & 10 / 100 / 100 & 15 / 5 / 5 & 98 / 0 / 0 & 92 / 12 / 12 \\
+ & five levels, skewed & 5 / 50 / 98 & 15 / 10 / 15 & 100 / 98 / 8 & 100 / 85 / 0 \\
+\midrule
+Loadings & loadings 0.3--0.7, $L=2$ & -- & -- & 100 / 0 / 0 & -- \\
+ & loadings 0.3--0.7, $L=5$ & -- & -- & 100 / 100 / 85 & -- \\
+ & loadings 0.3--0.7, $L=2$ & -- & -- & -- & 90 / 0 / 0 \\
+ & loadings 0.3--0.7, $L=5$ & -- & -- & -- & 100 / 100 / 50 \\
+ & loadings 0.3--0.7, $\phi=0.3$, $L=2$ & -- & -- & -- & 92 / 0 / 0 \\
+ & loadings 0.3--0.7, $\phi=0.3$, $L=5$ & -- & -- & -- & 100 / 100 / 48 \\
+ & loadings 0.6, $\phi=0.3$, $L=2$ & -- & -- & -- & 100 / 0 / 0 \\
+ & loadings 0.6, $\phi=0.3$, $L=5$ & -- & -- & -- & 100 / 100 / 78 \\
+ & loadings 0.3--0.7, $\phi=0.5$, $L=2$ & -- & -- & -- & 60 / 0 / 0 \\
+ & loadings 0.3--0.7, $\phi=0.5$, $L=5$ & -- & -- & -- & 92 / 90 / 60 \\
+\midrule
+Size & $K=6$, $w=200$, $L=2$ & 2 / 100 / 100 & 5 / 0 / 5 & 100 / 0 / 0 & 100 / 0 / 0 \\
+ & $K=6$, $w=200$, $L=5$ & 2 / 2 / 28 & 8 / 12 / 8 & 100 / 100 / 100 & 100 / 100 / 100 \\
+ & $K=12$, $w=100$, $L=2$ & 8 / 100 / 100 & 8 / 10 / 10 & 100 / 0 / 0 & 95 / 0 / 0 \\
+ & $K=12$, $w=100$, $L=5$ & 10 / 12 / 28 & 12 / 8 / 5 & 100 / 100 / 98 & 100 / 100 / 85 \\
+ & $K=12$, $w=1000$, $L=2$ & 8 / 95 / 100 & 15 / 12 / 12 & 100 / 100 / 0 & 100 / 98 / 0 \\
+ & $K=12$, $w=1000$, $L=5$ & 5 / 5 / 100 & 8 / 8 / 2 & 100 / 100 / 38 & 100 / 100 / 32 \\
+ & $K=24$, $w=200$, $L=2$ & 8 / 100 / 100 & 8 / 8 / 10 & 100 / 0 / 0 & 100 / 0 / 0 \\
+ & $K=24$, $w=200$, $L=5$ & 8 / 10 / 100 & 10 / 12 / 5 & 100 / 100 / 42 & 100 / 100 / 15 \\
+\bottomrule
+\end{tabular}
+\end{table}

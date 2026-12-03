@@ -1,0 +1,328 @@
+environment: Colab | artifacts -> /content/drive/MyDrive/r40_results/R40_all_SMOKE_20261202_072148
+    ok G40.00  host: kernel group avx2 and NumPy 2.1.3 (1 = recorded  1.00000 obtained  1.00000
+registry: 10 claims | kernel group avx2 | NumPy 2.1.3 | cpu Intel(R) Xeon(R) CPU @ 2.20GHz | commit 93d4ba86640e
+  [TW1] 0.1 s
+TW1 validated against Johnstone (2001): worst deviation 0.0046
+  moments: -1.2065 / 1.2680
+TW1 cross-checked against Chiani (2014): max |dCDF| = 1.11e-03  (gate 5e-3)
+     ~ R0.1  TW1 cross-check against Chiani gamma: max |d recorded  0.00100 obtained  0.00111
+core ready (CPU): TW1 anchored twice, calibrated threshold wired in
+core ready: ranks, spectra, PA-A/PA-B/PA-C/EKC, alignment
+    ok G40.02  generator: level frequencies, factor correla recorded  1.00000 obtained  1.00000
+  generator: max |z| 2.77 (crit 4.56); factor corr {'0.3': 0.2993938113749535, '0.5': 0.4999199343628018}; phi 0.2343 vs 0.2344
+  saved: r40_points.csv (5 rows)
+  b0c0_K12_w200_L2_equal_equal_phi0_k0_same_lam0 | acc mid/idiom/ord: A 0.90/0.00/0.00 B 0.85/0.93/0.95 | 1 s
+  saved: r40_points.csv (10 rows)
+  b0c0_K12_w200_L2_equal_equal_phi0_k1_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.00/0.00 B 1.00/0.00/0.00 | 1 s
+  saved: r40_points.csv (15 rows)
+  b1c0_K12_w200_L2_bin20_equal_phi0_k0_same_lam0 | acc mid/idiom/ord: A 1.00/0.00/0.00 B 1.00/0.93/0.93 | 1 s
+  saved: r40_points.csv (20 rows)
+  b1c0_K12_w200_L2_bin20_equal_phi0_k1_same_lam40 | acc mid/idiom/ord: A 0.88/1.00/1.00 B 0.80/0.68/0.68 | 1 s
+  saved: r40_points.csv (25 rows)
+  b1c0_K12_w200_L2_bin20_equal_phi0_k1_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/0.97/0.97 | 1 s
+  saved: r40_points.csv (30 rows)
+  b1c0_K12_w200_L2_bin20_equal_phi0_k1_mixed_lam40 | acc mid/idiom/ord: A 0.95/1.00/1.00 B 0.93/0.03/0.03 | 1 s
+  saved: r40_points.csv (35 rows)
+  b1c0_K12_w200_L2_bin20_equal_phi0_k1_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.07/0.15 B 0.97/0.00/0.00 | 1 s
+  saved: r40_points.csv (40 rows)
+  b1c0_K12_w200_L2_bin20_equal_phi0_k2_same_lam40 | acc mid/idiom/ord: A 0.60/0.00/0.00 B 0.57/0.07/0.12 | 1 s
+  saved: r40_points.csv (45 rows)
+  b1c0_K12_w200_L2_bin20_equal_phi0_k2_same_lam60 | acc mid/idiom/ord: A 1.00/0.03/0.00 B 1.00/0.75/0.72 | 1 s
+  saved: r40_points.csv (50 rows)
+  b1c0_K12_w200_L2_bin20_equal_phi0_k2_mixed_lam40 | acc mid/idiom/ord: A 0.40/0.00/0.00 B 0.50/0.03/0.03 | 1 s
+  saved: r40_points.csv (55 rows)
+  b1c0_K12_w200_L2_bin20_equal_phi0_k2_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.07/0.03 B 1.00/0.03/0.00 | 1 s
+  saved: r40_points.csv (60 rows)
+  b1c1_K12_w200_L2_binhet_equal_phi0_k0_same_lam0 | acc mid/idiom/ord: A 0.90/0.00/0.00 B 0.85/0.95/0.95 | 1 s
+  saved: r40_points.csv (65 rows)
+  b1c1_K12_w200_L2_binhet_equal_phi0_k1_same_lam40 | acc mid/idiom/ord: A 0.82/1.00/1.00 B 0.75/0.57/0.62 | 1 s
+  saved: r40_points.csv (70 rows)
+  b1c1_K12_w200_L2_binhet_equal_phi0_k1_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/0.93/0.97 | 1 s
+  saved: r40_points.csv (75 rows)
+  b1c1_K12_w200_L2_binhet_equal_phi0_k1_mixed_lam40 | acc mid/idiom/ord: A 0.97/0.97/1.00 B 0.95/0.05/0.03 | 1 s
+  saved: r40_points.csv (80 rows)
+  b1c1_K12_w200_L2_binhet_equal_phi0_k1_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.05/0.10 B 0.97/0.00/0.00 | 1 s
+  saved: r40_points.csv (85 rows)
+  b1c1_K12_w200_L2_binhet_equal_phi0_k2_same_lam40 | acc mid/idiom/ord: A 0.55/0.00/0.00 B 0.50/0.05/0.00 | 1 s
+  saved: r40_points.csv (90 rows)
+  b1c1_K12_w200_L2_binhet_equal_phi0_k2_same_lam60 | acc mid/idiom/ord: A 0.90/0.12/0.03 B 0.88/0.55/0.65 | 1 s
+  saved: r40_points.csv (95 rows)
+  b1c1_K12_w200_L2_binhet_equal_phi0_k2_mixed_lam40 | acc mid/idiom/ord: A 0.30/0.00/0.00 B 0.38/0.05/0.05 | 1 s
+  saved: r40_points.csv (100 rows)
+  b1c1_K12_w200_L2_binhet_equal_phi0_k2_mixed_lam60 | acc mid/idiom/ord: A 0.97/0.23/0.03 B 0.93/0.12/0.12 | 1 s
+  saved: r40_points.csv (105 rows)
+  b1c2_K12_w200_L5_l5skew_equal_phi0_k0_same_lam0 | acc mid/idiom/ord: A 0.95/0.50/0.03 B 0.85/0.90/0.85 | 1 s
+  saved: r40_points.csv (110 rows)
+  b1c2_K12_w200_L5_l5skew_equal_phi0_k1_same_lam40 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 1 s
+  saved: r40_points.csv (115 rows)
+  b1c2_K12_w200_L5_l5skew_equal_phi0_k1_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 1 s
+  saved: r40_points.csv (120 rows)
+  b1c2_K12_w200_L5_l5skew_equal_phi0_k1_mixed_lam40 | acc mid/idiom/ord: A 1.00/0.62/0.03 B 1.00/0.72/0.03 | 1 s
+  saved: r40_points.csv (125 rows)
+  b1c2_K12_w200_L5_l5skew_equal_phi0_k1_mixed_lam60 | acc mid/idiom/ord: A 1.00/1.00/0.07 B 1.00/0.97/0.07 | 1 s
+  saved: r40_points.csv (130 rows)
+  b1c2_K12_w200_L5_l5skew_equal_phi0_k2_same_lam40 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 0.97/1.00/0.95 | 1 s
+  saved: r40_points.csv (135 rows)
+  b1c2_K12_w200_L5_l5skew_equal_phi0_k2_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 1 s
+  saved: r40_points.csv (140 rows)
+  b1c2_K12_w200_L5_l5skew_equal_phi0_k2_mixed_lam40 | acc mid/idiom/ord: A 0.95/0.45/0.00 B 0.95/0.38/0.00 | 1 s
+  saved: r40_points.csv (145 rows)
+  b1c2_K12_w200_L5_l5skew_equal_phi0_k2_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.88/0.00 B 1.00/0.85/0.00 | 1 s
+  saved: r40_points.csv (150 rows)
+  b2c0_K12_w200_L2_equal_het_phi0_k1_same_lam50 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 1 s
+  saved: r40_points.csv (155 rows)
+  b2c0_K12_w200_L2_equal_het_phi0_k1_mixed_lam50 | acc mid/idiom/ord: A 1.00/0.00/0.00 B 1.00/0.00/0.00 | 1 s
+  saved: r40_points.csv (160 rows)
+  b2c0_K12_w200_L5_equal_het_phi0_k1_same_lam50 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 1 s
+  saved: r40_points.csv (165 rows)
+  b2c0_K12_w200_L5_equal_het_phi0_k1_mixed_lam50 | acc mid/idiom/ord: A 1.00/1.00/0.78 B 1.00/1.00/0.85 | 1 s
+  saved: r40_points.csv (170 rows)
+  b2c1_K12_w200_L2_equal_het_phi0_k2_same_lam50 | acc mid/idiom/ord: A 0.97/0.70/0.57 B 0.90/0.75/0.85 | 1 s
+  saved: r40_points.csv (175 rows)
+  b2c1_K12_w200_L2_equal_het_phi0_k2_mixed_lam50 | acc mid/idiom/ord: A 0.97/0.17/0.30 B 0.90/0.00/0.00 | 1 s
+  saved: r40_points.csv (180 rows)
+  b2c1_K12_w200_L5_equal_het_phi0_k2_same_lam50 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 1 s
+  saved: r40_points.csv (185 rows)
+  b2c1_K12_w200_L5_equal_het_phi0_k2_mixed_lam50 | acc mid/idiom/ord: A 1.00/1.00/0.50 B 1.00/1.00/0.50 | 2 s
+  saved: r40_points.csv (190 rows)
+  b2c2_K12_w200_L2_equal_het_phi30_k2_same_lam50 | acc mid/idiom/ord: A 0.85/0.15/0.07 B 0.82/0.50/0.50 | 2 s
+  saved: r40_points.csv (195 rows)
+  b2c2_K12_w200_L2_equal_het_phi30_k2_mixed_lam50 | acc mid/idiom/ord: A 0.93/0.60/0.85 B 0.93/0.00/0.00 | 2 s
+  saved: r40_points.csv (200 rows)
+  b2c2_K12_w200_L5_equal_het_phi30_k2_same_lam50 | acc mid/idiom/ord: A 1.00/1.00/0.97 B 1.00/1.00/0.97 | 2 s
+  saved: r40_points.csv (205 rows)
+  b2c2_K12_w200_L5_equal_het_phi30_k2_mixed_lam50 | acc mid/idiom/ord: A 1.00/1.00/0.47 B 1.00/1.00/0.47 | 3 s
+  saved: r40_points.csv (210 rows)
+  b2c3_K12_w200_L2_equal_equal_phi30_k2_same_lam60 | acc mid/idiom/ord: A 1.00/0.47/0.33 B 1.00/0.97/0.93 | 1 s
+  saved: r40_points.csv (215 rows)
+  b2c3_K12_w200_L2_equal_equal_phi30_k2_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.17/0.35 B 1.00/0.00/0.00 | 1 s
+  saved: r40_points.csv (220 rows)
+  b2c3_K12_w200_L5_equal_equal_phi30_k2_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 1 s
+  saved: r40_points.csv (225 rows)
+  b2c3_K12_w200_L5_equal_equal_phi30_k2_mixed_lam60 | acc mid/idiom/ord: A 1.00/1.00/0.80 B 1.00/1.00/0.78 | 1 s
+  saved: r40_points.csv (230 rows)
+  b2c4_K12_w200_L2_equal_het_phi50_k2_same_lam50 | acc mid/idiom/ord: A 0.70/0.00/0.00 B 0.72/0.17/0.15 | 1 s
+  saved: r40_points.csv (235 rows)
+  b2c4_K12_w200_L2_equal_het_phi50_k2_mixed_lam50 | acc mid/idiom/ord: A 0.47/0.97/0.97 B 0.60/0.00/0.00 | 1 s
+  saved: r40_points.csv (240 rows)
+  b2c4_K12_w200_L5_equal_het_phi50_k2_same_lam50 | acc mid/idiom/ord: A 0.88/0.85/0.68 B 0.85/0.85/0.55 | 1 s
+  saved: r40_points.csv (245 rows)
+  b2c4_K12_w200_L5_equal_het_phi50_k2_mixed_lam50 | acc mid/idiom/ord: A 0.88/0.85/0.60 B 0.93/0.90/0.60 | 1 s
+  saved: r40_points.csv (250 rows)
+  b3c0_K6_w200_L2_equal_equal_phi0_k0_same_lam0 | acc mid/idiom/ord: A 0.97/0.00/0.00 B 0.95/1.00/0.95 | 1 s
+  saved: r40_points.csv (255 rows)
+  b3c0_K6_w200_L2_equal_equal_phi0_k1_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 1 s
+  saved: r40_points.csv (260 rows)
+  b3c0_K6_w200_L2_equal_equal_phi0_k1_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.00/0.00 B 1.00/0.00/0.00 | 1 s
+  saved: r40_points.csv (265 rows)
+  b3c0_K6_w200_L2_equal_equal_phi0_k2_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.55/0.33 B 1.00/0.00/0.00 | 0 s
+  saved: r40_points.csv (270 rows)
+  b3c0_K6_w200_L5_equal_equal_phi0_k0_same_lam0 | acc mid/idiom/ord: A 0.97/0.97/0.72 B 0.93/0.88/0.93 | 0 s
+  saved: r40_points.csv (275 rows)
+  b3c0_K6_w200_L5_equal_equal_phi0_k1_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 0 s
+  saved: r40_points.csv (280 rows)
+  b3c0_K6_w200_L5_equal_equal_phi0_k1_mixed_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 0 s
+  saved: r40_points.csv (285 rows)
+  b3c0_K6_w200_L5_equal_equal_phi0_k2_mixed_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 0 s
+  saved: r40_points.csv (290 rows)
+  b3c0_K24_w200_L2_equal_equal_phi0_k0_same_lam0 | acc mid/idiom/ord: A 0.93/0.00/0.00 B 0.93/0.93/0.90 | 1 s
+  saved: r40_points.csv (295 rows)
+  b3c0_K24_w200_L2_equal_equal_phi0_k1_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 1 s
+  saved: r40_points.csv (300 rows)
+  b3c0_K24_w200_L2_equal_equal_phi0_k1_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.00/0.00 B 1.00/0.00/0.00 | 1 s
+  saved: r40_points.csv (305 rows)
+  b3c0_K24_w200_L2_equal_equal_phi0_k2_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.00/0.00 B 1.00/0.00/0.00 | 1 s
+  saved: r40_points.csv (310 rows)
+  b3c0_K24_w200_L5_equal_equal_phi0_k0_same_lam0 | acc mid/idiom/ord: A 0.93/0.90/0.00 B 0.90/0.88/0.95 | 1 s
+  saved: r40_points.csv (315 rows)
+  b3c0_K24_w200_L5_equal_equal_phi0_k1_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 1 s
+  saved: r40_points.csv (320 rows)
+  b3c0_K24_w200_L5_equal_equal_phi0_k1_mixed_lam60 | acc mid/idiom/ord: A 1.00/1.00/0.35 B 1.00/1.00/0.42 | 2 s
+  saved: r40_points.csv (325 rows)
+  b3c0_K24_w200_L5_equal_equal_phi0_k2_mixed_lam60 | acc mid/idiom/ord: A 1.00/1.00/0.17 B 1.00/1.00/0.15 | 2 s
+  saved: r40_points.csv (330 rows)
+  b3c0_K12_w100_L2_equal_equal_phi0_k0_same_lam0 | acc mid/idiom/ord: A 0.93/0.00/0.00 B 0.93/0.90/0.90 | 1 s
+  saved: r40_points.csv (335 rows)
+  b3c0_K12_w100_L2_equal_equal_phi0_k1_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 1 s
+  saved: r40_points.csv (340 rows)
+  b3c0_K12_w100_L2_equal_equal_phi0_k1_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.00/0.00 B 1.00/0.00/0.00 | 1 s
+  saved: r40_points.csv (345 rows)
+  b3c0_K12_w100_L2_equal_equal_phi0_k2_mixed_lam60 | acc mid/idiom/ord: A 0.95/0.03/0.17 B 0.95/0.00/0.00 | 0 s
+  saved: r40_points.csv (350 rows)
+  b3c0_K12_w100_L5_equal_equal_phi0_k0_same_lam0 | acc mid/idiom/ord: A 0.90/0.88/0.72 B 0.88/0.93/0.95 | 0 s
+  saved: r40_points.csv (355 rows)
+  b3c0_K12_w100_L5_equal_equal_phi0_k1_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 0 s
+  saved: r40_points.csv (360 rows)
+  b3c0_K12_w100_L5_equal_equal_phi0_k1_mixed_lam60 | acc mid/idiom/ord: A 1.00/1.00/0.97 B 1.00/1.00/0.97 | 0 s
+  saved: r40_points.csv (365 rows)
+  b3c0_K12_w100_L5_equal_equal_phi0_k2_mixed_lam60 | acc mid/idiom/ord: A 1.00/1.00/0.93 B 1.00/1.00/0.85 | 0 s
+  saved: r40_points.csv (370 rows)
+  b3c0_K12_w1000_L2_equal_equal_phi0_k0_same_lam0 | acc mid/idiom/ord: A 0.93/0.05/0.00 B 0.85/0.88/0.88 | 3 s
+  saved: r40_points.csv (375 rows)
+  b3c0_K12_w1000_L2_equal_equal_phi0_k1_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 3 s
+  saved: r40_points.csv (380 rows)
+  b3c0_K12_w1000_L2_equal_equal_phi0_k1_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.95/0.00 B 1.00/1.00/0.00 | 3 s
+  saved: r40_points.csv (385 rows)
+  b3c0_K12_w1000_L2_equal_equal_phi0_k2_mixed_lam60 | acc mid/idiom/ord: A 1.00/0.95/0.00 B 1.00/0.97/0.00 | 4 s
+  saved: r40_points.csv (390 rows)
+  b3c0_K12_w1000_L5_equal_equal_phi0_k0_same_lam0 | acc mid/idiom/ord: A 0.95/0.95/0.00 B 0.93/0.93/0.97 | 4 s
+  saved: r40_points.csv (395 rows)
+  b3c0_K12_w1000_L5_equal_equal_phi0_k1_same_lam60 | acc mid/idiom/ord: A 1.00/1.00/1.00 B 1.00/1.00/1.00 | 3 s
+  saved: r40_points.csv (400 rows)
+  b3c0_K12_w1000_L5_equal_equal_phi0_k1_mixed_lam60 | acc mid/idiom/ord: A 1.00/1.00/0.40 B 1.00/1.00/0.38 | 3 s
+  saved: r40_points.csv (405 rows)
+  b3c0_K12_w1000_L5_equal_equal_phi0_k2_mixed_lam60 | acc mid/idiom/ord: A 1.00/1.00/0.50 B 1.00/1.00/0.33 | 4 s
+    ok G40.03  finite spectra; rank-matrix traces = K (1 =  recorded  1.00000 obtained  1.00000
+    ok G40.04  PA-B k=0 false retention within the exact-no recorded  1.00000 obtained  1.00000
+     ~ G40.01  block 0 reproduces two R39 cells exactly, al recorded  1.00000 obtained  0.00000
+  block 0 vs R39 (150 values): midranks DIFFERENT, idiom DIFFERENT, ordinal DIFFERENT
+    ok G40.05  normal references: traces = K; q95(l1) decre recorded  1.00000 obtained  1.00000
+     ~ H40.1  PA-A k=0 L=2 w<=256: idiom, ordinal >= 0.90; recorded  1.00000 obtained  1.00000
+     ~ H40.2  PA-B L=2 mixed k>=1 w<=256: acc(mid) - acc(i recorded  1.00000 obtained  1.00000
+     ~ H40.3  PA-A k=0 skewed 5 levels: ordinal and idiom  recorded  1.00000 obtained  1.00000
+  saved: hypotheses.csv (3 rows)
+   id  holds                                                                         detail
+H40.1   True                5 cells; min idiom 1.000, min ordinal 1.000, max midranks 0.100
+H40.2   True 19 cells; share with acc(mid) - acc(idiom) >= 0.20: 1.00; min difference +0.33
+H40.3   True                           ordinal 0.975 vs R39 0.605; idiom 0.500 vs R39 0.060
+  saved: r40_summary.csv (21 rows)
+\begin{table}[t]
+\caption{Robustness extension (R40). Percent of 40 samples per cell, midranks / idiom / ordinal. Null: retaining at least one component without factors. Correct: PA-B count equals the number $q$ of alternating-sign factors (loading 0.6 unless stated). $K=12$, $w=200$, equally likely categories unless stated. Sort kernel avx2, NumPy 2.1.3; idiom values at $w>256$ are kernel-specific.}
+\label{tab:r40}
+\centering
+\scriptsize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Varied & Condition & Null, PA-A & Null, PA-B & Correct, $q=1$ & Correct, $q=2$ \\
+\midrule
+Categories & binary, 20\% ones & 0 / 100 / 100 & 0 / 8 / 8 & 98 / 0 / 0 & 100 / 2 / 0 \\
+ & binary, 5--35\% ones by item & 10 / 100 / 100 & 15 / 5 / 5 & 98 / 0 / 0 & 92 / 12 / 12 \\
+ & five levels, skewed & 5 / 50 / 98 & 15 / 10 / 15 & 100 / 98 / 8 & 100 / 85 / 0 \\
+\midrule
+Loadings & loadings 0.3--0.7, $L=2$ & -- & -- & 100 / 0 / 0 & -- \\
+ & loadings 0.3--0.7, $L=5$ & -- & -- & 100 / 100 / 85 & -- \\
+ & loadings 0.3--0.7, $L=2$ & -- & -- & -- & 90 / 0 / 0 \\
+ & loadings 0.3--0.7, $L=5$ & -- & -- & -- & 100 / 100 / 50 \\
+ & loadings 0.3--0.7, $\phi=0.3$, $L=2$ & -- & -- & -- & 92 / 0 / 0 \\
+ & loadings 0.3--0.7, $\phi=0.3$, $L=5$ & -- & -- & -- & 100 / 100 / 48 \\
+ & loadings 0.6, $\phi=0.3$, $L=2$ & -- & -- & -- & 100 / 0 / 0 \\
+ & loadings 0.6, $\phi=0.3$, $L=5$ & -- & -- & -- & 100 / 100 / 78 \\
+ & loadings 0.3--0.7, $\phi=0.5$, $L=2$ & -- & -- & -- & 60 / 0 / 0 \\
+ & loadings 0.3--0.7, $\phi=0.5$, $L=5$ & -- & -- & -- & 92 / 90 / 60 \\
+\midrule
+Size & $K=6$, $w=200$, $L=2$ & 2 / 100 / 100 & 5 / 0 / 5 & 100 / 0 / 0 & 100 / 0 / 0 \\
+ & $K=6$, $w=200$, $L=5$ & 2 / 2 / 28 & 8 / 12 / 8 & 100 / 100 / 100 & 100 / 100 / 100 \\
+ & $K=12$, $w=100$, $L=2$ & 8 / 100 / 100 & 8 / 10 / 10 & 100 / 0 / 0 & 95 / 0 / 0 \\
+ & $K=12$, $w=100$, $L=5$ & 10 / 12 / 28 & 12 / 8 / 5 & 100 / 100 / 98 & 100 / 100 / 85 \\
+ & $K=12$, $w=1000$, $L=2$ & 8 / 95 / 100 & 15 / 12 / 12 & 100 / 100 / 0 & 100 / 98 / 0 \\
+ & $K=12$, $w=1000$, $L=5$ & 5 / 5 / 100 & 8 / 8 / 2 & 100 / 100 / 38 & 100 / 100 / 32 \\
+ & $K=24$, $w=200$, $L=2$ & 8 / 100 / 100 & 8 / 8 / 10 & 100 / 0 / 0 & 100 / 0 / 0 \\
+ & $K=24$, $w=200$, $L=5$ & 8 / 10 / 100 & 10 / 12 / 5 & 100 / 100 / 42 & 100 / 100 / 15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+  saved: r40_points.csv (405 rows)
+    id     fact                                                                                     what  recorded  obtained  deviation  threshold    status
+  R0.1 Chiani14                                         TW1 cross-check against Chiani gamma: max |dCDF|     0.001   0.00111    0.00011        NaN REFERENCE
+G40.00 platform                                        host: kernel group avx2 and NumPy 2.1.3 (1 = yes)     1.000   1.00000    0.00000        0.0     MATCH
+G40.01      R39                         block 0 reproduces two R39 cells exactly, all variants (1 = yes)     1.000   0.00000   -1.00000        NaN REFERENCE
+G40.02   design                     generator: level frequencies, factor correlation, mean phi (1 = yes)     1.000   1.00000    0.00000        0.0     MATCH
+G40.03 numerics                                         finite spectra; rank-matrix traces = K (1 = yes)     1.000   1.00000    0.00000        0.0     MATCH
+G40.04   design           PA-B k=0 false retention within the exact-nominal band, all variants (1 = yes)     1.000   1.00000    0.00000        0.0     MATCH
+G40.05   design               normal references: traces = K; q95(l1) decreasing in w at K = 12 (1 = yes)     1.000   1.00000    0.00000        0.0     MATCH
+ H40.1      R40                PA-A k=0 L=2 w<=256: idiom, ordinal >= 0.90; midranks <= 0.10 (1 = holds)     1.000   1.00000    0.00000        NaN REFERENCE
+ H40.2      R40 PA-B L=2 mixed k>=1 w<=256: acc(mid) - acc(idiom) >= 0.20 in >= 75% of cells (1 = holds)     1.000   1.00000    0.00000        NaN REFERENCE
+ H40.3      R40         PA-A k=0 skewed 5 levels: ordinal and idiom above R39 equal 5 levels (1 = holds)     1.000   1.00000    0.00000        NaN REFERENCE
+  saved: scorecard.csv (10 rows)
+R40 SMOKE phase all: matched 5 | mismatched 0 | reference 5 | not checked 0
+Run: /content/drive/MyDrive/r40_results/R40_all_SMOKE_20261202_072148
+    TW1                                   0.1 s
+    R40 b0c0_K12_w200_L2_equal_equal_phi0_k0_same_lam0      0.7 s
+    R40 b0c0_K12_w200_L2_equal_equal_phi0_k1_mixed_lam60      0.6 s
+    R40 b1c0_K12_w200_L2_bin20_equal_phi0_k0_same_lam0      0.6 s
+    R40 b1c0_K12_w200_L2_bin20_equal_phi0_k1_same_lam40      0.6 s
+    R40 b1c0_K12_w200_L2_bin20_equal_phi0_k1_same_lam60      0.6 s
+    R40 b1c0_K12_w200_L2_bin20_equal_phi0_k1_mixed_lam40      0.6 s
+    R40 b1c0_K12_w200_L2_bin20_equal_phi0_k1_mixed_lam60      0.6 s
+    R40 b1c0_K12_w200_L2_bin20_equal_phi0_k2_same_lam40      0.6 s
+    R40 b1c0_K12_w200_L2_bin20_equal_phi0_k2_same_lam60      0.6 s
+    R40 b1c0_K12_w200_L2_bin20_equal_phi0_k2_mixed_lam40      0.6 s
+    R40 b1c0_K12_w200_L2_bin20_equal_phi0_k2_mixed_lam60      0.6 s
+    R40 b1c1_K12_w200_L2_binhet_equal_phi0_k0_same_lam0      0.6 s
+    R40 b1c1_K12_w200_L2_binhet_equal_phi0_k1_same_lam40      0.6 s
+    R40 b1c1_K12_w200_L2_binhet_equal_phi0_k1_same_lam60      0.6 s
+    R40 b1c1_K12_w200_L2_binhet_equal_phi0_k1_mixed_lam40      1.0 s
+    R40 b1c1_K12_w200_L2_binhet_equal_phi0_k1_mixed_lam60      1.0 s
+    R40 b1c1_K12_w200_L2_binhet_equal_phi0_k2_same_lam40      0.9 s
+    R40 b1c1_K12_w200_L2_binhet_equal_phi0_k2_same_lam60      1.0 s
+    R40 b1c1_K12_w200_L2_binhet_equal_phi0_k2_mixed_lam40      1.0 s
+    R40 b1c1_K12_w200_L2_binhet_equal_phi0_k2_mixed_lam60      0.9 s
+    R40 b1c2_K12_w200_L5_l5skew_equal_phi0_k0_same_lam0      0.7 s
+    R40 b1c2_K12_w200_L5_l5skew_equal_phi0_k1_same_lam40      0.7 s
+    R40 b1c2_K12_w200_L5_l5skew_equal_phi0_k1_same_lam60      0.7 s
+    R40 b1c2_K12_w200_L5_l5skew_equal_phi0_k1_mixed_lam40      0.7 s
+    R40 b1c2_K12_w200_L5_l5skew_equal_phi0_k1_mixed_lam60      1.0 s
+    R40 b1c2_K12_w200_L5_l5skew_equal_phi0_k2_same_lam40      0.9 s
+    R40 b1c2_K12_w200_L5_l5skew_equal_phi0_k2_same_lam60      0.7 s
+    R40 b1c2_K12_w200_L5_l5skew_equal_phi0_k2_mixed_lam40      0.7 s
+    R40 b1c2_K12_w200_L5_l5skew_equal_phi0_k2_mixed_lam60      0.7 s
+    R40 b2c0_K12_w200_L2_equal_het_phi0_k1_same_lam50      0.6 s
+    R40 b2c0_K12_w200_L2_equal_het_phi0_k1_mixed_lam50      0.6 s
+    R40 b2c0_K12_w200_L5_equal_het_phi0_k1_same_lam50      0.7 s
+    R40 b2c0_K12_w200_L5_equal_het_phi0_k1_mixed_lam50      0.7 s
+    R40 b2c1_K12_w200_L2_equal_het_phi0_k2_same_lam50      0.8 s
+    R40 b2c1_K12_w200_L2_equal_het_phi0_k2_mixed_lam50      1.0 s
+    R40 b2c1_K12_w200_L5_equal_het_phi0_k2_same_lam50      1.1 s
+    R40 b2c1_K12_w200_L5_equal_het_phi0_k2_mixed_lam50      2.0 s
+    R40 b2c2_K12_w200_L2_equal_het_phi30_k2_same_lam50      2.1 s
+    R40 b2c2_K12_w200_L2_equal_het_phi30_k2_mixed_lam50      1.6 s
+    R40 b2c2_K12_w200_L5_equal_het_phi30_k2_same_lam50      1.5 s
+    R40 b2c2_K12_w200_L5_equal_het_phi30_k2_mixed_lam50      2.7 s
+    R40 b2c3_K12_w200_L2_equal_equal_phi30_k2_same_lam60      0.9 s
+    R40 b2c3_K12_w200_L2_equal_equal_phi30_k2_mixed_lam60      0.6 s
+    R40 b2c3_K12_w200_L5_equal_equal_phi30_k2_same_lam60      0.7 s
+    R40 b2c3_K12_w200_L5_equal_equal_phi30_k2_mixed_lam60      0.7 s
+    R40 b2c4_K12_w200_L2_equal_het_phi50_k2_same_lam50      0.8 s
+    R40 b2c4_K12_w200_L2_equal_het_phi50_k2_mixed_lam50      1.0 s
+    R40 b2c4_K12_w200_L5_equal_het_phi50_k2_same_lam50      1.1 s
+    R40 b2c4_K12_w200_L5_equal_het_phi50_k2_mixed_lam50      1.1 s
+    R40 b3c0_K6_w200_L2_equal_equal_phi0_k0_same_lam0      0.6 s
+    R40 b3c0_K6_w200_L2_equal_equal_phi0_k1_same_lam60      0.6 s
+    R40 b3c0_K6_w200_L2_equal_equal_phi0_k1_mixed_lam60      0.6 s
+    R40 b3c0_K6_w200_L2_equal_equal_phi0_k2_mixed_lam60      0.4 s
+    R40 b3c0_K6_w200_L5_equal_equal_phi0_k0_same_lam0      0.4 s
+    R40 b3c0_K6_w200_L5_equal_equal_phi0_k1_same_lam60      0.4 s
+    R40 b3c0_K6_w200_L5_equal_equal_phi0_k1_mixed_lam60      0.4 s
+    R40 b3c0_K6_w200_L5_equal_equal_phi0_k2_mixed_lam60      0.4 s
+    R40 b3c0_K24_w200_L2_equal_equal_phi0_k0_same_lam0      1.3 s
+    R40 b3c0_K24_w200_L2_equal_equal_phi0_k1_same_lam60      1.2 s
+    R40 b3c0_K24_w200_L2_equal_equal_phi0_k1_mixed_lam60      1.2 s
+    R40 b3c0_K24_w200_L2_equal_equal_phi0_k2_mixed_lam60      1.2 s
+    R40 b3c0_K24_w200_L5_equal_equal_phi0_k0_same_lam0      1.3 s
+    R40 b3c0_K24_w200_L5_equal_equal_phi0_k1_same_lam60      1.3 s
+    R40 b3c0_K24_w200_L5_equal_equal_phi0_k1_mixed_lam60      1.9 s
+    R40 b3c0_K24_w200_L5_equal_equal_phi0_k2_mixed_lam60      2.1 s
+    R40 b3c0_K12_w100_L2_equal_equal_phi0_k0_same_lam0      0.6 s
+    R40 b3c0_K12_w100_L2_equal_equal_phi0_k1_same_lam60      0.6 s
+    R40 b3c0_K12_w100_L2_equal_equal_phi0_k1_mixed_lam60      0.6 s
+    R40 b3c0_K12_w100_L2_equal_equal_phi0_k2_mixed_lam60      0.5 s
+    R40 b3c0_K12_w100_L5_equal_equal_phi0_k0_same_lam0      0.4 s
+    R40 b3c0_K12_w100_L5_equal_equal_phi0_k1_same_lam60      0.4 s
+    R40 b3c0_K12_w100_L5_equal_equal_phi0_k1_mixed_lam60      0.4 s
+    R40 b3c0_K12_w100_L5_equal_equal_phi0_k2_mixed_lam60      0.4 s
+    R40 b3c0_K12_w1000_L2_equal_equal_phi0_k0_same_lam0      2.8 s
+    R40 b3c0_K12_w1000_L2_equal_equal_phi0_k1_same_lam60      2.6 s
+    R40 b3c0_K12_w1000_L2_equal_equal_phi0_k1_mixed_lam60      2.5 s
+    R40 b3c0_K12_w1000_L2_equal_equal_phi0_k2_mixed_lam60      4.0 s
+    R40 b3c0_K12_w1000_L5_equal_equal_phi0_k0_same_lam0      4.4 s
+    R40 b3c0_K12_w1000_L5_equal_equal_phi0_k1_same_lam60      3.0 s
+    R40 b3c0_K12_w1000_L5_equal_equal_phi0_k1_mixed_lam60      3.0 s
+    R40 b3c0_K12_w1000_L5_equal_equal_phi0_k2_mixed_lam60      3.9 s
+    TOTAL                                88.2 s
+
+Archive: 2.1 MB
+CLI run: no base64 link (RUNBOOK pitfall 10); the archive is fetched by colab download
+SIMD intervention: none (host defaults)
+tiespectra 1.1.0 from /content/argsort-ties-spectral/src/tiespectra
+effective SIMD dispatch: {'AVX2': True, 'FMA3': True, 'AVX512F': False, 'AVX512_SKX': False, 'AVX512_ICL': False}
+MODE = PAPER | phase all | 400 windows/cell, B = 100, normal refs 2000
