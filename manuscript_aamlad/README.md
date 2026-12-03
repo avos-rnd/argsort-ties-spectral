@@ -1,5 +1,8 @@
 # AAMLAD-2026 manuscript package
 
+The camera-ready submission is the named `main.pdf` with revisions highlighted in blue.
+Set `\highlightfalse` in the preamble of `main.tex` for a clean version; the notes below record earlier revisions.
+
 For the submission team, start with [`../SUBMISSION_HANDOFF.md`](../SUBMISSION_HANDOFF.md)
 and [`../submission/METADATA.txt`](../submission/METADATA.txt). The uploaded private release
 `aamlad-2026-review-20261013` is frozen at `2d199b73160a939596dec75f59f81f45ec505700`;
@@ -13,9 +16,8 @@ The older NeurIPS manuscript, submitted-plus-addendum line, and BRM
 draft are preserved unchanged. No new scientific experiment, simulation, or local
 test execution was used to prepare this version.
 
-- `main.pdf`: current anonymous LNCS PDF for submission.
-- `main-anonymous.pdf`: equivalent anonymous build alias; no need to upload both.
-- `main.tex`: source; `main-anonymous.tex` supplies an anonymous build alias.
+- `main.pdf`: current camera-ready LNCS PDF for submission, with highlighted revisions.
+- `main.tex`: source; `\highlightfalse` disables revision highlighting.
 - `llncs.cls`, `splncs04.bst`: actual Springer package supplied for this preparation,
   class v2.25 dated 3 September 2026; the LNCS geometry and font sizes are unchanged.
 - `figures/`: existing vector figures copied from the BRM draft, without scientific edits.
@@ -26,7 +28,7 @@ test execution was used to prepare this version.
 - `evidence/`: byte-identical summary CSV/JSON files, original-source map, and SHA-256 hashes.
 - `CHANGELOG.md`: scientific and editorial changes relative to the source draft.
 
-Build both variants from this directory with `make`. Only LaTeX/BibTeX runs are
+Build the camera-ready PDF from this directory with `make`. Only LaTeX/BibTeX runs are
 needed; figure generation and scientific simulations are not part of the build.
 The submitted PDF must be reviewed by the human authors before submission.
 
@@ -73,4 +75,4 @@ SHA-256: `1fa4695301691fcac82371a0740a05c6dd217fa6afee6ac600ee8775ad992988`. Cop
 The power and parallel-analysis figures now follow completed results instead of
 interrupting the next paragraph. Fixed placement keeps the questionnaire figure and
 processor table after their explanations. The current anonymous `main.pdf` is 14 pages;
-SHA-256: `2f92e9e9ccaabf716bea0646fc8fe4ad1e1a80017804e1bd82dcadb62229b3f7`. `main-anonymous.pdf` has identical extracted text.
+SHA-256: `2f92e9e9ccaabf716bea0646fc8fe4ad1e1a80017804e1bd82dcadb62229b3f7`. The former anonymous build alias had identical extracted text.

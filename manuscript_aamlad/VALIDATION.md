@@ -1,5 +1,8 @@
 # Local validation after the presentation revision, 13 October 2026
 
+The current camera-ready submission is the named `main.pdf` with revisions highlighted in blue.
+Set `\highlightfalse` in the preamble of `main.tex` for a clean version; the validation below is historical.
+
 - Both anonymous builds completed with pdflatex/BibTeX. Each PDF contains 15 pages,
   including references, using the supplied Springer LNCS class and bibliography style.
   No font size or page geometry was changed to meet the page target.
@@ -49,14 +52,14 @@ used for this local rebuild because the system pdflatex lacks newtxtext.sty.
 ## Graphical abstract integration, 14 October 2026
 
 The compact vector graphical abstract was added as Fig. 1 after the abstract. Tectonic
-rebuilt `main.pdf` and `main-anonymous.pdf`; both have 15 pages and identical extracted
+rebuilt `main.pdf` and the former anonymous build alias; both had 15 pages and identical extracted
 text. The new figure appears at the top of page 2, with its caption legible at LNCS
 text width. The earlier wide outreach figure remains outside the paper. That graphical-abstract build
 had SHA-256 77c2eabe849f12c7208809df5c2d97930ef6c11ac868732c22ec3f4e04380ff9.
 
 ## Narrative revision, 14 October 2026
 
-The edited TeX and the equivalent `main-anonymous.tex` alias compile to 15-page
+The edited TeX and the former equivalent anonymous source alias compiled to 15-page
 anonymous PDFs with identical extracted text. The opening, graphical abstract, moved
 mechanism section and WSS recoding result were visually inspected after rendering.
 The source claims and numerical evidence were checked against the previous text; no
